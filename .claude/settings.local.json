@@ -1,0 +1,24 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(/c/Python314/python.exe -c ':*)",
+      "Bash(mkdir -p /c/tmp)",
+      "WebFetch(domain:green-gourmet.dk)",
+      "Bash(/c/Python314/python.exe -m http.server 8080)",
+      "Bash(ipconfig)",
+      "Bash(echo \"서버 시작: http://$\\(hostname -I || ipconfig)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" \"http://localhost:8080/\")",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" \"http://localhost:8080/%EC%A0%9C%ED%92%88%EC%82%AC%EC%A7%84/%ED%9A%8C%EC%82%AC%EB%A1%9C%EA%B3%A0.png\")",
+      "Bash(mkdir -p img)",
+      "Bash(cp \"제품사진/회사로고.png\" img/logo.png)",
+      "Bash(cp \"제품사진/추소영대표님.png\" img/ceo.png)",
+      "Bash(cp \"제품사진/대표사진1.png\" img/product1.png)",
+      "Bash(cp \"제품사진/대표사진2.png\" img/product2.png)",
+      "Bash(netsh advfirewall:*)",
+      "Bash(mkdir -p \"c:/Users/SAMSUNG/Desktop/웰니스헬스케어_배포\")",
+      "Bash(cp \"c:/Users/SAMSUNG/Desktop/앱개발/글루코/랜딩페이지/웰니스헬스케어_detail.html\" \"c:/Users/SAMSUNG/Desktop/웰니스헬스케어_배포/\")",
+      "Bash(cp -r \"c:/Users/SAMSUNG/Desktop/앱개발/글루코/랜딩페이지/img\" \"c:/Users/SAMSUNG/Desktop/웰니스헬스케어_배포/\")",
+      "Bash(gh auth:*)"
+    ]
+  }
+}

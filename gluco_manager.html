@@ -1,0 +1,1213 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>글루코솔루션 매니저</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23064e3b'/><path d='M50 8Q50 8 22 48Q12 64 12 74Q12 94 50 94Q88 94 88 74Q88 64 78 48Z' fill='white' opacity='.95'/><polyline points='18,74 28,58 38,78 50,44 62,74 72,58 82,74' fill='none' stroke='%23059669' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/></svg>"/>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet"/>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Noto Sans KR',sans-serif;background:#f0f4f0;min-height:100vh;display:flex;justify-content:center}
+#app{width:100%;max-width:430px;background:#f7faf7;min-height:100vh;display:flex;flex-direction:column}
+.hdr{background:linear-gradient(135deg,#1a4731,#2d7a4f,#3daa6e);color:#fff;padding:18px 20px 14px;position:relative;overflow:hidden}
+.hdr::before{content:'';position:absolute;top:-30px;right:-30px;width:120px;height:120px;border-radius:50%;background:rgba(255,255,255,.07)}
+.hdr-inner{display:flex;justify-content:space-between;align-items:center;position:relative;z-index:1}
+.logo{display:flex;align-items:center;gap:10px}
+.logo-icon{width:38px;height:38px;background:rgba(255,255,255,.15);border-radius:11px;display:flex;align-items:center;justify-content:center}
+.logo h1{font-size:17px;font-weight:900}
+.logo p{font-size:10px;opacity:.75;margin-top:1px}
+.hdr-sub{font-size:10px;opacity:.6;margin-top:6px;position:relative;z-index:1}
+.rebtn{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.3);border-radius:9px;color:#fff;font-size:11px;padding:6px 11px;cursor:pointer;font-weight:700;font-family:inherit}
+.tabs{display:flex;overflow-x:auto;background:#fff;border-bottom:2px solid #e8f0e8;scrollbar-width:none;padding:0 4px}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex-shrink:0;background:none;border:none;border-bottom:3px solid transparent;margin-bottom:-2px;padding:9px 11px 7px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:1px;outline:none}
+.tab.on{border-bottom-color:#2d7a4f}
+.tab .ei{font-size:15px}
+.tab .tl{font-size:9px;color:#9ca3af;white-space:nowrap;font-weight:500}
+.tab.on .tl{color:#2d7a4f;font-weight:800}
+.fbadge{background:#fff;padding:8px 18px;display:flex;align-items:center;gap:8px;border-bottom:1px solid #e8f0e8}
+.fbadge .fn{font-size:11px;color:#2d7a4f;font-weight:700;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fbadge small{font-size:10px;color:#9ca3af;background:#f0f4f0;padding:2px 7px;border-radius:5px}
+.content{flex:1;overflow-y:auto;padding:18px 15px 30px;background:#f7faf7}
+.uarea{flex:1;display:flex;flex-direction:column;overflow-y:auto}
+.hero{background:linear-gradient(135deg,#1a4731,#2d7a4f);padding:32px 22px 28px;text-align:center;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-40px;left:-40px;width:140px;height:140px;border-radius:50%;background:rgba(255,255,255,.06)}
+.upload-section{padding:18px 15px;display:flex;flex-direction:column;gap:12px}
+.dz{border:2px dashed #b8d4c0;border-radius:16px;padding:26px 18px;text-align:center;cursor:pointer;background:#fff;transition:all .2s;box-shadow:0 2px 6px rgba(0,0,0,.04)}
+.dz:hover{border-color:#2d7a4f;background:#f0fdf4}
+.dz .dz-icon{font-size:32px;margin-bottom:8px}
+.dz h3{font-size:14px;font-weight:800;color:#1a4731;margin-bottom:5px}
+.dz p{font-size:11px;color:#6b7280;line-height:1.6}
+.dz-fmt{display:inline-flex;align-items:center;gap:5px;background:#f0fdf4;border:1px solid #c8e6d0;border-radius:7px;padding:4px 10px;font-size:11px;color:#2d7a4f;font-weight:700;margin-top:10px}
+.gbtn{background:linear-gradient(135deg,#4285f4,#1a73e8);border:none;border-radius:13px;padding:14px;color:#fff;font-weight:800;font-size:13px;cursor:pointer;width:100%;display:flex;align-items:center;justify-content:center;gap:8px;font-family:inherit;box-shadow:0 4px 12px rgba(66,133,244,.3);transition:all .2s}
+.gbtn:disabled{opacity:.6;cursor:not-allowed}
+.divider{display:flex;align-items:center;gap:10px}
+.divider div{flex:1;height:1px;background:#e5e7eb}
+.divider span{font-size:11px;color:#9ca3af}
+.demobtn{background:#fff;border:2px solid #2d7a4f;border-radius:13px;padding:13px;color:#2d7a4f;font-weight:800;font-size:13px;cursor:pointer;width:100%;font-family:inherit}
+.demobtn:hover{background:#f0fdf4}
+.feat-grid{padding:0 15px 20px;display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.feat-card{background:#fff;border-radius:13px;padding:13px;border:1px solid #e8f0e8;box-shadow:0 2px 6px rgba(0,0,0,.04)}
+.feat-card .fi{font-size:20px;margin-bottom:5px}
+.feat-card h4{font-size:11px;font-weight:800;color:#1a4731;margin-bottom:3px}
+.feat-card p{font-size:10px;color:#6b7280;line-height:1.5}
+.ebox{background:#fff0f0;border:1px solid #fcd0d0;border-radius:11px;padding:13px 15px;font-size:12px;color:#dc2626;line-height:1.7}
+.sbox{background:#f0fdf4;border:1px solid #bbf7d0;border-radius:11px;padding:11px 15px;font-size:12px;color:#166534;font-weight:700;text-align:center}
+.card{background:#fff;border-radius:16px;padding:15px;border:1px solid #e8f0e8;margin-bottom:13px;box-shadow:0 2px 6px rgba(0,0,0,.04)}
+.card h3{font-size:12px;font-weight:800;color:#374151;margin-bottom:10px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:13px}
+.sc{background:#fff;border-radius:14px;padding:13px;box-shadow:0 2px 6px rgba(0,0,0,.04)}
+.sc .lb{font-size:9px;color:#9ca3af;margin-bottom:2px;font-weight:500}
+.sc .vl{font-size:24px;font-weight:900;line-height:1}
+.sc .un{font-size:9px;color:#9ca3af;margin-top:2px}
+.sc .ds{font-size:9px;color:#6b7280;margin-top:5px;line-height:1.4}
+.coaching-box{background:#fff;border-radius:16px;padding:16px;border:1px solid #e8f0e8;margin-bottom:13px;box-shadow:0 2px 6px rgba(0,0,0,.04)}
+.coaching-title{font-size:13px;font-weight:800;color:#1a4731;margin-bottom:12px;display:flex;align-items:center;gap:6px}
+.coaching-item{display:flex;align-items:flex-start;gap:10px;padding:11px 13px;border-radius:12px;margin-bottom:8px}
+.coaching-item .ci-icon{font-size:20px;flex-shrink:0;margin-top:1px}
+.coaching-item .ci-text h4{font-size:12px;font-weight:800;margin-bottom:3px}
+.coaching-item .ci-text p{font-size:11px;line-height:1.6}
+.br{display:flex;align-items:center;gap:8px;margin-bottom:7px}
+.bt{flex:1;height:7px;background:#f3f4f6;border-radius:5px;overflow:hidden}
+.bf{height:100%;border-radius:5px;transition:width .8s}
+.bv{font-size:11px;font-weight:700;width:32px;text-align:right}
+.dc{background:#fff;border-radius:13px;padding:12px 14px;border:1px solid #e8f0e8;display:flex;align-items:center;gap:11px;margin-bottom:7px;box-shadow:0 1px 4px rgba(0,0,0,.04)}
+.mc{background:#fff;border-radius:14px;padding:13px 15px;display:flex;align-items:center;gap:13px;margin-bottom:9px;border:1px solid #e8f0e8}
+.mi{width:44px;height:44px;border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
+.tc{background:#fff;border-radius:13px;padding:13px 15px;display:flex;align-items:center;gap:11px;margin-bottom:9px;border:1px solid #e8f0e8}
+.pdf-btn{background:linear-gradient(135deg,#1a4731,#2d7a4f);border:none;border-radius:13px;padding:13px;color:#fff;font-weight:800;font-size:13px;cursor:pointer;width:100%;font-family:inherit;display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:13px;box-shadow:0 4px 12px rgba(26,71,49,.25)}
+.memo-box{background:#fff;border-radius:14px;padding:14px;border:1px solid #e8f0e8;margin-bottom:13px}
+.memo-box h3{font-size:12px;font-weight:800;color:#374151;margin-bottom:9px}
+.memo-box textarea{width:100%;border:1.5px solid #e8f0e8;border-radius:10px;padding:10px 12px;font-size:12px;font-family:inherit;resize:none;outline:none;color:#374151;line-height:1.6}
+.memo-box textarea:focus{border-color:#2d7a4f}
+.memo-save{background:#2d7a4f;border:none;border-radius:9px;padding:9px 16px;color:#fff;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit;margin-top:8px;float:right}
+.picker-overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);display:flex;align-items:flex-end;justify-content:center;z-index:999}
+.picker-box{background:#fff;border-radius:22px 22px 0 0;padding:22px;width:100%;max-width:430px;max-height:72vh;overflow-y:auto}
+.picker-handle{width:34px;height:4px;background:#e5e7eb;border-radius:3px;margin:0 auto 18px}
+.picker-item{display:flex;align-items:center;gap:11px;padding:12px 13px;border:1px solid #e8f0e8;border-radius:13px;margin-bottom:7px;cursor:pointer;transition:all .2s;background:#fff}
+.picker-item:hover{background:#f0fdf4;border-color:#2d7a4f}
+.sec-label{font-size:10px;font-weight:800;padding:4px 10px;border-radius:7px;margin:8px 0 7px;display:block}
+.cancel-btn{width:100%;margin-top:10px;background:#f7faf7;border:none;border-radius:11px;padding:12px;cursor:pointer;color:#6b7280;font-size:13px;font-family:inherit;font-weight:600}
+@keyframes progress{0%{width:0}50%{width:70%}100%{width:100%}}
+@keyframes spin{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+<div id="app">
+  <div class="hdr">
+    <div class="hdr-inner">
+      <div class="logo">
+        <div class="logo-icon">
+          <svg width="26" height="26" viewBox="0 0 46 46" fill="none">
+            <path d="M23 4Q23 4 8 25Q4 32 4 38Q4 44 23 44Q42 44 42 38Q42 32 38 25Z" fill="white" opacity=".95"/>
+            <polyline points="9,38 14,30 19,40 23,25 27,40 32,30 37,38" fill="none" stroke="#059669" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div><h1>글루코솔루션</h1><p>LibreView 혈당 알리미</p></div>
+      </div>
+      <div id="hr"></div>
+    </div>
+    <div id="hdr-sub" class="hdr-sub"></div>
+  </div>
+  <div id="main"></div>
+</div>
+<input type="file" id="fi" accept=".csv" style="display:none"/>
+<input type="file" id="food-fi" accept="image/*" style="display:none"/>
+
+<script>
+// ── 설정 ──────────────────────────────────────────────────────────────────────
+var CLIENT_ID = "322815584789-5v3pj3oteq211d13t8v8sjltdmgvahgs.apps.googleusercontent.com";
+var SCOPE = "https://www.googleapis.com/auth/drive.readonly";
+var accessToken = null, gsiReady = false, gsiLoading = false;
+var tokenExpiry = 0, tokenClient = null, autoRefreshTimer = null;
+var GEMINI_KEY = localStorage.getItem("gluco_gemini_key") || "";
+var clients = JSON.parse(localStorage.getItem("gluco_clients") || "[]");
+var memos = JSON.parse(localStorage.getItem("gluco_memos") || "{}");
+var foodHistory = JSON.parse(localStorage.getItem("gluco_food") || "[]");
+var aiCoachingCache = {};
+
+// ── 상수 ──────────────────────────────────────────────────────────────────────
+var TIR = [
+  {label:"매우 높음",key:"vhigh",min:250,max:1e9,color:"#dc2626",target:"< 5%",tv:5,dir:"lt"},
+  {label:"높음",key:"high",min:180,max:250,color:"#f97316",target:"< 25%",tv:25,dir:"lt"},
+  {label:"목표범위",key:"tir",min:70,max:180,color:"#10b981",target:"≥ 70%",tv:70,dir:"gte"},
+  {label:"낮음",key:"low",min:54,max:70,color:"#3b82f6",target:"< 4%",tv:4,dir:"lt"},
+  {label:"매우 낮음",key:"vlow",min:0,max:54,color:"#7c3aed",target:"< 1%",tv:1,dir:"lt"}
+];
+var MW = [
+  {label:"새벽",hours:[0,1,2,3,4,5],emoji:"🌙"},
+  {label:"아침 식전",hours:[6,7],emoji:"🌅"},
+  {label:"아침 식후",hours:[8,9],emoji:"🍳"},
+  {label:"점심 식전",hours:[11,12],emoji:"🥗"},
+  {label:"점심 식후",hours:[13,14],emoji:"🍱"},
+  {label:"저녁 식전",hours:[17,18],emoji:"🌆"},
+  {label:"저녁 식후",hours:[19,20],emoji:"🍽"},
+  {label:"야간",hours:[21,22,23],emoji:"🌃"}
+];
+var TABS = [
+  {id:"dashboard",e:"👥",l:"대시보드"},
+  {id:"overview",e:"📋",l:"개요"},
+  {id:"coaching",e:"🤖",l:"AI코칭"},
+  {id:"food",e:"🍱",l:"식사분석"},
+  {id:"graph",e:"📈",l:"그래프"},
+  {id:"agp",e:"🔄",l:"AGP"},
+  {id:"stats",e:"🔢",l:"통계"},
+  {id:"tir",e:"🎯",l:"목표범위"},
+  {id:"report",e:"📄",l:"리포트"}
+];
+var S = {rows:null,stats:null,days:[],hours:[],meals:[],tab:"dashboard",fname:null,selDay:0,clientName:""};
+
+// ── API 키 설정 ───────────────────────────────────────────────────────────────
+function showApiKeyModal() {
+  var old = document.getElementById("apimodal"); if(old) old.remove();
+  var saved = localStorage.getItem("gluco_gemini_key") || "";
+  var ov = document.createElement("div");
+  ov.id = "apimodal";
+  ov.className = "picker-overlay";
+  ov.innerHTML = '<div class="picker-box">'
+    + '<div class="picker-handle"></div>'
+    + '<div style="font-size:16px;font-weight:900;color:#1a4731;margin-bottom:4px">🔑 Google Gemini API 키 설정</div>'
+    + '<div style="font-size:12px;color:#6b7280;margin-bottom:16px;line-height:1.6">AI 코칭·식사분석 기능을 사용하려면<br>Google Gemini API 키가 필요합니다. <b>무료</b>로 사용 가능합니다.</div>'
+    + (saved ? '<div style="background:#f0fdf4;border:1px solid #bbf7d0;border-radius:10px;padding:10px 12px;font-size:12px;color:#065f46;margin-bottom:12px">✅ API 키가 저장되어 있습니다</div>' : '')
+    + '<input id="api-key-input" type="password" placeholder="AIza..." value="' + saved + '" style="width:100%;padding:12px 14px;border:1.5px solid #e8f0e8;border-radius:12px;font-size:13px;font-family:inherit;outline:none;margin-bottom:8px"/>'
+    + '<div style="font-size:11px;color:#9ca3af;margin-bottom:14px">📌 <a href="https://aistudio.google.com/apikey" target="_blank" style="color:#2d7a4f;font-weight:700">aistudio.google.com/apikey</a> 에서 무료 발급</div>'
+    + '<button onclick="saveApiKey()" style="width:100%;background:linear-gradient(135deg,#1a4731,#2d7a4f);border:none;border-radius:13px;padding:13px;color:#fff;font-weight:800;font-size:14px;cursor:pointer;font-family:inherit;margin-bottom:8px">저장하기</button>'
+    + '<button onclick="document.getElementById(\'apimodal\').remove()" class="cancel-btn">취소</button>'
+    + '</div>';
+  document.body.appendChild(ov);
+}
+function saveApiKey() {
+  var key = document.getElementById("api-key-input").value.trim();
+  if(!key) { alert("API 키를 입력해 주세요."); return; }
+  if(key.length < 20) { alert("API 키가 너무 짧습니다. 올바른 키를 입력해 주세요."); return; }
+  localStorage.setItem("gluco_gemini_key", key);
+  GEMINI_KEY = key;
+  document.getElementById("apimodal").remove();
+  var t = document.createElement("div");
+  t.style.cssText = "position:fixed;top:80px;left:50%;transform:translateX(-50%);background:#065f46;color:#fff;border-radius:12px;padding:12px 20px;font-size:13px;font-weight:700;z-index:9999;box-shadow:0 4px 16px rgba(0,0,0,.2)";
+  t.textContent = "✅ Gemini API 키가 저장됐습니다!";
+  document.body.appendChild(t);
+  setTimeout(function(){t.remove();}, 2500);
+  render();
+}
+
+// ── Gemini API 직접 호출 (무료, CORS 제한 없음) ──────────────────────────────
+async function callGeminiAPI(messages, maxTokens, retries) {
+  if(!retries) retries = 2;
+  if(!GEMINI_KEY) throw new Error("Gemini API 키가 설정되지 않았습니다. 🔑 버튼을 눌러 키를 입력하세요.");
+
+  // Anthropic 메시지 형식 → Gemini 형식 변환
+  var geminiParts = [];
+  var msg = messages[0]; // 첫 메시지 사용
+  if(typeof msg.content === "string") {
+    geminiParts.push({text: msg.content});
+  } else if(Array.isArray(msg.content)) {
+    for(var i = 0; i < msg.content.length; i++) {
+      var block = msg.content[i];
+      if(block.type === "text") {
+        geminiParts.push({text: block.text});
+      } else if(block.type === "image") {
+        geminiParts.push({
+          inlineData: {
+            mimeType: block.source.media_type || "image/jpeg",
+            data: block.source.data
+          }
+        });
+      }
+    }
+  }
+
+  var url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=" + GEMINI_KEY;
+
+  for(var attempt = 0; attempt <= retries; attempt++) {
+    try {
+      var response = await fetch(url, {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({
+          contents: [{role: "user", parts: geminiParts}],
+          generationConfig: {maxOutputTokens: maxTokens || 2000, temperature: 0.7}
+        })
+      });
+
+      if(!response.ok) {
+        var errData = {};
+        try { errData = await response.json(); } catch(e2) {}
+        var errMsg = (errData.error && errData.error.message) ? errData.error.message : "Gemini API 오류 (HTTP " + response.status + ")";
+        if(response.status === 400 && errMsg.includes("API key")) throw new Error("Gemini API 키가 유효하지 않습니다. 설정에서 키를 확인해 주세요.");
+        if(response.status === 429) {
+          if(attempt < retries) { await new Promise(function(r){setTimeout(r, 2000*(attempt+1));}); continue; }
+          throw new Error("API 요청 한도 초과. 잠시 후 다시 시도해 주세요.");
+        }
+        if(response.status >= 500 && attempt < retries) { await new Promise(function(r){setTimeout(r, 1500*(attempt+1));}); continue; }
+        throw new Error(errMsg);
+      }
+
+      var data = await response.json();
+      if(!data.candidates || !data.candidates[0] || !data.candidates[0].content) throw new Error("AI 응답이 비어 있습니다.");
+
+      var text = "";
+      data.candidates[0].content.parts.forEach(function(p) { if(p.text) text += p.text; });
+      return text;
+
+    } catch(e) {
+      if(attempt >= retries || e.message.includes("키") || e.message.includes("설정")) throw e;
+      await new Promise(function(r){setTimeout(r, 1500*(attempt+1));});
+    }
+  }
+  throw new Error("API 호출에 실패했습니다. 네트워크 연결을 확인해 주세요.");
+}
+
+// ── GSI ──────────────────────────────────────────────────────────────────────
+function onGsiLoad() {
+  gsiReady = true; gsiLoading = false;
+  tokenClient = google.accounts.oauth2.initTokenClient({
+    client_id: CLIENT_ID, scope: SCOPE, prompt: '',
+    callback: function(resp) {
+      if(resp.error) { console.warn("토큰 갱신 실패:", resp.error); return; }
+      accessToken = resp.access_token;
+      tokenExpiry = Date.now() + (resp.expires_in - 60) * 1000;
+      scheduleAutoRefresh();
+    }
+  });
+  var b = document.getElementById("gbtn");
+  if(b) {
+    b.disabled = false;
+    b.innerHTML = '<svg width="18" height="18" viewBox="0 0 48 48"><path fill="#fff" d="M44.5 20H24v8.5h11.8C34.7 33.9 30.1 37 24 37c-7.2 0-13-5.8-13-13s5.8-13 13-13c3.1 0 5.9 1.1 8.1 2.9l6.4-6.4C34.6 4.1 29.6 2 24 2 11.8 2 2 11.8 2 24s9.8 22 22 22c11 0 21-8 21-22 0-1.3-.2-2.7-.5-4z"/></svg> 리브레 공유 데이터 불러오기';
+  }
+}
+function scheduleAutoRefresh() {
+  if(autoRefreshTimer) clearTimeout(autoRefreshTimer);
+  var delay = tokenExpiry - Date.now();
+  if(delay <= 0) delay = 1000;
+  autoRefreshTimer = setTimeout(function() { refreshToken(); }, delay);
+}
+function refreshToken() {
+  if(!tokenClient) return;
+  tokenClient.requestAccessToken({prompt: ''});
+}
+function loadGsi() {
+  if(gsiReady || gsiLoading) return;
+  gsiLoading = true;
+  var s = document.createElement("script");
+  s.src = "https://accounts.google.com/gsi/client";
+  s.onload = onGsiLoad;
+  s.onerror = function() {
+    gsiLoading = false;
+    var b = document.getElementById("gbtn");
+    if(b) { b.disabled = false; b.innerHTML = "🔄 다시 시도"; }
+    showMsg('<div class="ebox">❌ 구글 서버 연결 실패.</div>');
+  };
+  document.head.appendChild(s);
+}
+function gLogin() {
+  if(!gsiReady) { loadGsi(); showMsg('<div class="sbox">⏳ 구글 연결 중...</div>'); return; }
+  try {
+    tokenClient.callback = function(resp) {
+      if(resp.error) { showMsg('<div class="ebox">❌ 로그인 실패: ' + resp.error + '</div>'); return; }
+      accessToken = resp.access_token;
+      tokenExpiry = Date.now() + (resp.expires_in - 60) * 1000;
+      scheduleAutoRefresh();
+      showMsg('<div class="sbox">✅ 로그인 성공! 리브레 공유 데이터를 불러오는 중...</div>');
+      loadDriveList();
+    };
+    tokenClient.requestAccessToken({prompt: 'select_account'});
+  } catch(e) { showMsg('<div class="ebox">❌ ' + e.message + '</div>'); }
+}
+
+// ── 드라이브 ─────────────────────────────────────────────────────────────────
+function loadDriveList() {
+  var q = encodeURIComponent("(mimeType='text/plain' or mimeType='text/csv') and trashed=false and sharedWithMe=true and name contains '리브레공유데이터'");
+  var url = "https://www.googleapis.com/drive/v3/files?q=" + q + "&orderBy=modifiedTime+desc&pageSize=50&includeItemsFromAllDrives=true&supportsAllDrives=true&corpora=allDrives&fields=files(id,name,modifiedTime,ownedByMe)";
+  fetch(url, {headers: {Authorization: "Bearer " + accessToken}})
+  .then(function(r) { return r.json(); })
+  .then(function(d) {
+    var files = (d.files || []).filter(function(f) { return /\.(csv|txt)$/i.test(f.name); });
+    if(!files.length) {
+      var q2 = encodeURIComponent("(mimeType='text/plain' or mimeType='text/csv') and trashed=false and sharedWithMe=true");
+      fetch("https://www.googleapis.com/drive/v3/files?q=" + q2 + "&orderBy=modifiedTime+desc&pageSize=50&includeItemsFromAllDrives=true&supportsAllDrives=true&corpora=allDrives&fields=files(id,name,modifiedTime,ownedByMe)", {headers: {Authorization: "Bearer " + accessToken}})
+      .then(function(r2) { return r2.json(); })
+      .then(function(d2) {
+        var all = (d2.files || []).filter(function(f) { return /\.(csv|txt)$/i.test(f.name); });
+        if(!all.length) { showMsg('<div class="ebox">⚠️ 공유받은 CSV 파일이 없습니다.<br><small>대표님께 폴더 공유를 요청해 주세요.</small></div>'); return; }
+        showPicker([], all);
+      });
+      return;
+    }
+    showPicker([], files);
+  }).catch(function(e) { showMsg('<div class="ebox">❌ ' + e.message + '</div>'); });
+}
+function showPicker(myFiles, sharedFiles) {
+  var old = document.getElementById("dpicker"); if(old) old.remove();
+  var pinned = JSON.parse(localStorage.getItem("gluco_pinned") || "[]");
+  var total = myFiles.length + sharedFiles.length;
+  var ov = document.createElement("div"); ov.id = "dpicker"; ov.className = "picker-overlay";
+  var h = '<div class="picker-box"><div class="picker-handle"></div>'
+    + '<div style="font-size:16px;font-weight:900;color:#1a4731;margin-bottom:4px">📂 리브레 공유 데이터</div>'
+    + '<div style="font-size:11px;color:#6b7280;margin-bottom:14px">불러올 파일 선택 · 📌 즐겨찾기 고정</div>';
+  if(pinned.length) {
+    h += '<span class="sec-label" style="background:#fef3c7;color:#92400e">📌 즐겨찾기 (' + pinned.length + '개)</span>';
+    pinned.forEach(function(f) {
+      h += '<div style="display:flex;align-items:center;gap:8px;padding:10px 12px;border:1px solid #fde68a;border-radius:12px;margin-bottom:7px;background:#fffbeb">'
+        + '<span style="font-size:20px;cursor:pointer" onclick="pickFile(\'' + f.id + '\',\'' + f.name + '\')">📄</span>'
+        + '<div style="flex:1;cursor:pointer" onclick="pickFile(\'' + f.id + '\',\'' + f.name + '\')">'
+        + '<div style="font-size:13px;font-weight:700;color:#1f2937">' + f.name + '</div>'
+        + '<div style="font-size:10px;color:#9ca3af;margin-top:1px">즐겨찾기</div></div>'
+        + '<button onclick="togglePin(\'' + f.id + '\',\'' + f.name + '\')" style="background:#fde68a;border:none;border-radius:7px;padding:4px 8px;cursor:pointer;font-size:11px;font-weight:700;color:#92400e">해제</button>'
+        + '</div>';
+    });
+  }
+  if(sharedFiles.length) {
+    h += '<span class="sec-label" style="background:#ede9fe;color:#6d28d9">🤝 공유받은 파일 (' + sharedFiles.length + '개)</span>';
+    sharedFiles.forEach(function(f) {
+      var isPinned = pinned.find(function(p) { return p.id === f.id; });
+      var d = new Date(f.modifiedTime).toLocaleDateString("ko-KR");
+      h += '<div style="display:flex;align-items:center;gap:8px;padding:10px 12px;border:1px solid ' + (isPinned ? '#fde68a' : '#e8f0e8') + ';border-radius:12px;margin-bottom:7px;background:' + (isPinned ? '#fffbeb' : '#fff') + '">'
+        + '<span style="font-size:20px;cursor:pointer" onclick="pickFile(\'' + f.id + '\',\'' + f.name + '\')">📄</span>'
+        + '<div style="flex:1;cursor:pointer" onclick="pickFile(\'' + f.id + '\',\'' + f.name + '\')">'
+        + '<div style="font-size:13px;font-weight:700;color:#1f2937">' + f.name + '</div>'
+        + '<div style="font-size:10px;color:#9ca3af;margin-top:1px">' + d + '</div></div>'
+        + '<button onclick="togglePin(\'' + f.id + '\',\'' + f.name + '\')" style="background:' + (isPinned ? '#fde68a' : '#f3f4f6') + ';border:none;border-radius:7px;padding:4px 8px;cursor:pointer;font-size:13px">📌</button>'
+        + '</div>';
+    });
+  }
+  if(!total) h += '<div style="text-align:center;padding:20px;color:#9ca3af;font-size:13px">파일이 없습니다</div>';
+  h += '<button class="cancel-btn" onclick="document.getElementById(\'dpicker\').remove()">취소</button></div>';
+  ov.innerHTML = h; document.body.appendChild(ov);
+}
+function togglePin(id, name) {
+  var pinned = JSON.parse(localStorage.getItem("gluco_pinned") || "[]");
+  var idx = pinned.findIndex(function(p) { return p.id === id; });
+  if(idx >= 0) pinned.splice(idx, 1); else pinned.push({id:id, name:name});
+  localStorage.setItem("gluco_pinned", JSON.stringify(pinned));
+  var el = document.getElementById("dpicker"); if(el) el.remove();
+  loadDriveList();
+}
+function pickFile(id, name) {
+  var el = document.getElementById("dpicker"); if(el) el.remove();
+  showMsg('<div class="sbox">⏳ ' + name + ' 불러오는 중...</div>');
+  fetch("https://www.googleapis.com/drive/v3/files/" + id + "?alt=media&supportsAllDrives=true", {headers: {Authorization: "Bearer " + accessToken}})
+  .then(function(r) { return r.text(); })
+  .then(function(t) {
+    var r = parse(t);
+    if(!r || r.err) { showMsg('<div class="ebox">❌ ' + (r && r.err ? r.err : "파싱 실패") + '</div>'); return; }
+    loadRows(r, name);
+  }).catch(function(e) { showMsg('<div class="ebox">❌ ' + e.message + '</div>'); });
+}
+
+// ── 파서 ──────────────────────────────────────────────────────────────────────
+function parse(text) {
+  var lines = text.split(/\r?\n/).filter(function(l) { return l.trim(); });
+  if(!lines.length) return {err:"파일이 비어 있습니다."};
+  var s5 = lines.slice(0,5).join("\n");
+  var delim = (s5.match(/\t/g)||[]).length >= (s5.match(/,/g)||[]).length ? "\t" : ",";
+  function sp(l) { return l.split(delim).map(function(c) { return c.trim().replace(/^"|"$/g,""); }); }
+  var hi = -1;
+  for(var i = 0; i < Math.min(lines.length,30); i++) {
+    var l = lines[i].toLowerCase();
+    if(l.includes("timestamp")||l.includes("historic glucose")||l.includes("기록 유형")||l.includes("포도당 값")||l.includes("device timestamp")||l.includes("glucose value")||l.includes("기기 타임스탬프")) { hi=i; break; }
+  }
+  if(hi !== -1) {
+    var res = Papa.parse(lines.slice(hi).join("\n"), {header:true,skipEmptyLines:true,dynamicTyping:true,delimiter:delim});
+    var keys = Object.keys(res.data[0]||{});
+    var tk = keys.find(function(k) { return /timestamp|측정\s*시간|기기.*타임/i.test(k); });
+    var gk = keys.find(function(k) { return /historic.*glucose|포도당\s*값|glucose.*value|mg.dl/i.test(k) && !/scan|스캔/i.test(k); }) || keys.find(function(k) { return /glucose|포도당|혈당/i.test(k); });
+    if(tk && gk) {
+      var rows = res.data.map(function(d) { return {ts:new Date(d[tk]),gl:parseFloat(d[gk])}; }).filter(function(d) { return !isNaN(d.ts) && d.gl>20 && d.gl<500; }).sort(function(a,b) { return a.ts-b.ts; });
+      if(rows.length >= 5) return rows;
+    }
+  }
+  var DR = /^\d{4}-\d{1,2}-\d{1,2}\s+\d{1,2}:\d{2}$/, rows2 = [];
+  for(var j = 0; j < lines.length; j++) {
+    var cols = sp(lines[j]), ti = -1;
+    for(var k = 0; k < cols.length; k++) { if(DR.test(cols[k])) { ti=k; break; } }
+    if(ti === -1) continue;
+    var ts = new Date(cols[ti]); if(isNaN(ts.getTime())) continue;
+    var gl = null;
+    for(var m = ti+1; m < cols.length; m++) { var n = parseFloat(cols[m]); if(!isNaN(n) && n>20 && n<500) { gl=Math.round(n); break; } }
+    if(gl !== null) rows2.push({ts:ts, gl:gl});
+  }
+  if(rows2.length >= 5) return rows2.sort(function(a,b) { return a.ts-b.ts; });
+  return {err:"파일 형식을 인식하지 못했습니다."};
+}
+
+// ── 통계 ──────────────────────────────────────────────────────────────────────
+function calcStats(rows) {
+  var vals = rows.map(function(r) { return r.gl; }), n = vals.length;
+  var avg = vals.reduce(function(a,b) { return a+b; },0)/n;
+  var sorted = vals.slice().sort(function(a,b) { return a-b; });
+  function pct(p) { return sorted[Math.floor(n*p)]||sorted[n-1]; }
+  var std = Math.sqrt(vals.reduce(function(a,b) { return a+(b-avg)*(b-avg); },0)/n);
+  var tc = {}; TIR.forEach(function(r) { tc[r.key]=0; });
+  vals.forEach(function(v) { var r=TIR.find(function(r) { return v>=r.min&&v<r.max; }); if(r) tc[r.key]++; });
+  var tp = {}; TIR.forEach(function(r) { tp[r.key]=((tc[r.key]/n)*100).toFixed(1); });
+  return {avg:avg.toFixed(1),std:std.toFixed(1),cv:((std/avg)*100).toFixed(1),gmi:(3.31+0.02392*avg).toFixed(2),
+    max:Math.max.apply(null,vals),min:Math.min.apply(null,vals),median:pct(0.5).toFixed(0),
+    p25:pct(0.25),p75:pct(0.75),p10:pct(0.10),p90:pct(0.90),count:n,tp:tp,
+    days:Math.round((rows[n-1].ts-rows[0].ts)/86400000)+1,
+    sd:rows[0].ts.toLocaleDateString("ko-KR"),ed:rows[n-1].ts.toLocaleDateString("ko-KR")};
+}
+function byDay(rows) {
+  var m = {};
+  rows.forEach(function(r) { var k=r.ts.toLocaleDateString("ko-KR"); if(!m[k]) m[k]={k:k,ts:r.ts,v:[]}; m[k].v.push(r.gl); });
+  return Object.values(m).map(function(d) {
+    var v=d.v,n=v.length,avg=v.reduce(function(a,b){return a+b;},0)/n;
+    return {key:d.k,ts:d.ts,avg:avg.toFixed(0),max:Math.max.apply(null,v),min:Math.min.apply(null,v),tir:((v.filter(function(x){return x>=70&&x<180;}).length/n)*100).toFixed(0)};
+  }).sort(function(a,b) { return a.ts-b.ts; });
+}
+function byHour(rows) {
+  var b = []; for(var i=0;i<24;i++) b.push({hour:i,v:[]});
+  rows.forEach(function(r) { b[r.ts.getHours()].v.push(r.gl); });
+  return b.map(function(d) {
+    if(!d.v.length) return {hour:d.hour,avg:null,p10:null,p25:null,p75:null,p90:null};
+    var s=d.v.slice().sort(function(a,c){return a-c;}),n=s.length;
+    return {hour:d.hour,avg:(d.v.reduce(function(a,c){return a+c;},0)/n).toFixed(1),p10:s[Math.floor(n*.1)],p25:s[Math.floor(n*.25)],p75:s[Math.floor(n*.75)],p90:s[Math.floor(n*.9)]};
+  });
+}
+function byMeal(rows) {
+  return MW.map(function(w) {
+    var v=rows.filter(function(r){return w.hours.indexOf(r.ts.getHours())>=0;}).map(function(r){return r.gl;});
+    if(!v.length) return null;
+    var n=v.length,avg=v.reduce(function(a,b){return a+b;},0)/n;
+    return {label:w.label,emoji:w.emoji,avg:avg.toFixed(0),max:Math.max.apply(null,v),min:Math.min.apply(null,v),tir:((v.filter(function(x){return x>=70&&x<180;}).length/n)*100).toFixed(0)};
+  }).filter(Boolean);
+}
+
+// ── AI 코칭 ───────────────────────────────────────────────────────────────────
+function buildDataSummary(rows,stats,days,hours) {
+  var hourSummary = hours.filter(function(h){return h.avg;}).map(function(h){return h.hour+"시:"+parseFloat(h.avg).toFixed(0);}).join(" ");
+  var recent7 = days.slice(-7).map(function(d){return d.key+"(평균"+d.avg+",TIR"+d.tir+"%)";}).join(" ");
+  var weekday=["일","월","화","수","목","금","토"],byWeek={};
+  days.forEach(function(d){var w=weekday[d.ts.getDay()];if(!byWeek[w])byWeek[w]=[];byWeek[w].push(parseFloat(d.avg));});
+  var weekSummary=Object.keys(byWeek).map(function(w){var a=byWeek[w].reduce(function(x,y){return x+y;},0)/byWeek[w].length;return w+"요일:"+a.toFixed(0);}).join(" ");
+  return {period:stats.sd+"~"+stats.ed,avg:stats.avg,tir:stats.tp.tir,cv:stats.cv,gmi:stats.gmi,max:stats.max,min:stats.min,std:stats.std,vhigh:stats.tp.vhigh,high:stats.tp.high,low:stats.tp.low,vlow:stats.tp.vlow,hypoCount:rows.filter(function(r){return r.gl<70;}).length,hyperCount:rows.filter(function(r){return r.gl>180;}).length,hourSummary:hourSummary,recent7:recent7,weekPattern:weekSummary};
+}
+function xtag(str,tag) {
+  var re = new RegExp("<"+tag+"[^>]*>([\\s\\S]*?)<\\/"+tag+">","i");
+  var m = str.match(re); return m ? m[1].trim() : "";
+}
+
+// (Gemini 직접 호출 함수는 위에서 정의됨)
+
+async function fetchAICoaching(summary,clientName) {
+  var cacheKey = clientName+"_"+summary.tir+"_"+summary.cv;
+  if(aiCoachingCache[cacheKey]) return aiCoachingCache[cacheKey];
+
+  var prompt = "당신은 혈당 관리 전문 헬스케어 코치입니다. 고객 혈당 데이터를 분석하고 아래 형식으로만 응답하세요.\n\n"
+    +"[데이터]\n고객:"+clientName+" 기간:"+summary.period+"\n"
+    +"평균혈당:"+summary.avg+" TIR:"+summary.tir+"% CV:"+summary.cv+"% GMI:"+summary.gmi+"%\n"
+    +"최고:"+summary.max+" 최저:"+summary.min+" 표준편차:"+summary.std+"\n"
+    +"매우높음:"+summary.vhigh+"% 높음:"+summary.high+"% 낮음:"+summary.low+"% 매우낮음:"+summary.vlow+"%\n"
+    +"저혈당:"+summary.hypoCount+"건 고혈당:"+summary.hyperCount+"건\n"
+    +"시간대별:"+summary.hourSummary+"\n최근7일:"+summary.recent7+"\n요일패턴:"+summary.weekPattern+"\n\n"
+    +"[응답 형식]\n"
+    +"<SUMMARY>전체 상태 요약 2문장</SUMMARY>\n"
+    +"<ITEM><TYPE>good</TYPE><ICON>이모지</ICON><TITLE>제목</TITLE><TEXT>설명</TEXT><ACTION>행동지침</ACTION></ITEM>\n"
+    +"위 형식으로 ITEM 5개를 데이터 기반으로 작성. type은 good/warning/danger 중 하나. 다른 텍스트 없이 태그만 출력.";
+
+  // ★ [BUG FIX] 공통 API 호출 함수 사용
+  var text = await callGeminiAPI([{role:"user",content:prompt}], 2000);
+
+  var summaryText = xtag(text,"SUMMARY");
+  var items = []; var re = /<ITEM>([\s\S]*?)<\/ITEM>/gi, mm;
+  while((mm=re.exec(text))!==null) {
+    var block=mm[1];
+    var type=xtag(block,"TYPE")||"good",icon=xtag(block,"ICON")||"💡",title=xtag(block,"TITLE")||"분석",txt=xtag(block,"TEXT")||"",action=xtag(block,"ACTION")||"";
+    if(title) items.push({type:type,icon:icon,title:title,text:txt,action:action});
+  }
+  if(!summaryText && !items.length) return null;
+  var result = {summary:summaryText||"혈당 데이터를 분석했습니다.",items:items};
+  aiCoachingCache[cacheKey] = result; return result;
+}
+
+function generateCoachingFallback(rows,stats,days,hours) {
+  var items=[];
+  if(!stats) return {summary:"혈당 데이터를 분석했습니다.",items:items};
+  var tir=parseFloat(stats.tp.tir),cv=parseFloat(stats.cv);
+  var worstHour=null,worstAvg=0;
+  if(hours) hours.forEach(function(h){if(h.avg&&parseFloat(h.avg)>worstAvg){worstAvg=parseFloat(h.avg);worstHour=h.hour;}});
+  if(worstHour!==null&&worstAvg>160) items.push({type:"danger",icon:"🚨",title:worstHour+"시대 혈당 최고 위험",text:"평균 "+worstAvg.toFixed(0)+"mg/dL로 가장 높아요.",action:"해당 시간대 식사 기록 확인"});
+  if(cv>36) items.push({type:"warning",icon:"📊",title:"혈당 변동성 높음 (CV "+cv+"%)",text:"혈당 변동이 커서 예측이 어렵습니다.",action:"규칙적인 식사 시간 지키기"});
+  else items.push({type:"good",icon:"✅",title:"혈당 변동성 안정 (CV "+cv+"%)",text:"안정적으로 관리되고 있어요.",action:"현재 생활 습관 유지"});
+  if(tir>=70) items.push({type:"good",icon:"🎯",title:"목표범위 달성! (TIR "+tir+"%)",text:"혈당의 "+tir+"%가 목표범위에 있어요.",action:"현재 관리 방식 유지"});
+  else items.push({type:"danger",icon:"⚠️",title:"목표범위 미달 (TIR "+tir+"%)",text:"목표(70%)까지 "+(70-tir).toFixed(1)+"% 부족해요.",action:"식전 혈당 솔루션 + 식후 10분 걷기"});
+  var gmi=parseFloat(stats.gmi);
+  if(gmi>=7) items.push({type:"danger",icon:"🩸",title:"GMI "+stats.gmi+"% 주의",text:"추정 당화혈색소가 목표(7%) 초과입니다.",action:"전문의 상담 권장"});
+  else items.push({type:"good",icon:"🩸",title:"GMI "+stats.gmi+"% 목표 달성",text:"추정 당화혈색소가 목표 범위 이내입니다.",action:"현재 관리 유지"});
+  return {summary:"혈당 데이터를 분석했습니다.",items:items};
+}
+
+// ── 식사 분석 ─────────────────────────────────────────────────────────────────
+// ★ [개선] 식사 분석 프롬프트 대폭 강화 — 정확도 향상
+function buildFoodPrompt() {
+  var clientContext = "";
+  if(S.stats) {
+    clientContext = "\n\n[고객 혈당 정보]\n"
+      +"평균혈당: "+S.stats.avg+"mg/dL, TIR: "+S.stats.tp.tir+"%, CV: "+S.stats.cv+"%\n"
+      +"고혈당(>180) 비율: "+S.stats.tp.high+"%, 저혈당(<70) 비율: "+S.stats.tp.low+"%\n"
+      +"이 고객의 혈당 상태를 고려하여 맞춤 조언을 제공하세요.";
+  }
+
+  return "당신은 당뇨병 영양 전문가이며 한국 음식에 대한 깊은 지식을 가지고 있습니다.\n"
+    +"사진의 음식을 정확하게 분석해 주세요.\n\n"
+    +"[분석 규칙]\n"
+    +"1. 음식 식별: 사진에 보이는 모든 음식을 구체적으로 식별하세요 (예: '밥' → '흰쌀밥 약 200g 1공기')\n"
+    +"2. 탄수화물 추정: 각 음식별 탄수화물을 개별 계산 후 합산하세요\n"
+    +"   - 흰쌀밥 1공기(200g): 약 65g\n"
+    +"   - 현미밥 1공기(200g): 약 60g\n"
+    +"   - 잡곡밥 1공기(200g): 약 58g\n"
+    +"   - 라면 1봉(면 기준): 약 60-65g\n"
+    +"   - 국수/냉면 1인분: 약 50-55g\n"
+    +"   - 빵 1개(식빵 2장): 약 25-30g\n"
+    +"   - 떡볶이 1인분: 약 55-60g\n"
+    +"   - 김밥 1줄: 약 45-50g\n"
+    +"   - 피자 1조각: 약 25-30g\n"
+    +"   - 과일(사과1개): 약 25g, (바나나1개): 약 27g\n"
+    +"   - 반찬류(김치,나물 등): 대부분 3-8g\n"
+    +"3. 혈당 영향도 기준:\n"
+    +"   - 낮음: 총 탄수화물 20g 미만 (샐러드, 고기+채소 위주)\n"
+    +"   - 보통: 총 탄수화물 20-40g (반공기밥+반찬, 샌드위치)\n"
+    +"   - 높음: 총 탄수화물 40-65g (밥1공기+반찬, 면류)\n"
+    +"   - 매우높음: 총 탄수화물 65g 초과 (밥+면, 빵+음료, 떡+밥)\n"
+    +"4. 예상 혈당 상승폭: 탄수화물 10g당 약 25-35mg/dL 상승 기준\n"
+    +"5. 혈당 솔루션 판단: 예상 식후 혈당이 180 초과 예상되면 '필요', 140-180이면 '선택', 140 미만이면 '불필요'\n"
+    +clientContext+"\n\n"
+    +"[응답 형식 - 반드시 이 태그 형식으로만 응답]\n"
+    +"<FOODS>인식된 음식명 (구체적으로, 추정 양 포함)</FOODS>\n"
+    +"<CARBS>총 탄수화물 추정량(숫자만, 단위 제외)</CARBS>\n"
+    +"<DETAIL>음식별 탄수화물 내역 (예: 흰쌀밥 200g=65g, 된장찌개=8g, 김치=3g)</DETAIL>\n"
+    +"<IMPACT>낮음 또는 보통 또는 높음 또는 매우높음</IMPACT>\n"
+    +"<GLUCOSE>식후 예상 혈당 상승폭(숫자만, 예: 40-60)</GLUCOSE>\n"
+    +"<SOLUTION>필요 또는 선택 또는 불필요</SOLUTION>\n"
+    +"<ADVICE>이 고객에게 맞춤형 식사 코칭 2문장 (구체적인 행동 지침 포함)</ADVICE>\n"
+    +"<TIPS>식사 직후 바로 실행할 수 있는 혈당 관리 팁 1가지 (구체적으로)</TIPS>\n"
+    +"<ALTERNATIVE>혈당 영향을 줄일 수 있는 대체 식단 제안 1가지</ALTERNATIVE>";
+}
+
+async function analyzeFoodImage(input) {
+  var file = input.files[0]; if(!file) return;
+  var result = document.getElementById("food-result"); if(!result) return;
+  if(!GEMINI_KEY) {
+    result.innerHTML = '<div class="ebox">❌ API 키가 필요합니다.<br><button onclick="showApiKeyModal()" style="margin-top:8px;background:#1a4731;border:none;border-radius:8px;padding:8px 14px;color:#fff;font-size:12px;cursor:pointer;font-family:inherit;font-weight:700">🔑 API 키 설정하기</button></div>';
+    return;
+  }
+  result.innerHTML = '<div style="text-align:center;padding:24px;background:#fff;border-radius:14px;border:1px solid #e8f0e8"><div style="font-size:36px;margin-bottom:10px">🔍</div><div style="font-size:13px;font-weight:800;color:#1a4731;margin-bottom:6px">AI 음식 분석 중...</div><div style="font-size:11px;color:#6b7280">음식 종류와 혈당 영향도를 분석하고 있어요</div><div style="margin-top:14px;height:4px;background:#e8f0e8;border-radius:4px;overflow:hidden"><div style="height:100%;background:linear-gradient(90deg,#2d7a4f,#3daa6e);border-radius:4px;animation:progress 1.5s ease-in-out infinite"></div></div></div>';
+  var base64 = await new Promise(function(res) { var reader=new FileReader(); reader.onload=function(e){res(e.target.result.split(",")[1]);}; reader.readAsDataURL(file); });
+  var mime = file.type || "image/jpeg";
+  try {
+    // ★ [BUG FIX] 공통 API 호출 함수 사용 + 개선된 프롬프트
+    var text = await callGeminiAPI([{role:"user",content:[
+      {type:"image",source:{type:"base64",media_type:mime,data:base64}},
+      {type:"text",text:buildFoodPrompt()}
+    ]}], 1500);
+
+    var foods=xtag(text,"FOODS")||"음식 인식 불가";
+    var carbs=xtag(text,"CARBS")||"-";
+    var detail=xtag(text,"DETAIL")||"";
+    var impact=xtag(text,"IMPACT")||"보통";
+    var glucose=xtag(text,"GLUCOSE")||"-";
+    var solution=xtag(text,"SOLUTION")||"-";
+    var advice=xtag(text,"ADVICE")||"";
+    var tips=xtag(text,"TIPS")||"";
+    var alternative=xtag(text,"ALTERNATIVE")||"";
+
+    var impactColor=impact==="매우높음"?"#dc2626":impact==="높음"?"#f97316":impact==="보통"?"#f59e0b":"#10b981";
+    var impactBg=impact==="매우높음"?"#fff0f0":impact==="높음"?"#fff7ed":impact==="보통"?"#fffbeb":"#f0fdf4";
+    var solColor=solution==="필요"?"#dc2626":solution==="선택"?"#f97316":"#10b981";
+    var solIcon=solution==="필요"?"🚨":solution==="선택"?"⚠️":"✅";
+    var solBg=solution==="필요"?"#fff0f0":solution==="선택"?"#fff7ed":"#f0fdf4";
+
+    foodHistory.push({foods:foods,impact:impact,carbs:carbs,date:new Date().toLocaleString("ko-KR",{month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit"}),thumb:impact==="매우높음"||impact==="높음"?"🍚":"🥗"});
+    if(foodHistory.length>20) foodHistory.shift();
+    localStorage.setItem("gluco_food",JSON.stringify(foodHistory));
+
+    result.innerHTML = '<div style="background:#fff;border-radius:16px;padding:16px;border:1px solid #e8f0e8;margin-bottom:12px">'
+      +'<div style="display:flex;align-items:center;gap:10px;margin-bottom:14px"><div style="font-size:32px">🍽</div><div><div style="font-size:14px;font-weight:900;color:#1a4731">식사 분석 완료</div><div style="font-size:11px;color:#6b7280;margin-top:2px">'+foods+'</div></div></div>'
+      +'<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px">'
+      +'<div style="background:'+impactBg+';border-radius:12px;padding:12px;text-align:center"><div style="font-size:9px;color:#6b7280;font-weight:500;margin-bottom:3px">혈당 영향도</div><div style="font-size:20px;font-weight:900;color:'+impactColor+'">'+impact+'</div></div>'
+      +'<div style="background:#f7faf7;border-radius:12px;padding:12px;text-align:center"><div style="font-size:9px;color:#6b7280;font-weight:500;margin-bottom:3px">탄수화물 추정</div><div style="font-size:20px;font-weight:900;color:#1a4731">'+carbs+'g</div></div>'
+      +'<div style="background:#f7faf7;border-radius:12px;padding:12px;text-align:center"><div style="font-size:9px;color:#6b7280;font-weight:500;margin-bottom:3px">예상 혈당 상승</div><div style="font-size:20px;font-weight:900;color:#6366f1">+'+glucose+'</div></div>'
+      +'<div style="background:'+solBg+';border-radius:12px;padding:12px;text-align:center"><div style="font-size:9px;color:#6b7280;font-weight:500;margin-bottom:3px">혈당 솔루션</div><div style="font-size:16px;font-weight:900;color:'+solColor+'">'+solIcon+' '+solution+'</div></div>'
+      +'</div>'
+      // ★ [개선] 탄수화물 상세 내역 표시
+      +(detail?'<div style="background:#f7faf7;border-radius:12px;padding:11px 13px;margin-bottom:10px;border:1px solid #e8f0e8"><div style="font-size:11px;font-weight:800;color:#374151;margin-bottom:5px">📊 탄수화물 상세 내역</div><div style="font-size:11px;color:#6b7280;line-height:1.7">'+detail+'</div></div>':'')
+      +(advice?'<div style="background:linear-gradient(135deg,#f0fdf4,#dcfce7);border-radius:12px;padding:12px 14px;margin-bottom:10px;border:1px solid #bbf7d0"><div style="font-size:11px;font-weight:800;color:#166534;margin-bottom:6px">🤖 코칭 조언</div><div style="font-size:12px;color:#14532d;line-height:1.7">'+advice+'</div></div>':"")
+      +(tips?'<div style="background:#fffbeb;border-radius:12px;padding:11px 13px;margin-bottom:10px;border:1px solid #fde68a"><div style="font-size:11px;font-weight:800;color:#92400e;margin-bottom:4px">👉 즉시 실행 팁</div><div style="font-size:12px;color:#78350f;line-height:1.6">'+tips+'</div></div>':"")
+      // ★ [개선] 대체 식단 제안 표시
+      +(alternative?'<div style="background:#ede9fe;border-radius:12px;padding:11px 13px;border:1px solid #c4b5fd"><div style="font-size:11px;font-weight:800;color:#5b21b6;margin-bottom:4px">🔄 혈당 친화 대안</div><div style="font-size:12px;color:#4c1d95;line-height:1.6">'+alternative+'</div></div>':'')
+      +'</div>'
+      +'<button onclick="document.getElementById(\'food-fi\').click()" style="width:100%;background:#fff;border:2px solid #2d7a4f;border-radius:13px;padding:12px;color:#2d7a4f;font-weight:800;font-size:13px;cursor:pointer;font-family:inherit">📸 다른 사진 분석하기</button>';
+  } catch(e) {
+    // ★ [BUG FIX] 상세 에러 메시지 표시
+    result.innerHTML = '<div class="ebox">❌ 분석 실패: ' + e.message
+      + '<br><br><button onclick="document.getElementById(\'food-fi\').click()" style="margin-top:4px;background:#dc2626;border:none;border-radius:8px;padding:8px 14px;color:#fff;font-size:12px;cursor:pointer;font-family:inherit;font-weight:700">🔄 다시 시도</button>'
+      + (e.message.includes("키") ? '<button onclick="showApiKeyModal()" style="margin-top:4px;margin-left:6px;background:#1a4731;border:none;border-radius:8px;padding:8px 14px;color:#fff;font-size:12px;cursor:pointer;font-family:inherit;font-weight:700">🔑 API 키 설정</button>' : '')
+      + '</div>';
+  }
+}
+
+// ── SVG ──────────────────────────────────────────────────────────────────────
+function daySVG(drows) {
+  var w=340,h=150,pd={t:12,r:8,b:24,l:36};
+  var gw=w-pd.l-pd.r,gh=h-pd.t-pd.b,minV=50,maxV=300;
+  function xS(ts){var mins=ts.getHours()*60+ts.getMinutes();return pd.l+(mins/1440)*gw;}
+  function yS(v){return pd.t+gh-((v-minV)/(maxV-minV))*gh;}
+  var gls=""; [54,70,140,180,250].forEach(function(v){gls+='<line x1="'+pd.l+'" y1="'+yS(v)+'" x2="'+(pd.l+gw)+'" y2="'+yS(v)+'" stroke="#e5e7eb" stroke-width=".8" stroke-dasharray="4,4"/><text x="'+(pd.l-4)+'" y="'+(yS(v)+3)+'" text-anchor="end" font-size="7.5" fill="#9ca3af">'+v+'</text>';});
+  var xt=""; [0,4,8,12,16,20].forEach(function(hh){xt+='<text x="'+(pd.l+(hh*60/1440)*gw)+'" y="'+(pd.t+gh+12)+'" text-anchor="middle" font-size="7.5" fill="#9ca3af">'+hh+'시</text>';});
+  var pts=drows.map(function(r){return xS(r.ts)+","+yS(r.gl);}).join(" ");
+  return '<svg width="'+w+'" height="'+h+'" style="overflow:visible"><rect x="'+pd.l+'" y="'+pd.t+'" width="'+gw+'" height="'+(yS(250)-pd.t)+'" fill="#fee2e2" opacity=".25"/><rect x="'+pd.l+'" y="'+yS(180)+'" width="'+gw+'" height="'+(yS(70)-yS(180))+'" fill="#dcfce7" opacity=".3"/>'+gls+(pts?'<polyline points="'+pts+'" fill="none" stroke="#2d7a4f" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>':'')+xt+'</svg>';
+}
+function agpSVG(hd) {
+  var w=340,h=160,pd={t:12,r:8,b:24,l:36};
+  var gw=w-pd.l-pd.r,gh=h-pd.t-pd.b,minV=50,maxV=300;
+  function xS(hh){return pd.l+(hh/23)*gw;}
+  function yS(v){return pd.t+gh-((v-minV)/(maxV-minV))*gh;}
+  function area(k1,k2,color,op){var top=hd.map(function(d){return xS(d.hour)+","+(d[k1]!=null?yS(d[k1]):yS(180));}).join(" ");var bot=hd.slice().reverse().map(function(d){return xS(d.hour)+","+(d[k2]!=null?yS(d[k2]):yS(70));}).join(" ");return '<polygon points="'+top+" "+bot+'" fill="'+color+'" opacity="'+op+'"/>';}
+  function ln(k,color,sw){return '<polyline points="'+hd.filter(function(d){return d[k]!=null;}).map(function(d){return xS(d.hour)+","+yS(d[k]);}).join(" ")+'" fill="none" stroke="'+color+'" stroke-width="'+(sw||2)+'" stroke-linejoin="round"/>';}
+  var gls=""; [70,140,180,250].forEach(function(v){gls+='<line x1="'+pd.l+'" y1="'+yS(v)+'" x2="'+(pd.l+gw)+'" y2="'+yS(v)+'" stroke="#e5e7eb" stroke-width=".8" stroke-dasharray="4,4"/><text x="'+(pd.l-4)+'" y="'+(yS(v)+3)+'" text-anchor="end" font-size="7.5" fill="#9ca3af">'+v+'</text>';});
+  var xt=""; [0,4,8,12,16,20,23].forEach(function(hh){xt+='<text x="'+xS(hh)+'" y="'+(pd.t+gh+12)+'" text-anchor="middle" font-size="7.5" fill="#9ca3af">'+hh+'시</text>';});
+  return '<svg width="'+w+'" height="'+h+'" style="overflow:visible"><rect x="'+pd.l+'" y="'+pd.t+'" width="'+gw+'" height="'+(yS(250)-pd.t)+'" fill="#fee2e2" opacity=".22"/><rect x="'+pd.l+'" y="'+yS(180)+'" width="'+gw+'" height="'+(yS(70)-yS(180))+'" fill="#dcfce7" opacity=".28"/>'+gls+area("p90","p10","#bbf7d0",.55)+area("p75","p25","#6ee7b7",.55)+ln("avg","#1a4731",2.2)+xt+'</svg>';
+}
+function tirBarHTML(tp) {
+  var segs=TIR.map(function(r){return '<div style="flex:'+(tp[r.key]/100)+';background:'+r.color+';height:100%"></div>';}).join("");
+  var legs=TIR.map(function(r){return '<div style="display:flex;align-items:center;gap:4px;font-size:11px"><div style="width:9px;height:9px;border-radius:3px;background:'+r.color+';flex-shrink:0"></div><span style="color:#6b7280">'+r.label+'</span><b style="color:'+r.color+'">'+tp[r.key]+'%</b></div>';}).join("");
+  return '<div style="height:18px;border-radius:9px;overflow:hidden;display:flex;margin-bottom:10px">'+segs+'</div><div style="display:flex;flex-wrap:wrap;gap:5px 12px">'+legs+'</div>';
+}
+
+// ── 데이터 로드 ───────────────────────────────────────────────────────────────
+function loadRows(rows,name) {
+  S.rows=rows; S.stats=calcStats(rows); S.days=byDay(rows); S.hours=byHour(rows); S.meals=byMeal(rows);
+  S.fname=name; S.tab="overview"; S.selDay=S.days.length-1;
+  var cname=name.replace(/\.(csv|txt)$/i,"").replace("☁️ ","").trim(); S.clientName=cname;
+  var exists=clients.find(function(c){return c.name===cname;});
+  if(!exists){clients.push({name:cname,date:new Date().toLocaleDateString("ko-KR"),tir:S.stats.tp.tir,avg:S.stats.avg,cv:S.stats.cv,gmi:S.stats.gmi});localStorage.setItem("gluco_clients",JSON.stringify(clients));}
+  render();
+}
+function showMsg(html){var el=document.getElementById("msg");if(el)el.innerHTML=html;}
+function handleFile(file) {
+  if(!file)return;
+  showMsg('<div class="sbox">⏳ 파일 분석 중...</div>');
+  var fr=new FileReader();
+  fr.onload=function(e){var r=parse(e.target.result);if(!r||r.err){showMsg('<div class="ebox">❌ '+(r&&r.err?r.err:"파일 형식 인식 실패")+'</div>');return;}loadRows(r,file.name);};
+  fr.onerror=function(){showMsg('<div class="ebox">❌ 파일을 읽을 수 없습니다.</div>');};
+  fr.readAsText(file,"UTF-8");
+}
+function loadDemo() {
+  var now=new Date(),rows=[];
+  for(var d=13;d>=0;d--) for(var m2=0;m2<288;m2++){var ts=new Date(now-d*86400000-m2*300000),hh=ts.getHours();var base=hh>=6&&hh<=8?125:hh>=8&&hh<=10?165:hh>=12&&hh<=14?175:hh>=18&&hh<=20?160:95;rows.push({ts:ts,gl:Math.max(52,Math.min(270,Math.round(base+(Math.random()-.38)*50)))});}
+  loadRows(rows.sort(function(a,b){return a.ts-b.ts;}),"데모 고객 (김민준)");
+}
+
+// ── PDF ───────────────────────────────────────────────────────────────────────
+function printReport() {
+  if(!S.rows)return;
+  var st=S.stats,cacheKey=S.clientName+"_"+st.tp.tir+"_"+st.cv;
+  var coaching=aiCoachingCache[cacheKey]||generateCoachingFallback(S.rows,st,S.days,S.hours);
+  var memo=memos[S.clientName]||"";
+  var statsHTML='<div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:10px;margin-bottom:16px">'+[{l:"평균 혈당",v:st.avg,u:"mg/dL"},{l:"TIR",v:st.tp.tir+"%",u:"목표≥70%"},{l:"CV",v:st.cv+"%",u:"목표<36%"},{l:"GMI",v:st.gmi+"%",u:"추정HbA1c"},{l:"최고",v:st.max,u:"mg/dL"},{l:"최저",v:st.min,u:"mg/dL"},{l:"표준편차",v:st.std,u:"mg/dL"},{l:"측정일수",v:st.days,u:"일"}].map(function(s){return '<div style="background:#f7faf7;border-radius:10px;padding:12px;border:1px solid #e8f0e8"><div style="font-size:10px;color:#6b7280;margin-bottom:2px">'+s.l+'</div><div style="font-size:20px;font-weight:900;color:#1a4731">'+s.v+'</div><div style="font-size:9px;color:#9ca3af">'+s.u+'</div></div>';}).join("")+'</div>';
+  var coachingHTML=(coaching.items||[]).map(function(c){var bg=c.type==="good"?"#f0fdf4":c.type==="danger"?"#fff0f0":"#fff7ed";var tc=c.type==="good"?"#166534":c.type==="danger"?"#dc2626":"#c2410c";return '<div style="display:flex;align-items:flex-start;gap:10px;padding:10px 12px;border-radius:10px;margin-bottom:8px;background:'+bg+'"><span style="font-size:18px;flex-shrink:0">'+c.icon+'</span><div><div style="font-size:12px;font-weight:800;color:'+tc+';margin-bottom:2px">'+c.title+'</div><div style="font-size:11px;line-height:1.5;color:#374151">'+c.text+'</div>'+(c.action?'<div style="font-size:10px;font-weight:700;color:'+tc+';margin-top:4px">👉 '+c.action+'</div>':'')+'</div></div>';}).join("");
+  var html='<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"/><title>혈당 분석 리포트 - '+S.clientName+'</title><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;900&display=swap" rel="stylesheet"/><style>*{box-sizing:border-box;margin:0;padding:0}body{font-family:"Noto Sans KR",sans-serif;padding:30px;color:#1f2937;max-width:700px;margin:0 auto}@media print{.no-print{display:none}}h2{font-size:14px;font-weight:800;color:#1a4731;margin:16px 0 10px;padding-bottom:5px;border-bottom:2px solid #e8f0e8}</style></head><body>'
+    +'<div style="background:linear-gradient(135deg,#1a4731,#2d7a4f);color:#fff;padding:20px 24px;border-radius:12px;margin-bottom:20px;display:flex;justify-content:space-between;align-items:center"><div><div style="font-size:20px;font-weight:900">🌿 혈당 분석 리포트</div><div style="font-size:11px;opacity:.8;margin-top:3px">글루코솔루션 LibreView 혈당 알리미</div></div><div style="text-align:right"><div style="font-size:14px;font-weight:800">'+S.clientName+'</div><div style="font-size:11px;opacity:.8">'+st.sd+' ~ '+st.ed+' ('+st.days+'일)</div></div></div>'
+    +'<div class="no-print" style="background:#dbeafe;border-radius:10px;padding:12px 16px;margin-bottom:16px;font-size:13px;color:#1e40af;font-weight:700">💡 Ctrl+P (또는 Cmd+P) 를 눌러 PDF로 저장하세요</div>'
+    +'<h2>📊 핵심 수치</h2>'+statsHTML
+    +'<h2>🎯 혈당 범위 분포</h2><div style="height:16px;border-radius:8px;overflow:hidden;display:flex;margin-bottom:8px">'+TIR.map(function(r){return '<div style="flex:'+(st.tp[r.key]/100)+';background:'+r.color+'"></div>';}).join("")+'</div>'
+    +'<div style="display:flex;flex-wrap:wrap;gap:5px 12px;margin-bottom:16px">'+TIR.map(function(r){return '<div style="display:flex;align-items:center;gap:4px;font-size:11px"><div style="width:9px;height:9px;border-radius:2px;background:'+r.color+'"></div><span>'+r.label+'</span><b style="color:'+r.color+'">'+st.tp[r.key]+'%</b></div>';}).join("")+'</div>'
+    +'<h2>🤖 AI 분석 코칭</h2>'+(coaching.summary?'<div style="background:#f0fdf4;border-radius:10px;padding:12px;border:1px solid #bbf7d0;margin-bottom:12px;font-size:12px;color:#14532d;line-height:1.7">'+coaching.summary+'</div>':"")+coachingHTML
+    +(memo?'<h2>📝 매니저 메모</h2><div style="background:#fffbeb;border-radius:10px;padding:14px;border:1px solid #fde68a;font-size:12px;line-height:1.7;color:#78350f">'+memo.replace(/\n/g,"<br>")+'</div>':"")
+    +'<div style="text-align:center;font-size:10px;color:#9ca3af;margin-top:20px;padding-top:12px;border-top:1px solid #e8f0e8">글루코솔루션 LibreView 혈당 알리미 | '+new Date().toLocaleDateString("ko-KR")+'</div></body></html>';
+  var blob=new Blob([html],{type:"text/html;charset=utf-8"});
+  var url=URL.createObjectURL(blob);
+  var a=document.createElement("a");a.href=url;a.target="_blank";a.rel="noopener";
+  document.body.appendChild(a);a.click();document.body.removeChild(a);
+  setTimeout(function(){URL.revokeObjectURL(url);},3000);
+}
+
+// ── 메인 렌더 ─────────────────────────────────────────────────────────────────
+function render() {
+  var main=document.getElementById("main"),hr=document.getElementById("hr"),hs=document.getElementById("hdr-sub");
+  if(!S.rows) {
+    hr.innerHTML = '<button onclick="showApiKeyModal()" style="background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.3);border-radius:9px;color:#fff;font-size:18px;padding:5px 10px;cursor:pointer" title="API 키 설정">' + (GEMINI_KEY?'🔑':'⚙️') + '</button>';
+    hs.innerHTML = "매니저 전용 혈당 관리 시스템";
+    main.innerHTML = '<div class="uarea">'
+      +'<div class="hero">'
+      +'<div style="width:72px;height:72px;background:rgba(255,255,255,.15);border-radius:20px;display:flex;align-items:center;justify-content:center;margin:0 auto 18px">'
+      +'<svg width="46" height="46" viewBox="0 0 46 46" fill="none"><path d="M23 4Q23 4 8 25Q4 32 4 38Q4 44 23 44Q42 44 42 38Q42 32 38 25Z" fill="white" opacity=".95"/><polyline points="9,38 14,30 19,40 23,25 27,40 32,30 37,38" fill="none" stroke="#059669" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+      +'</div>'
+      +'<h2 style="font-size:22px;font-weight:900;color:#fff;letter-spacing:-.5px;margin-bottom:10px;line-height:1.3;position:relative;z-index:1">혈당 데이터를 AI가 분석하고<br>매니저가 코칭합니다</h2>'
+      +'<p style="font-size:13px;color:rgba(255,255,255,.75);line-height:1.8;position:relative;z-index:1">리브레뷰 CSV 업로드 한 번으로<br>전문 혈당 분석 리포트를 즉시 생성해요</p>'
+      +'<div style="display:flex;gap:6px;justify-content:center;margin-top:16px;flex-wrap:wrap;position:relative;z-index:1">'
+      +'<span style="background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.25);border-radius:20px;padding:5px 12px;font-size:11px;color:#fff;font-weight:600">👥 고객 대시보드</span>'
+      +'<span style="background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.25);border-radius:20px;padding:5px 12px;font-size:11px;color:#fff;font-weight:600">🤖 AI 코칭</span>'
+      +'<span style="background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.25);border-radius:20px;padding:5px 12px;font-size:11px;color:#fff;font-weight:600">📄 PDF 리포트</span>'
+      +'</div></div>'
+      +'<div class="upload-section">'
+      +'<div style="display:flex;align-items:center;justify-content:center;gap:8px;background:#fff;border-radius:12px;padding:10px 16px;border:1px solid #e8f0e8;box-shadow:0 2px 6px rgba(0,0,0,.04)">'
+      +'<svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="#059669" stroke-width="1.5"/><polyline points="8,12 11,15 16,9" stroke="#059669" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+      +'<span style="font-size:12px;font-weight:700;color:#065f46">FreeStyle LibreView 공식 CSV 지원</span></div>'
+      +'<div class="dz" id="dz"><div class="dz-icon">📂</div><h3>리브레뷰 CSV 업로드</h3><p>파일을 드래그하거나 클릭해서 선택하세요</p><div class="dz-fmt"><span>📄</span><span>CSV 파일</span></div></div>'
+      +'<button id="gbtn" class="gbtn" onclick="gLogin()" disabled>⏳ 구글 연결 중...</button>'
+      +'<div class="divider"><div></div><span>또는 직접 업로드</span><div></div></div>'
+      +'<div id="msg"></div>'
+      +(clients.length?'<div style="background:#fff;border-radius:13px;padding:14px;border:1px solid #e8f0e8;box-shadow:0 2px 6px rgba(0,0,0,.04)"><div style="font-size:12px;font-weight:800;color:#1a4731;margin-bottom:10px">👥 최근 고객 ('+clients.length+'명)</div>'+clients.slice(-4).reverse().map(function(c){var tir=parseFloat(c.tir),tc=tir>=70?"#2d7a4f":"#f97316";return '<div style="display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid #f3f4f6"><div style="font-size:13px;font-weight:700;color:#1f2937;flex:1">👤 '+c.name+'</div><div style="font-size:11px;font-weight:700;color:'+tc+'">TIR '+c.tir+'%</div><div style="font-size:10px;color:#9ca3af">'+c.date+'</div></div>';}).join("")+'</div>':"")
+      +'<button class="demobtn" onclick="loadDemo()">🧪 데모 고객 데이터 보기</button>'
+      +'</div>'
+      +'<div class="feat-grid">'
+      +'<div class="feat-card"><div class="fi">📈</div><h4>일별 혈당 그래프</h4><p>날짜 선택으로 24시간 패턴 확인</p></div>'
+      +'<div class="feat-card"><div class="fi">🤖</div><h4>Claude AI 코칭</h4><p>패턴 기반 맞춤 인사이트 자동 생성</p></div>'
+      +'<div class="feat-card"><div class="fi">🍱</div><h4>식사 사진 분석</h4><p>음식 사진으로 혈당 영향 예측</p></div>'
+      +'<div class="feat-card"><div class="fi">📄</div><h4>PDF 리포트</h4><p>AI 코칭 포함 전문 상담 자료 출력</p></div>'
+      +'</div></div>';
+    var dz=document.getElementById("dz");
+    dz.onclick=function(){document.getElementById("fi").click();};
+    dz.ondragover=function(e){e.preventDefault();dz.style.borderColor="#2d7a4f";dz.style.background="#f0fdf4";};
+    dz.ondragleave=function(){dz.style.borderColor="#b8d4c0";dz.style.background="#fff";};
+    dz.ondrop=function(e){e.preventDefault();dz.style.borderColor="#b8d4c0";dz.style.background="#fff";handleFile(e.dataTransfer.files[0]);};
+    return;
+  }
+  var st=S.stats;
+  hr.innerHTML='<div style="display:flex;gap:6px;align-items:center">'
+    +'<button onclick="showApiKeyModal()" style="background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.3);border-radius:9px;color:#fff;font-size:16px;padding:6px 10px;cursor:pointer" title="API 키 설정">'+(GEMINI_KEY?'🔑':'⚙️')+'</button>'
+    +'<button class="rebtn" onclick="S.rows=null;render()">🔄 새 파일</button>'
+    +'</div>';
+  hs.innerHTML=S.clientName+' · '+st.sd+' ~ '+st.ed;
+  var tbHTML=TABS.map(function(t){return '<button class="tab'+(S.tab===t.id?" on":"")+'" data-id="'+t.id+'"><span class="ei">'+t.e+'</span><span class="tl">'+t.l+'</span></button>';}).join("");
+  main.innerHTML='<div class="fbadge"><span class="fn">👤 '+S.clientName+'</span><small>'+st.days+'일</small></div>'
+    +'<div class="tabs">'+tbHTML+'</div><div class="content" id="tc"></div>';
+  document.querySelectorAll(".tab").forEach(function(btn){
+    btn.onclick=function(){S.tab=btn.dataset.id;document.querySelectorAll(".tab").forEach(function(b){b.classList.toggle("on",b.dataset.id===S.tab);});renderTab();};
+  });
+  renderTab();
+}
+
+// ── 탭 렌더 ──────────────────────────────────────────────────────────────────
+function renderTab() {
+  var el=document.getElementById("tc");if(!el)return;
+  var t=S.tab,st=S.stats,rows=S.rows,hd=S.hours,dd=S.days;
+
+  if(t==="dashboard") {
+    var tir=parseFloat(st.tp.tir),cv=parseFloat(st.cv);
+    var risk=tir<50||cv>45?"HIGH":tir<65||cv>36?"MED":"LOW";
+    var riskColor=risk==="HIGH"?"#dc2626":risk==="MED"?"#f97316":"#2d7a4f";
+    var riskLabel=risk==="HIGH"?"🔴 고위험":risk==="MED"?"🟠 주의":"🟢 양호";
+    var cacheKey=S.clientName+"_"+st.tp.tir+"_"+st.cv;
+    var coaching=aiCoachingCache[cacheKey]||generateCoachingFallback(rows,st,dd,hd);
+    el.innerHTML='<div style="font-size:15px;font-weight:900;color:#1a4731;margin-bottom:14px">👥 고객 관리 대시보드</div>'
+      +'<div style="background:linear-gradient(135deg,#1a4731,#2d7a4f);border-radius:16px;padding:16px;margin-bottom:13px;color:#fff">'
+      +'<div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:12px">'
+      +'<div><div style="font-size:11px;opacity:.75">현재 분석 고객</div><div style="font-size:18px;font-weight:900;margin-top:2px">👤 '+S.clientName+'</div><div style="font-size:10px;opacity:.7;margin-top:2px">'+st.sd+' ~ '+st.ed+' ('+st.days+'일)</div></div>'
+      +'<div style="background:'+riskColor+';border-radius:10px;padding:6px 12px;font-size:12px;font-weight:800">'+riskLabel+'</div></div>'
+      +'<div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:8px">'
+      +[{l:"평균",v:st.avg},{l:"TIR",v:st.tp.tir+"%"},{l:"CV",v:st.cv+"%"},{l:"GMI",v:st.gmi+"%"}].map(function(s){return '<div style="background:rgba(255,255,255,.12);border-radius:10px;padding:9px 8px;text-align:center"><div style="font-size:9px;opacity:.75">'+s.l+'</div><div style="font-size:16px;font-weight:900;margin-top:1px">'+s.v+'</div></div>';}).join("")
+      +'</div></div>'
+      +'<button class="pdf-btn" onclick="printReport()">📄 PDF 리포트 출력하기</button>'
+      +'<div class="card"><h3>🤖 핵심 코칭 포인트</h3>'
+      +(coaching.items||[]).slice(0,3).map(function(c){var bg=c.type==="good"?"#f0fdf4":c.type==="danger"?"#fff0f0":"#fff7ed";var tc=c.type==="good"?"#166534":c.type==="danger"?"#dc2626":"#c2410c";return '<div class="coaching-item" style="background:'+bg+'"><span class="ci-icon">'+c.icon+'</span><div class="ci-text"><h4 style="color:'+tc+'">'+c.title+'</h4><p style="color:#374151">'+c.text+'</p></div></div>';}).join("")+'</div>'
+      +'<div class="memo-box"><h3>📝 코칭 메모</h3><textarea id="memo-ta" rows="4" placeholder="고객 상담 내용, 특이사항, 다음 코칭 계획...">'+(memos[S.clientName]||"")+'</textarea><button class="memo-save" onclick="saveMemo()">저장</button><div style="clear:both"></div></div>'
+      +(clients.length?'<div class="card"><h3>👥 전체 고객 목록 ('+clients.length+'명)</h3>'+clients.slice().reverse().map(function(c){var tir2=parseFloat(c.tir),tc2=tir2>=70?"#2d7a4f":tir2>=50?"#f97316":"#dc2626";var risk2=tir2<50?"🔴":tir2<65?"🟠":"🟢";return '<div style="display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #f3f4f6"><div style="font-size:22px">👤</div><div style="flex:1"><div style="font-size:13px;font-weight:700;color:#1f2937">'+c.name+'</div><div style="font-size:10px;color:#9ca3af;margin-top:2px">'+c.date+' · 평균 '+c.avg+'</div></div><div style="text-align:right"><div style="font-size:12px;font-weight:800;color:'+tc2+'">'+risk2+' TIR '+c.tir+'%</div><div style="font-size:10px;color:#9ca3af">CV '+c.cv+'%</div></div></div>';}).join("")+'</div>':"");
+  }
+
+  else if(t==="overview") {
+    var tc=parseFloat(st.tp.tir)>=70?"#2d7a4f":"#f97316",cc=parseFloat(st.cv)<36?"#2d7a4f":"#ef4444";
+    el.innerHTML='<div style="font-size:15px;font-weight:900;color:#1a4731;margin-bottom:14px">📋 전체 요약</div>'
+      +'<div class="g2">'
+      +'<div class="sc" style="border:2px solid #2d7a4f22"><div class="lb">평균 혈당</div><div class="vl" style="color:#2d7a4f">'+st.avg+'</div><div class="un">mg/dL</div><div class="ds">GMI '+st.gmi+'% (추정 HbA1c)</div></div>'
+      +'<div class="sc" style="border:2px solid '+tc+'22"><div class="lb">목표범위 TIR</div><div class="vl" style="color:'+tc+'">'+st.tp.tir+'%</div><div class="un">70–180 mg/dL</div><div class="ds">목표 ≥ 70%</div></div>'
+      +'<div class="sc" style="border:2px solid '+cc+'22"><div class="lb">변동계수 CV</div><div class="vl" style="color:'+cc+'">'+st.cv+'%</div><div class="un">목표 &lt; 36%</div><div class="ds">'+(parseFloat(st.cv)<36?"✅ 안정적":"⚠️ 변동 큼")+'</div></div>'
+      +'<div class="sc" style="border:2px solid #6366f122"><div class="lb">표준편차</div><div class="vl" style="color:#6366f1">'+st.std+'</div><div class="un">mg/dL</div><div class="ds">중앙값 '+st.median+'</div></div>'
+      +'</div><div class="card"><h3>혈당 범위 분포</h3>'+tirBarHTML(st.tp)+'</div>'
+      +'<div style="background:linear-gradient(135deg,#f0fdf4,#dcfce7);border-radius:14px;padding:14px;border:1px solid #bbf7d0"><div style="font-size:11px;font-weight:800;color:#166534;margin-bottom:7px">🤖 AI 한줄 요약</div><p style="font-size:12px;color:#14532d;line-height:1.7">'+(parseFloat(st.tp.tir)>=70?'TIR '+st.tp.tir+'%로 우수한 상태! CV '+st.cv+'%는 '+(parseFloat(st.cv)<36?'안정적이에요 🎉':'관리가 필요합니다.'):'TIR '+st.tp.tir+'%로 개선이 필요합니다. AI 코칭 탭에서 상세 분석을 확인하세요.')+'</p></div>';
+  }
+
+  else if(t==="coaching") {
+    el.innerHTML='<div style="font-size:15px;font-weight:900;color:#1a4731;margin-bottom:14px">💎 프리미엄 인포그래픽 리포트</div>'
+      +'<div class="card" style="margin-bottom:15px;border:2px solid #4285f422">'
+      +'<h3 style="color:#1a73e8">Step 1. AI 심층 분석 의뢰</h3>'
+      +'<p style="font-size:11px;color:#6b7280;margin-bottom:12px">아래 버튼을 눌러 데이터를 복사하고, 제미나이에게 전문 분석을 요청하세요.</p>'
+      +'<button onclick="runGeminiBridge()" style="background:linear-gradient(135deg,#4285f4,#1a73e8);border:none;border-radius:10px;padding:12px;color:#fff;font-weight:800;font-size:13px;cursor:pointer;width:100%;display:flex;align-items:center;justify-content:center;gap:8px;font-family:inherit">'
+      +'🚀 데이터 복사 & 제미나이 열기</button></div>'
+      +'<div class="card" style="margin-bottom:15px;border:2px solid #05966922">'
+      +'<h3 style="color:#059669">Step 2. AI 분석 결과 반영</h3>'
+      +'<p style="font-size:11px;color:#6b7280;margin-bottom:10px">제미나이가 작성한 코칭 내용을 아래에 붙여넣어 주세요.</p>'
+      +'<textarea id="gemini-coaching-input" rows="5" style="width:100%;border:1.5px solid #e8f0e8;border-radius:10px;padding:10px;font-size:12px;font-family:inherit;resize:none;outline:none;line-height:1.6;color:#374151" placeholder="제미나이의 답변을 복사해서 여기에 붙여넣으세요..."></textarea></div>'
+      +'<button onclick="generateInfographicReport()" style="background:linear-gradient(135deg,#1a4731,#2d7a4f);border:none;border-radius:13px;padding:15px;color:#fff;font-weight:900;font-size:15px;cursor:pointer;width:100%;display:flex;align-items:center;justify-content:center;gap:10px;box-shadow:0 4px 12px rgba(26,71,49,0.2);font-family:inherit">'
+      +'📊 프리미엄 인포그래픽 리포트 생성</button>';
+  }
+
+  else if(t==="food") {
+    el.innerHTML='<div style="font-size:15px;font-weight:900;color:#1a4731;margin-bottom:5px">🍱 식사 분석</div>'
+      +'<div style="font-size:11px;color:#6b7280;margin-bottom:16px">음식 사진을 업로드하면 AI가 혈당 영향도를 분석합니다</div>'
+      +(!GEMINI_KEY?'<div style="background:#fff7ed;border:1px solid #fde68a;border-radius:12px;padding:12px;font-size:12px;color:#92400e;margin-bottom:14px">⚠️ API 키가 필요합니다.<br><button onclick="showApiKeyModal()" style="margin-top:8px;background:#92400e;border:none;border-radius:8px;padding:6px 12px;color:#fff;font-size:11px;cursor:pointer;font-family:inherit;font-weight:700">🔑 API 키 설정하기</button></div>':"")
+      +'<div id="food-upload" style="border:2px dashed #b8d4c0;border-radius:16px;padding:28px 20px;text-align:center;cursor:pointer;background:#fff;margin-bottom:14px" onclick="document.getElementById(\'food-fi\').click()">'
+      +'<div style="font-size:36px;margin-bottom:8px">📸</div>'
+      +'<div style="font-size:14px;font-weight:800;color:#1a4731;margin-bottom:5px">음식 사진 업로드</div>'
+      +'<div style="font-size:11px;color:#6b7280;line-height:1.6">클릭하거나 사진을 드래그하세요</div></div>'
+      +'<div id="food-result"></div>'
+      +(foodHistory.length?'<div class="card"><h3>📋 최근 식사 분석 기록</h3>'+foodHistory.slice(-5).reverse().map(function(f){var ic=f.impact==="높음"||f.impact==="매우높음"?"#ef4444":f.impact==="보통"?"#f59e0b":"#10b981";return '<div style="display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #f3f4f6"><div style="font-size:26px">'+f.thumb+'</div><div style="flex:1"><div style="font-size:12px;font-weight:700;color:#1f2937">'+f.foods+'</div><div style="font-size:10px;color:#9ca3af;margin-top:2px">'+f.date+(f.carbs?' · 탄수화물 '+f.carbs+'g':'')+'</div></div><div style="text-align:center"><div style="font-size:10px;color:#9ca3af">혈당영향</div><div style="font-size:13px;font-weight:800;color:'+ic+'">'+f.impact+'</div></div></div>';}).join("")+'</div>':"");
+    var fu=document.getElementById("food-upload");
+    if(fu){
+      fu.ondragover=function(e){e.preventDefault();fu.style.borderColor="#2d7a4f";fu.style.background="#f0fdf4";};
+      fu.ondragleave=function(){fu.style.borderColor="#b8d4c0";fu.style.background="#fff";};
+      fu.ondrop=function(e){e.preventDefault();fu.style.borderColor="#b8d4c0";fu.style.background="#fff";var f=e.dataTransfer.files[0];if(f&&f.type.startsWith("image/")){var tmp=document.createElement("input");tmp.type="file";Object.defineProperty(tmp,"files",{value:e.dataTransfer.files});analyzeFoodImage(tmp);}};
+    }
+    document.getElementById("food-fi").onchange=function(){analyzeFoodImage(this);};
+  }
+
+  else if(t==="graph") {
+    var selDay=S.selDay!==undefined?S.selDay:dd.length-1;if(selDay>=dd.length)selDay=dd.length-1;S.selDay=selDay;
+    var dayInfo=dd[selDay],dayRows=rows.filter(function(r){return r.ts.toLocaleDateString("ko-KR")===dayInfo.key;});
+    var dayAvg=parseFloat(dayInfo.avg),dayTir=parseFloat(dayInfo.tir);
+    var dc=dayAvg<140?"#2d7a4f":dayAvg<180?"#f59e0b":"#ef4444",dtc=dayTir>=70?"#2d7a4f":"#f97316";
+    el.innerHTML='<div style="font-size:15px;font-weight:900;color:#1a4731;margin-bottom:14px">📈 일별 혈당 그래프</div>'
+      +'<div class="card" style="padding:12px 13px;margin-bottom:10px"><div style="display:flex;align-items:center;gap:8px">'
+      +'<button onclick="if(S.selDay>0){S.selDay--;renderTab();}" style="width:34px;height:34px;border-radius:9px;border:1px solid #e8f0e8;background:#f7faf7;cursor:pointer;font-size:15px;font-family:inherit"'+(selDay===0?' disabled style="opacity:.3"':'')+'>◀</button>'
+      +'<div style="flex:1;text-align:center"><div style="font-size:14px;font-weight:800;color:#1a4731">'+dayInfo.key+'</div><div style="font-size:10px;color:#9ca3af;margin-top:1px">'+(selDay+1)+' / '+dd.length+'일</div></div>'
+      +'<button onclick="if(S.selDay<S.days.length-1){S.selDay++;renderTab();}" style="width:34px;height:34px;border-radius:9px;border:1px solid #e8f0e8;background:#f7faf7;cursor:pointer;font-size:15px;font-family:inherit"'+(selDay===dd.length-1?' disabled style="opacity:.3"':'')+'>▶</button>'
+      +'</div></div>'
+      +'<div style="margin:10px 0 4px"><select onchange="S.selDay=parseInt(this.value);renderTab();" style="width:100%;padding:9px 12px;border:1.5px solid #e8f0e8;border-radius:11px;font-size:12px;color:#1f2937;background:#fff;outline:none;font-family:inherit">'+dd.map(function(d,i){return '<option value="'+i+'"'+(i===selDay?' selected':'')+'>'+d.key+' — 평균 '+d.avg+' / TIR '+d.tir+'%</option>';}).join("")+'</select></div>'
+      +'<div class="card" style="overflow-x:auto"><h3>'+dayInfo.key+' 24시간</h3>'+(dayRows.length>=2?daySVG(dayRows):'<div style="text-align:center;padding:16px;color:#9ca3af;font-size:12px">데이터 부족</div>')+'</div>'
+      +'<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:12px">'
+      +'<div style="background:#fee2e2;border-radius:12px;padding:11px 9px;text-align:center"><div style="font-size:9px;color:#6b7280">최고</div><div style="font-size:22px;font-weight:900;color:#dc2626">'+dayInfo.max+'</div><div style="font-size:8px;color:#9ca3af">mg/dL</div></div>'
+      +'<div style="background:'+dc+'18;border-radius:12px;padding:11px 9px;text-align:center"><div style="font-size:9px;color:#6b7280">평균</div><div style="font-size:22px;font-weight:900;color:'+dc+'">'+dayInfo.avg+'</div><div style="font-size:8px;color:#9ca3af">mg/dL</div></div>'
+      +'<div style="background:#dbeafe;border-radius:12px;padding:11px 9px;text-align:center"><div style="font-size:9px;color:#6b7280">최저</div><div style="font-size:22px;font-weight:900;color:#1d4ed8">'+dayInfo.min+'</div><div style="font-size:8px;color:#9ca3af">mg/dL</div></div>'
+      +'</div>'
+      +'<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><h3 style="margin:0">당일 TIR</h3><span style="font-size:20px;font-weight:900;color:'+dtc+'">'+dayInfo.tir+'%</span></div><div style="height:12px;border-radius:7px;overflow:hidden;background:#f3f4f6"><div style="width:'+dayInfo.tir+'%;height:100%;background:'+dtc+';border-radius:7px;transition:width .8s"></div></div><div style="font-size:10px;color:#9ca3af;margin-top:5px">목표: 70% 이상 · 측정: '+dayRows.length+'건</div></div>';
+  }
+
+  else if(t==="agp") {
+    el.innerHTML='<div style="font-size:15px;font-weight:900;color:#1a4731">🔄 AGP 리포트</div>'
+      +'<div style="font-size:11px;color:#6b7280;margin:3px 0 13px">24시간 평균 혈당 패턴</div>'
+      +'<div class="card" style="overflow-x:auto">'+agpSVG(hd)
+      +'<div style="display:flex;gap:10px;justify-content:center;margin-top:10px;flex-wrap:wrap">'
+      +'<div style="display:flex;align-items:center;gap:4px;font-size:10px"><div style="width:18px;height:2.5px;background:#1a4731;border-radius:2px"></div><span style="color:#6b7280">평균</span></div>'
+      +'<div style="display:flex;align-items:center;gap:4px;font-size:10px"><div style="width:18px;height:7px;background:#6ee7b7;border-radius:2px;opacity:.8"></div><span style="color:#6b7280">25–75%</span></div>'
+      +'<div style="display:flex;align-items:center;gap:4px;font-size:10px"><div style="width:18px;height:7px;background:#bbf7d0;border-radius:2px;opacity:.7"></div><span style="color:#6b7280">10–90%</span></div>'
+      +'</div></div>'
+      +'<div class="card"><h3>시간별 평균 혈당</h3>'+hd.filter(function(d){return d.avg!==null&&d.hour%3===0;}).map(function(d){var avg=parseFloat(d.avg);var c=avg<140?"#2d7a4f":avg<180?"#f59e0b":"#ef4444";return '<div class="br"><div style="font-size:10px;color:#6b7280;width:28px;text-align:right;flex-shrink:0">'+d.hour+'시</div><div class="bt"><div class="bf" style="width:'+((avg/300)*100)+'%;background:'+c+'"></div></div><div class="bv" style="color:'+c+'">'+avg+'</div></div>';}).join("")+'</div>';
+  }
+
+  else if(t==="stats") {
+    var items=[{l:"평균 혈당",v:st.avg,u:"mg/dL",c:"#2d7a4f",d:"정상: 70-100"},{l:"중앙값",v:st.median,u:"mg/dL",c:"#6366f1",d:"50th 백분위"},{l:"최고 혈당",v:st.max,u:"mg/dL",c:"#dc2626",d:"주의: 250↑"},{l:"최저 혈당",v:st.min,u:"mg/dL",c:"#1d4ed8",d:"주의: 54↓"},{l:"표준편차(SD)",v:st.std,u:"mg/dL",c:"#7c3aed",d:"낮을수록 안정"},{l:"변동계수(CV)",v:st.cv+"%",u:"목표 <36%",c:parseFloat(st.cv)<36?"#2d7a4f":"#dc2626",d:parseFloat(st.cv)<36?"✅ 안정적":"⚠️ 관리 필요"},{l:"GMI",v:st.gmi+"%",u:"추정 HbA1c",c:"#0891b2",d:"목표 <7%"},{l:"측정 기간",v:st.days+"일",u:st.count.toLocaleString()+"건",c:"#374151",d:st.sd+"~"}];
+    el.innerHTML='<div style="font-size:15px;font-weight:900;color:#1a4731;margin-bottom:14px">🔢 통계 수치</div>'
+      +'<div class="g2">'+items.map(function(c){return '<div class="sc" style="border:2px solid '+c.c+'22"><div class="lb">'+c.l+'</div><div class="vl" style="color:'+c.c+'">'+c.v+'</div><div class="un">'+c.u+'</div><div class="ds">'+c.d+'</div></div>';}).join("")+'</div>';
+  }
+
+  else if(t==="tir") {
+    var tval=parseFloat(st.tp.tir),r2=36,cx=45,cy=45,ci=2*Math.PI*r2,off=0;
+    var arcs=TIR.map(function(rg){var pct=parseFloat(st.tp[rg.key])||0;var dash=(pct/100)*ci;var a='<circle cx="'+cx+'" cy="'+cy+'" r="'+r2+'" fill="none" stroke="'+rg.color+'" stroke-width="12" stroke-dasharray="'+dash+' '+(ci-dash)+'" stroke-dashoffset="'+(-off+ci*.25)+'"/>';off+=dash;return a;}).join("");
+    el.innerHTML='<div style="font-size:15px;font-weight:900;color:#1a4731;margin-bottom:14px">🎯 목표범위 (TIR)</div>'
+      +'<div class="card"><div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px"><div><div style="font-size:11px;color:#9ca3af">목표범위 달성률</div><div style="font-size:44px;font-weight:900;color:'+(tval>=70?"#2d7a4f":"#f97316")+';line-height:1.1">'+st.tp.tir+'%</div><div style="font-size:10px;color:#9ca3af;margin-top:3px">목표: ≥ 70%</div></div><svg width="86" height="86" viewBox="0 0 90 90">'+arcs+'</svg></div>'+tirBarHTML(st.tp)+'</div>'
+      +TIR.map(function(rg){var cur=parseFloat(st.tp[rg.key]);var ok=rg.dir==="gte"?cur>=rg.tv:cur<=rg.tv;return '<div class="tc" style="border:1.5px solid '+rg.color+'22"><div style="width:13px;height:13px;border-radius:3px;background:'+rg.color+';flex-shrink:0"></div><div style="flex:1"><div style="font-size:12px;font-weight:700;color:#1f2937">'+rg.label+'</div><div style="font-size:10px;color:#9ca3af">'+(rg.min===0?"< 54":rg.min+(rg.max===1e9?" 이상":" – "+rg.max))+" mg/dL"+'</div><div style="margin-top:5px;height:5px;background:#f3f4f6;border-radius:3px;overflow:hidden"><div style="width:'+cur+'%;height:100%;background:'+rg.color+';border-radius:3px"></div></div></div><div style="text-align:center;min-width:58px"><div style="font-size:18px;font-weight:900;color:'+(ok?"#2d7a4f":"#ef4444")+'">'+st.tp[rg.key]+'%</div><div style="font-size:10px;font-weight:700;color:'+(ok?"#2d7a4f":"#ef4444")+'">'+(ok?"✅ 달성":"❌ 미달")+'</div></div></div>';}).join("");
+  }
+
+  else if(t==="report") {
+    var cacheKey3=S.clientName+"_"+st.tp.tir+"_"+st.cv;
+    var coaching3=aiCoachingCache[cacheKey3]||generateCoachingFallback(rows,st,dd,hd);
+    el.innerHTML='<div style="font-size:15px;font-weight:900;color:#1a4731;margin-bottom:14px">📄 리포트 출력</div>'
+      +'<button class="pdf-btn" onclick="printReport()">🖨️ PDF 리포트 출력 / 저장</button>'
+      +'<div class="card"><h3>📋 리포트 미리보기</h3>'
+      +'<div style="background:#f7faf7;border-radius:11px;padding:13px;margin-bottom:10px">'
+      +'<div style="font-size:12px;font-weight:800;color:#1a4731;margin-bottom:8px">👤 '+S.clientName+'</div>'
+      +'<div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:7px;margin-bottom:10px">'
+      +[{l:"평균",v:st.avg},{l:"TIR",v:st.tp.tir+"%"},{l:"CV",v:st.cv+"%"},{l:"GMI",v:st.gmi+"%"}].map(function(s){return '<div style="background:#fff;border-radius:8px;padding:8px;text-align:center;border:1px solid #e8f0e8"><div style="font-size:9px;color:#9ca3af">'+s.l+'</div><div style="font-size:14px;font-weight:900;color:#1a4731">'+s.v+'</div></div>';}).join("")
+      +'</div>'
+      +(coaching3.items||[]).slice(0,3).map(function(c){var bg=c.type==="good"?"#f0fdf4":c.type==="danger"?"#fff0f0":"#fff7ed";var tc=c.type==="good"?"#166534":c.type==="danger"?"#dc2626":"#c2410c";return '<div style="display:flex;align-items:flex-start;gap:8px;padding:8px 10px;border-radius:9px;margin-bottom:6px;background:'+bg+'"><span style="font-size:16px">'+c.icon+'</span><div><div style="font-size:11px;font-weight:800;color:'+tc+'">'+c.title+'</div><div style="font-size:10px;color:#374151;margin-top:2px;line-height:1.5">'+c.text+'</div></div></div>';}).join("")
+      +'</div></div>'
+      +'<div class="memo-box"><h3>📝 코칭 메모 (리포트에 포함)</h3><textarea id="memo-ta" rows="4" placeholder="상담 내용, 특이사항...">'+(memos[S.clientName]||"")+'</textarea><button class="memo-save" onclick="saveMemo()">저장</button><div style="clear:both"></div></div>';
+  }
+}
+
+// ── AI 코칭 렌더 ──────────────────────────────────────────────────────────────
+async function startAICoaching() {
+  var el=document.getElementById("coaching-content");if(!el)return;
+  el.innerHTML='<div style="text-align:center;padding:40px 20px"><div style="font-size:44px;margin-bottom:14px;display:inline-block;animation:spin 1s linear infinite">⚙️</div><div style="font-size:14px;font-weight:800;color:#1a4731;margin-bottom:8px">AI 분석 중...</div><div style="font-size:12px;color:#6b7280;line-height:1.7">'+S.clientName+'님의 혈당 패턴을<br>Claude AI가 심층 분석하고 있어요</div><div style="margin-top:16px;height:4px;background:#e8f0e8;border-radius:4px;overflow:hidden"><div style="height:100%;background:linear-gradient(90deg,#2d7a4f,#3daa6e);border-radius:4px;animation:progress 2s ease-in-out infinite"></div></div></div>';
+  try {
+    var summary=buildDataSummary(S.rows,S.stats,S.days,S.hours);
+    var result=await fetchAICoaching(summary,S.clientName);
+    if(result){renderCoachingResult(result);}else{throw new Error("AI 응답을 파싱하지 못했습니다.");}
+  } catch(e) {
+    console.error("AI 코칭 오류:",e);
+    // ★ [BUG FIX] 에러 메시지를 상세하게 표시
+    renderCoachingResult(generateCoachingFallback(S.rows,S.stats,S.days,S.hours),true,e.message);
+  }
+}
+function renderCoachingResult(result,isFallback,errorMsg) {
+  var el=document.getElementById("coaching-content");if(!el)return;
+  var html="";
+  if(isFallback) {
+    html+='<div style="background:#fff0f0;border:1px solid #fcd0d0;border-radius:11px;padding:10px 13px;margin-bottom:12px;font-size:11px;color:#dc2626;line-height:1.7">'
+      +'⚠️ AI 분석 연결 실패'+(errorMsg?' — '+errorMsg:'')+'<br>'
+      +'기본 분석으로 표시됩니다.<br>'
+      +'<div style="display:flex;gap:6px;margin-top:8px">'
+      +'<button onclick="aiCoachingCache={};startAICoaching();" style="background:#dc2626;border:none;border-radius:7px;padding:5px 12px;color:#fff;font-size:11px;cursor:pointer;font-family:inherit;font-weight:700">🔄 재시도</button>'
+      +(errorMsg&&errorMsg.includes("키")?'<button onclick="showApiKeyModal()" style="background:#1a4731;border:none;border-radius:7px;padding:5px 12px;color:#fff;font-size:11px;cursor:pointer;font-family:inherit;font-weight:700">🔑 API 키 확인</button>':'')
+      +'</div></div>';
+  }
+  if(result.summary) html+='<div style="background:linear-gradient(135deg,#f0fdf4,#dcfce7);border-radius:14px;padding:14px 16px;border:1px solid #bbf7d0;margin-bottom:13px"><div style="font-size:11px;font-weight:800;color:#166534;margin-bottom:7px">🤖 AI 종합 소견</div><p style="font-size:13px;color:#14532d;line-height:1.7">'+result.summary+'</p></div>';
+  html+='<div class="coaching-box"><div class="coaching-title"><span>💡</span>코칭 포인트 ('+result.items.length+'개)</div>';
+  result.items.forEach(function(c){
+    var bg=c.type==="good"?"#f0fdf4":c.type==="danger"?"#fff0f0":"#fff7ed";
+    var tc=c.type==="good"?"#166534":c.type==="danger"?"#dc2626":"#c2410c";
+    html+='<div class="coaching-item" style="background:'+bg+'"><span class="ci-icon">'+c.icon+'</span><div class="ci-text"><h4 style="color:'+tc+'">'+c.title+'</h4><p style="color:#374151;margin-bottom:6px">'+c.text+'</p>'+(c.action?'<div style="background:'+tc+'18;border-radius:7px;padding:5px 9px;font-size:10px;font-weight:700;color:'+tc+'">👉 '+c.action+'</div>':'')+'</div></div>';
+  });
+  html+='</div>';
+  html+='<button class="pdf-btn" onclick="printReport()">📄 AI 코칭 리포트 PDF 출력</button>';
+  if(!isFallback) html+='<button onclick="aiCoachingCache={};startAICoaching();" style="width:100%;background:#fff;border:1.5px solid #2d7a4f;border-radius:13px;padding:12px;color:#2d7a4f;font-weight:700;font-size:13px;cursor:pointer;font-family:inherit;margin-bottom:8px">🔄 AI 재분석하기</button>';
+  el.innerHTML=html;
+}
+function saveMemo() {
+  var ta=document.getElementById("memo-ta");if(!ta)return;
+  memos[S.clientName]=ta.value;
+  localStorage.setItem("gluco_memos",JSON.stringify(memos));
+  var btn=document.querySelector(".memo-save");
+  if(btn){btn.textContent="✅ 저장됨";setTimeout(function(){btn.textContent="저장";},1500);}
+}
+function updateFolderBadge(){}
+
+// ── Gemini 앱 연결 브릿지 + 심층 분석 ─────────────────────────────────────────
+
+// 보조 함수: 일별 데이터 배열의 평균 계산
+function getDayAverage(dayArr) {
+  if(!dayArr || !dayArr.length) return 0;
+  var sum = 0;
+  for(var i = 0; i < dayArr.length; i++) sum += parseFloat(dayArr[i].avg);
+  return Math.round(sum / dayArr.length);
+}
+
+// 보조 함수: 특정 시간 범위의 평균 혈당
+function getHourShiftAvg(startH, endH) {
+  var vals = [];
+  for(var i = 0; i < S.hours.length; i++) {
+    var h = S.hours[i];
+    if(h.hour >= startH && h.hour <= endH && h.avg !== null) vals.push(parseFloat(h.avg));
+  }
+  if(!vals.length) return "-";
+  var sum = 0;
+  for(var j = 0; j < vals.length; j++) sum += vals[j];
+  return Math.round(sum / vals.length);
+}
+
+// 보조 함수: 이벤트 배열에서 가장 빈번한 시간대 찾기
+function getMostFrequentHour(events) {
+  if(!events || !events.length) return "-";
+  var hourCount = {};
+  for(var i = 0; i < events.length; i++) {
+    var h = events[i].ts.getHours();
+    hourCount[h] = (hourCount[h] || 0) + 1;
+  }
+  var maxH = "-", maxC = 0;
+  for(var key in hourCount) {
+    if(hourCount[key] > maxC) { maxC = hourCount[key]; maxH = key; }
+  }
+  return maxH;
+}
+
+// 심층 분석용 요약 데이터 생성
+function generateDeepAnalysisContext() {
+  var st = S.stats;
+  var rows = S.rows;
+  var dd = S.days;
+
+  // 주중/주말 분류
+  var weekdayDays = dd.filter(function(d) { return d.ts.getDay() >= 1 && d.ts.getDay() <= 5; });
+  var weekendDays = dd.filter(function(d) { return d.ts.getDay() === 0 || d.ts.getDay() === 6; });
+  var weekdayAvg = getDayAverage(weekdayDays);
+  var weekendAvg = getDayAverage(weekendDays);
+
+  // 위험 이벤트
+  var hypoEvents = rows.filter(function(r) { return r.gl < 70; });
+  var hyperEvents = rows.filter(function(r) { return r.gl > 180; });
+  var mostHypoHour = getMostFrequentHour(hypoEvents);
+  var mostHyperHour = getMostFrequentHour(hyperEvents);
+
+  var cvStatus = parseFloat(st.cv) < 36 ? "안정적" : "위험 수준";
+  var weekdayDiff = Math.abs(weekdayAvg - weekendAvg) > 20 ? "주말 변동 주의" : "일관적";
+
+  return "[고객 혈당 관리 심층 분석 데이터]\n"
+    +"고객: "+S.clientName+" | 분석 기간: "+st.sd+" ~ "+st.ed+" ("+st.days+"일)\n\n"
+    +"[1. 핵심 통계 요약]\n"
+    +"- 평균 혈당: "+st.avg+" mg/dL (GMI: "+st.gmi+"%)\n"
+    +"- 목표범위 내 시간(TIR): "+st.tp.tir+"% (관리 목표: 70% 이상)\n"
+    +"- 혈당 변동성(CV): "+st.cv+"% (관리 목표: 36% 미만) -> "+cvStatus+"\n\n"
+    +"[2. 시간 및 요일별 동적 패턴]\n"
+    +"- 시간대별 평균: 새벽(0-5시):"+getHourShiftAvg(0,5)+"mg/dL, 아침(6-9시):"+getHourShiftAvg(6,9)+"mg/dL, 낮(10-16시):"+getHourShiftAvg(10,16)+"mg/dL, 저녁(17-20시):"+getHourShiftAvg(17,20)+"mg/dL, 야간(21-23시):"+getHourShiftAvg(21,23)+"mg/dL\n"
+    +"- 요일별 비교: 주중 평균: "+weekdayAvg+"mg/dL vs 주말 평균: "+weekendAvg+"mg/dL -> "+weekdayDiff+"\n\n"
+    +"[3. 위험 및 특이사항 분석]\n"
+    +"- 저혈당(<70mg/dL): 총 "+hypoEvents.length+"건 발생 (가장 빈번한 시간: "+mostHypoHour+"시경)\n"
+    +"- 고혈당(>180mg/dL): 총 "+hyperEvents.length+"건 발생 (가장 빈번한 시간: "+mostHyperHour+"시경)\n"
+    +"- 최고/최저 지점: "+st.max+"mg/dL (최고) / "+st.min+"mg/dL (최저)\n\n"
+    +"위 데이터를 바탕으로 고객에게 제공할 14일 관리 총평, 시간대별 맞춤 행동 지침, 식단 개선 포인트를 전문적인 헬스케어 코치의 톤으로 작성해줘.";
+}
+
+function runGeminiBridge() {
+  if(!S.stats) { alert("먼저 혈당 데이터를 불러와 주세요."); return; }
+  var st = S.stats;
+  var rows = S.rows;
+
+  var context = "[Wellness Healthcare - 혈당 분석 의뢰]\n"
+    +"이 데이터는 'Premium Blood Sugar Solution' 14일 챌린지 참여 고객의 기록입니다.\n\n"
+    +"1. 핵심 수치\n"
+    +"- 고객명: "+S.clientName+"\n"
+    +"- 기간: "+st.sd+" ~ "+st.ed+"\n"
+    +"- 평균 혈당: "+st.avg+" mg/dL\n"
+    +"- 목표범위 내 비율(TIR): "+st.tp.tir+"%\n"
+    +"- 변동계수(CV): "+st.cv+"%\n"
+    +"- 추정 당화혈색소(GMI): "+st.gmi+"%\n\n"
+    +"2. 패턴 분석\n"
+    +"- 저혈당 발생: "+rows.filter(function(r){return r.gl<70;}).length+"건\n"
+    +"- 고혈당 발생: "+rows.filter(function(r){return r.gl>180;}).length+"건\n"
+    +"- 시간대별 평균: "+S.hours.filter(function(h){return h.avg;}).map(function(h){return h.hour+"시:"+h.avg;}).join(", ")+"\n\n"
+    +"이 지표를 바탕으로 헬스케어 매니저가 고객 상담 시 활용할 수 있도록\n"
+    +"① 현재 상태 총평 ② 위험 시간대 관리 전략 ③ 식단 개선 핵심 포인트를 전문적인 톤으로 리포트해줘.";
+
+  if(navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(context).then(function() {
+      completeBridge();
+    });
+  } else {
+    var textArea = document.createElement("textarea");
+    textArea.value = context;
+    textArea.style.cssText = "position:fixed;top:0;left:0;opacity:0";
+    document.body.appendChild(textArea);
+    textArea.select();
+    try {
+      document.execCommand("copy");
+      completeBridge();
+    } catch(err) {
+      alert("복사에 실패했습니다. 데이터를 직접 드래그해서 복사해 주세요.");
+    }
+    document.body.removeChild(textArea);
+  }
+}
+
+function completeBridge() {
+  alert("✅ 데이터 복사 완료!\n제미나이 창에 '붙여넣기' 하세요.");
+  window.open("https://gemini.google.com/app", "_blank");
+}
+
+// ── 프리미엄 인포그래픽 리포트 생성 ──────────────────────────────────────────
+function generateInfographicReport() {
+  var st = S.stats;
+  var geminiCoaching = document.getElementById("gemini-coaching-input").value.trim();
+
+  if(!geminiCoaching) {
+    alert("제미나이의 분석 결과를 입력창에 먼저 붙여넣어 주세요!");
+    return;
+  }
+
+  var tirVal = parseFloat(st.tp.tir);
+  var cvVal = parseFloat(st.cv);
+  var hypoCount = S.rows.filter(function(r){return r.gl<70;}).length;
+  var hyperCount = S.rows.filter(function(r){return r.gl>180;}).length;
+
+  var html = '<!DOCTYPE html><html lang="ko"><head><meta charset="UTF-8"/>'
+    +'<title>Premium Consultation Report - '+S.clientName+'</title>'
+    +'<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet"/>'
+    +'<style>'
+    +':root{--primary:#064e3b;--secondary:#059669;--accent:#fbbf24;--danger:#dc2626;--bg:#f0fdf4}'
+    +'*{box-sizing:border-box;margin:0;padding:0}'
+    +'body{font-family:"Noto Sans KR",sans-serif;background:#e5e7eb;padding:20px;display:flex;justify-content:center;-webkit-print-color-adjust:exact;print-color-adjust:exact}'
+    +'.report-card{width:950px;background:#fff;border-radius:30px;overflow:hidden;box-shadow:0 20px 40px rgba(0,0,0,0.1);position:relative}'
+    +'.header{padding:40px;background:linear-gradient(135deg,#fff,var(--bg));display:flex;justify-content:space-between;align-items:flex-end;border-bottom:1px solid #e8f0e8}'
+    +'.header h1{font-size:28px;font-weight:900;color:var(--primary)}'
+    +'.header .subtitle{font-size:18px;color:#374151;margin-top:8px;font-weight:700}'
+    +'.main-grid{display:grid;grid-template-columns:400px 510px;gap:40px;padding:40px;background:#fff;align-items:start}'
+    +'.sec-title{display:flex;align-items:center;gap:8px;font-size:18px;font-weight:900;color:var(--primary);margin-bottom:20px}'
+    +'.sec-title i{width:24px;height:24px;background:var(--secondary);color:#fff;display:flex;align-items:center;justify-content:center;border-radius:6px;font-style:normal;font-size:14px;flex-shrink:0}'
+    +'.data-summary{background:#f9fafb;border-radius:20px;padding:25px;border:1px solid #e8f0e8}'
+    +'.stat-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:15px;margin-bottom:20px}'
+    +'.stat-item{text-align:center;background:#fff;padding:15px;border-radius:15px;border:1px solid #f1f5f9;display:flex;flex-direction:column;align-items:center;justify-content:center}'
+    +'.stat-label{font-size:11px;font-weight:700;color:#64748b;margin-bottom:8px}'
+    +'.stat-value{font-size:22px;font-weight:900;color:var(--primary);line-height:1}'
+    +'.stat-unit{font-size:12px;color:#94a3b8;margin-left:2px}'
+    +'.circle-chart{width:80px;height:45px;border-radius:80px 80px 0 0;border:8px solid #e2e8f0;border-bottom:none;margin:0 auto 5px;position:relative;overflow:hidden}'
+    +'.circle-fill{position:absolute;top:0;left:0;width:100%;height:100%;border:8px solid var(--secondary);border-bottom:none;border-radius:80px 80px 0 0;transform-origin:center bottom;transform:rotate(180deg)}'
+    +'.risk-card{display:flex;gap:15px;margin-bottom:15px;background:#f0f9ff;padding:20px;border-radius:15px;border:1px solid #bae6fd}'
+    +'.risk-icon{font-size:24px;flex-shrink:0}'
+    +'.risk-text h4{font-size:15px;color:#0369a1;margin-bottom:5px;font-weight:800}'
+    +'.risk-text p{font-size:12px;color:#334155;line-height:1.6}'
+    +'.right-col{width:510px}'
+    +'.coaching-area{background:var(--bg);border-radius:20px;padding:30px;border:1px solid #bbf7d0;width:100%}'
+    +'.coaching-text{font-size:13px;color:var(--primary);line-height:1.8;word-break:keep-all;overflow-wrap:break-word}'
+    +'.coaching-text b{color:var(--danger);font-weight:700}'
+    +'.diet-table{width:100%;border-collapse:collapse;margin-top:20px;background:#fff;border-radius:12px;overflow:hidden;border:1px solid #f1f5f9}'
+    +'.diet-table th{background:#f1f5f9;padding:12px;font-size:12px;color:#475569;text-align:left}'
+    +'.diet-table td{padding:12px;border-bottom:1px solid #f1f5f9;font-size:12px;color:#1f2937}'
+    +'@media print{body{padding:0;background:#fff;width:210mm;height:297mm}.report-card{box-shadow:none;width:100%;border-radius:0}.main-grid{gap:30px;padding:30px;grid-template-columns:380px 480px}.right-col{width:480px}.no-print{display:none}}'
+    +'</style></head><body>'
+    +'<div class="report-card">'
+    +'<div class="header"><div>'
+    +'<div class="sec-title" style="margin-bottom:5px"><i>📊</i> AI 심층 상담 리포트</div>'
+    +'<h1>'+S.clientName+' 고객님 \'Premium Blood Sugar Solution\' 14일 챌린지</h1>'
+    +'<p class="subtitle">'+st.sd+' ~ '+st.ed+'</p>'
+    +'</div><div style="text-align:right">'
+    +'<p style="font-weight:900;color:var(--primary);margin-top:10px">Wellness Healthcare</p>'
+    +'</div></div>'
+    +'<div class="main-grid"><div class="left-col">'
+    +'<div class="sec-title"><i>✅</i> 핵심 데이터 요약</div>'
+    +'<div class="data-summary">'
+    +'<div class="stat-row">'
+    +'<div class="stat-item"><div class="stat-label">TIR (목표범위 내 비율)</div>'
+    +'<div class="circle-chart"><div class="circle-fill" style="transform:rotate('+((tirVal/100)*180)+'deg)"></div></div>'
+    +'<div class="stat-value">'+st.tp.tir+'%</div>'
+    +'<div style="font-size:9px;color:var(--secondary);font-weight:700">'+(tirVal>=70?'이상적인 관리 상태':'개선 필요')+'</div></div>'
+    +'<div class="stat-item"><div class="stat-label">GMI (당화혈색소 추정)</div>'
+    +'<div style="height:45px;display:flex;align-items:flex-end;justify-content:center;gap:3px;margin-bottom:5px">'
+    +'<div style="width:8px;height:40%;background:#e2e8f0;border-radius:2px"></div>'
+    +'<div style="width:8px;height:80%;background:var(--secondary);border-radius:2px"></div>'
+    +'<div style="width:8px;height:50%;background:#e2e8f0;border-radius:2px"></div></div>'
+    +'<div class="stat-value">'+st.gmi+'%</div>'
+    +'<div style="font-size:9px;color:var(--secondary);font-weight:700">'+(parseFloat(st.gmi)<7?'안정권':'주의 필요')+'</div></div>'
+    +'<div class="stat-item"><div class="stat-label">CV (변동계수)</div>'
+    +'<div style="height:45px;display:flex;align-items:center;justify-content:center;margin-bottom:5px">'
+    +'<svg width="60" height="30" viewBox="0 0 60 30"><path d="M0,15 Q15,5 30,25 T60,10" fill="none" stroke="#6366f1" stroke-width="2"/></svg></div>'
+    +'<div class="stat-value">'+st.cv+'%</div>'
+    +'<div style="font-size:9px;color:#6366f1;font-weight:700">'+(cvVal<36?'안정적':'변동 큼')+'</div></div>'
+    +'</div>'
+    +'<div class="stat-row">'
+    +'<div class="stat-item"><div class="stat-label">평균 혈당</div><div class="stat-value">'+st.avg+'<span class="stat-unit">mg/dL</span></div></div>'
+    +'<div class="stat-item"><div class="stat-label">저혈당 발생 ⚠️</div><div class="stat-value" style="color:var(--danger)">'+hypoCount+'<span class="stat-unit">건</span></div></div>'
+    +'<div class="stat-item"><div class="stat-label">고혈당 발생</div><div class="stat-value">'+hyperCount+'<span class="stat-unit">건</span></div></div>'
+    +'</div></div>'
+    +'<div class="sec-title" style="margin-top:40px"><i>🕒</i> 위험 시간대 및 관리 전략 ⚠️</div>'
+    +'<div class="risk-card"><div class="risk-icon">🌙</div><div class="risk-text">'
+    +'<h4>야간 저혈당 주의 (03:00 ~ 06:00)</h4>'
+    +'<p>새벽 시간대 평균 수치가 낮게 관찰됩니다. 취침 전 복합 탄수화물 소량 섭취나 운동 강도 조절이 필요합니다.</p>'
+    +'</div></div>'
+    +'<div class="risk-card" style="background:#fff7ed;border-color:#ffedd5"><div class="risk-icon" style="color:#f97316">☀️</div><div class="risk-text">'
+    +'<h4>급격한 변동 관리 (08:00 / 15:00)</h4>'
+    +'<p>식후 스파이크가 나타나는 시간대입니다. 식사 순서(채소-단백질-탄수화물) 준수를 권장합니다.</p>'
+    +'</div></div></div>'
+    +'<div class="right-col">'
+    +'<div class="sec-title"><i>🏆</i> [현재 상태 총평]</div>'
+    +'<div class="coaching-area"><div class="coaching-text">'
+    +geminiCoaching.replace(/\n/g,"<br>")
+    +'</div></div>'
+    +'<div class="sec-title" style="margin-top:30px"><i>🍴</i> 식단 개선 핵심 포인트</div>'
+    +'<table class="diet-table">'
+    +'<tr><th>구분</th><th>개선 포인트</th><th>기대 효과</th></tr>'
+    +'<tr><td>저혈당 예방</td><td>석식 단백질 비중 강화</td><td>야간 급격한 하락 방지</td></tr>'
+    +'<tr><td>스파이크 억제</td><td>거꾸로 식사법 적용</td><td>식후 정점 수치 하향</td></tr>'
+    +'<tr><td>간식 교체</td><td>당류 제한, 견과류 섭취</td><td>오후 변동 폭 감소</td></tr>'
+    +'</table>'
+    +'<div style="margin-top:20px;padding:20px;background:#f8fafc;border-radius:15px;border:1px solid #e2e8f0;font-size:12px;color:#64748b">'
+    +'<strong>[상담 가이드]</strong><br>'
+    +'이 리포트를 바탕으로 고객님께 \'Premium Blood Sugar Solution\'의 안정적인 관리 효과를 설명하고, 위 식단표를 카카오톡으로 전송해 주세요.'
+    +'</div></div></div></div>'
+    +'<div class="no-print" style="position:fixed;bottom:30px;right:30px">'
+    +'<button onclick="window.print()" style="background:var(--primary);color:#fff;border:none;border-radius:50px;padding:15px 35px;font-weight:900;cursor:pointer;box-shadow:0 10px 20px rgba(0,0,0,0.2);font-size:16px;font-family:inherit">🖨️ 프리미엄 리포트 출력</button></div>'
+    +'</body></html>';
+
+  var blob = new Blob([html], {type:"text/html;charset=utf-8"});
+  var url = URL.createObjectURL(blob);
+  window.open(url, "_blank");
+}
+
+// ── 초기화 ────────────────────────────────────────────────────────────────────
+document.getElementById("fi").onchange=function(e){handleFile(e.target.files[0]);};
+loadGsi();
+render();
+</script>
+</body>
+</html>
