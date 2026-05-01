@@ -1,0 +1,239 @@
+
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: var(--font-sans); }
+  .container { padding: 1rem 0; }
+  .apps-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+  .app-card {
+    background: var(--color-background-primary);
+    border: 0.5px solid var(--color-border-tertiary);
+    border-radius: var(--border-radius-lg);
+    padding: 1.25rem;
+    cursor: pointer;
+    transition: border-color 0.2s;
+  }
+  .app-card:hover { border-color: var(--color-border-secondary); }
+  .app-card.active { border: 2px solid var(--color-border-info); }
+  .app-header { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+  .app-icon {
+    width: 48px; height: 48px; border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px; flex-shrink: 0;
+  }
+  .app-name { font-size: 16px; font-weight: 500; color: var(--color-text-primary); }
+  .app-category { font-size: 12px; color: var(--color-text-secondary); margin-top: 2px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+  .tag {
+    font-size: 11px; padding: 3px 8px;
+    border-radius: var(--border-radius-md);
+    font-weight: 500;
+  }
+  .tag-teal { background: #E1F5EE; color: #0F6E56; }
+  .tag-blue { background: #E6F1FB; color: #185FA5; }
+  .tag-coral { background: #FAECE7; color: #993C1D; }
+  .tag-purple { background: #EEEDFE; color: #534AB7; }
+  .tag-amber { background: #FAEEDA; color: #854F0B; }
+  .divider { border: none; border-top: 0.5px solid var(--color-border-tertiary); margin: 10px 0; }
+  .detail-label { font-size: 12px; color: var(--color-text-secondary); margin-bottom: 4px; }
+  .detail-text { font-size: 13px; color: var(--color-text-primary); line-height: 1.6; }
+  .insights-box {
+    background: var(--color-background-secondary);
+    border-radius: var(--border-radius-md);
+    padding: 12px 14px; margin-top: 10px;
+  }
+  .insights-title { font-size: 12px; font-weight: 500; color: var(--color-text-secondary); margin-bottom: 6px; }
+  .insight-item { font-size: 12px; color: var(--color-text-primary); padding: 3px 0; display: flex; gap: 6px; }
+  .dot { color: var(--color-text-secondary); }
+  .section-title { font-size: 13px; font-weight: 500; color: var(--color-text-secondary); margin-bottom: 12px; letter-spacing: 0.04em; }
+  .summary-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 20px; }
+  .summary-card {
+    background: var(--color-background-secondary);
+    border-radius: var(--border-radius-md);
+    padding: 12px;
+    text-align: center;
+  }
+  .summary-num { font-size: 22px; font-weight: 500; color: var(--color-text-primary); }
+  .summary-lbl { font-size: 11px; color: var(--color-text-secondary); margin-top: 2px; }
+  .learn-btn {
+    margin-top: 10px; width: 100%; padding: 8px;
+    font-size: 13px; border-radius: var(--border-radius-md);
+    cursor: pointer; text-align: center;
+    border: 0.5px solid var(--color-border-secondary);
+    background: transparent; color: var(--color-text-primary);
+  }
+  .learn-btn:hover { background: var(--color-background-secondary); }
+</style>
+
+<div class="container">
+  <p style="font-size:13px; color:var(--color-text-secondary); margin-bottom:16px;">카드를 클릭하면 상세 정보를 확인하세요</p>
+
+  <div class="section-title">세계 최고 헬스케어 앱 디자인 TOP 5</div>
+  <div class="apps-grid" id="appsGrid"></div>
+
+  <div class="summary-grid">
+    <div class="summary-card">
+      <div class="summary-num">5</div>
+      <div class="summary-lbl">참고 앱</div>
+    </div>
+    <div class="summary-card">
+      <div class="summary-num">3</div>
+      <div class="summary-lbl">핵심 UX 패턴</div>
+    </div>
+    <div class="summary-card">
+      <div class="summary-num">15+</div>
+      <div class="summary-lbl">디자인 인사이트</div>
+    </div>
+  </div>
+</div>
+
+<script>
+const apps = [
+  {
+    name: "Apple Health",
+    category: "종합 건강 허브",
+    icon: "🏥",
+    iconBg: "#E6F1FB",
+    tags: [
+      { label: "데이터 시각화", cls: "tag-blue" },
+      { label: "통합 허브", cls: "tag-teal" },
+      { label: "미니멀 UI", cls: "tag-blue" },
+    ],
+    desc: "모든 건강 데이터를 한 곳에 모으는 마스터 허브. 링 형태의 활동 요약, 카드 기반 대시보드로 복잡한 데이터를 직관적으로 표현.",
+    colorTheme: "흰색 + 애플 레드/그린/블루 (의미별 색상 코딩)",
+    uxPatterns: [
+      "링 기반 목표 달성 시각화",
+      "카테고리별 카드 레이아웃",
+      "타임라인 형태의 건강 기록",
+      "웨어러블 기기 원활한 통합",
+    ],
+    balanceRef: "3발란스 연계: 세 가지 지표를 링 3개로 시각화하는 방식 차용 추천",
+    prompt: "Apple Health 앱의 링 시각화 디자인을 3발란스 앱에 어떻게 응용할 수 있을까요?"
+  },
+  {
+    name: "Calm",
+    category: "명상 · 수면 · 스트레스",
+    icon: "🌊",
+    iconBg: "#E1F5EE",
+    tags: [
+      { label: "감성 UX", cls: "tag-teal" },
+      { label: "몰입형 배경", cls: "tag-teal" },
+      { label: "다크/라이트 모드", cls: "tag-purple" },
+    ],
+    desc: "자연 배경 이미지와 부드러운 색감으로 시각적 평온함을 구현. 홈 화면에서 즉시 콘텐츠 접근, 최소한의 탭으로 핵심 기능 도달.",
+    colorTheme: "딥 블루/그린 그라디언트 + 부드러운 파스텔 오버레이",
+    uxPatterns: [
+      "풀스크린 자연 배경으로 감정 유도",
+      "일일 추천 콘텐츠 전면 배치",
+      "숨쉬기 애니메이션 (expand/contract)",
+      "수면/명상/음악 3탭 간결 구조",
+    ],
+    balanceRef: "3발란스 연계: 정신 밸런스 영역에 호흡 시각화 애니메이션 적용 추천",
+    prompt: "Calm 앱의 감성적 UX 디자인 요소를 3발란스 정신 건강 영역에 적용하는 방법은?"
+  },
+  {
+    name: "Nike Run Club",
+    category: "피트니스 · 러닝",
+    icon: "⚡",
+    iconBg: "#EEEDFE",
+    tags: [
+      { label: "모션 디자인", cls: "tag-purple" },
+      { label: "소셜 챌린지", cls: "tag-coral" },
+      { label: "코칭 UX", cls: "tag-purple" },
+    ],
+    desc: "대담한 타이포그래피와 고대비 블랙/화이트 미학. 운동 중 최소 인터랙션으로 핵심 지표만 표시, 완료 후 성취감 극대화 화면 제공.",
+    colorTheme: "블랙 + 화이트 주조, 네온 포인트 (오렌지/라임그린)",
+    uxPatterns: [
+      "운동 중 풀스크린 페이스 표시",
+      "뱃지/트로피 gamification 시스템",
+      "친구 응원 기능 (소셜 동기부여)",
+      "오디오 가이드 런 (코치 음성)",
+    ],
+    balanceRef: "3발란스 연계: 신체 밸런스 달성 시 성취 애니메이션/뱃지 시스템 참고",
+    prompt: "Nike Run Club의 gamification 요소를 3발란스 앱의 목표 달성 시스템에 어떻게 적용할까요?"
+  },
+  {
+    name: "Strava",
+    category: "운동 소셜 · 분석",
+    icon: "🗺️",
+    iconBg: "#FAECE7",
+    tags: [
+      { label: "데이터 분석", cls: "tag-coral" },
+      { label: "소셜 피드", cls: "tag-coral" },
+      { label: "지도 통합", cls: "tag-amber" },
+    ],
+    desc: "소셜 미디어 피드 형식으로 운동 기록 공유. 상세한 퍼포먼스 차트와 세그먼트 리더보드로 경쟁 동기 자극.",
+    colorTheme: "딥 오렌지 (#FC4C02) 브랜드 컬러 + 다크 그레이 배경",
+    uxPatterns: [
+      "활동 피드 카드 (SNS 형식)",
+      "GPS 루트 히트맵 시각화",
+      "주간/월간 볼륨 바 차트",
+      "세그먼트 리더보드 경쟁 구조",
+    ],
+    balanceRef: "3발란스 연계: 주간 밸런스 트렌드를 바 차트로 표시하는 방식 참고",
+    prompt: "Strava의 주간 트렌드 차트 방식을 3발란스의 밸런스 추적 화면에 어떻게 적용할 수 있을까요?"
+  },
+  {
+    name: "Headspace",
+    category: "마음챙김 · 웰빙",
+    icon: "🧠",
+    iconBg: "#FAEEDA",
+    tags: [
+      { label: "캐릭터 일러스트", cls: "tag-amber" },
+      { label: "진행률 시각화", cls: "tag-amber" },
+      { label: "단계적 학습", cls: "tag-teal" },
+    ],
+    desc: "독자적인 캐릭터 일러스트로 친근함 형성. 코스 기반 구조로 사용자가 명확한 학습 여정을 느낌. 부드러운 애니메이션과 따뜻한 색상 팔레트.",
+    colorTheme: "오렌지/살구색 + 딥 네이비 + 옐로우 일러스트",
+    uxPatterns: [
+      "온보딩 목표 설정 (맞춤화 시작)",
+      "스트릭(streak) 연속 기록 동기",
+      "일일 명상 '오늘의 추천' 카드",
+      "학습 진행률 원형 프로그레스바",
+    ],
+    balanceRef: "3발란스 연계: 온보딩에서 3가지 밸런스 목표 설정, 스트릭 시스템 적용 추천",
+    prompt: "Headspace의 스트릭 시스템과 온보딩 방식을 3발란스 앱에 적용하는 디자인 아이디어를 알려주세요."
+  },
+];
+
+let activeIdx = null;
+
+function render() {
+  const grid = document.getElementById('appsGrid');
+  grid.innerHTML = apps.map((app, i) => `
+    <div class="app-card ${activeIdx === i ? 'active' : ''}" onclick="toggle(${i})">
+      <div class="app-header">
+        <div class="app-icon" style="background:${app.iconBg}">${app.icon}</div>
+        <div>
+          <div class="app-name">${app.name}</div>
+          <div class="app-category">${app.category}</div>
+        </div>
+      </div>
+      <div class="tags">${app.tags.map(t => `<span class="tag ${t.cls}">${t.label}</span>`).join('')}</div>
+      <hr class="divider">
+      <div class="detail-label">앱 특징</div>
+      <div class="detail-text">${app.desc}</div>
+      ${activeIdx === i ? `
+        <hr class="divider">
+        <div class="detail-label" style="margin-bottom:4px">색상 테마</div>
+        <div class="detail-text" style="margin-bottom:10px">${app.colorTheme}</div>
+        <div class="insights-box">
+          <div class="insights-title">핵심 UX 패턴</div>
+          ${app.uxPatterns.map(p => `<div class="insight-item"><span class="dot">·</span><span>${p}</span></div>`).join('')}
+        </div>
+        <div class="insights-box" style="margin-top:8px; border: 0.5px solid var(--color-border-info);">
+          <div class="insights-title" style="color:var(--color-text-info)">3발란스 앱 참고 포인트</div>
+          <div class="insight-item"><span>${app.balanceRef}</span></div>
+        </div>
+        <button class="learn-btn" onclick="event.stopPropagation(); sendPrompt('${app.prompt}')">더 자세히 물어보기 ↗</button>
+      ` : ''}
+    </div>
+  `).join('');
+}
+
+function toggle(i) {
+  activeIdx = activeIdx === i ? null : i;
+  render();
+}
+
+render();
+</script>

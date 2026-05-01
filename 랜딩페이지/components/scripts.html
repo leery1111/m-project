@@ -1,0 +1,48 @@
+<script>
+(function(){
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});
+  },{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+  document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
+})();
+(function(){
+  var bar=document.getElementById('scrollBar'); if(!bar) return;
+  var ticking=false;
+  function upd(){var h=document.documentElement;var total=(h.scrollHeight-h.clientHeight)||1;bar.style.width=(h.scrollTop/total*100)+'%';ticking=false;}
+  window.addEventListener('scroll',function(){if(!ticking){requestAnimationFrame(upd);ticking=true;}},{passive:true});
+})();
+(function(){
+  var btn=document.getElementById('menuBtn'), nav=document.getElementById('mainNav');
+  if(!btn||!nav) return;
+  btn.addEventListener('click',function(){var open=nav.classList.toggle('open');btn.setAttribute('aria-expanded',open?'true':'false');});
+})();
+(function(){
+  var items=document.querySelectorAll('.nav-item'); var hoverTimer=null;
+  function closeAll(except){items.forEach(function(it){if(it===except) return;it.classList.remove('open');var b=it.querySelector('button');if(b) b.setAttribute('aria-expanded','false');});}
+  items.forEach(function(it){
+    var btn=it.querySelector('button'); if(!btn) return;
+    btn.addEventListener('click',function(e){e.preventDefault();var isOpen=it.classList.toggle('open');btn.setAttribute('aria-expanded',isOpen?'true':'false');if(isOpen) closeAll(it);});
+    if(window.matchMedia('(min-width:901px)').matches){
+      it.addEventListener('mouseenter',function(){clearTimeout(hoverTimer);hoverTimer=setTimeout(function(){closeAll(it);it.classList.add('open');btn.setAttribute('aria-expanded','true');},150);});
+      it.addEventListener('mouseleave',function(){clearTimeout(hoverTimer);hoverTimer=setTimeout(function(){it.classList.remove('open');btn.setAttribute('aria-expanded','false');},200);});
+    }
+  });
+  document.addEventListener('keydown',function(e){if(e.key==='Escape') closeAll(null);});
+  document.addEventListener('click',function(e){if(!e.target.closest('.nav-item')) closeAll(null);});
+})();
+(function(){
+  var page=document.body.getAttribute('data-page');
+  var map={home:null,company:'company',business:'company',patents:'company',managers:'company',gluco:'gluco',vcgm:'gluco',organic:'organic','3balance':'3balance'};
+  var key=map[page]; if(!key) return;
+  var it=document.querySelector('.nav-item[data-menu="'+key+'"]');
+  if(it){ it.classList.add('is-active'); it.setAttribute('aria-current','page'); }
+})();
+document.querySelectorAll('#mainNav a').forEach(function(a){
+  a.addEventListener('click',function(){var nav=document.getElementById('mainNav'); if(nav) nav.classList.remove('open');});
+});
+(function(){
+  var c=document.querySelector('.cinematic');
+  if(!c) return;
+  requestAnimationFrame(function(){c.classList.add('in-view');});
+})();
+</script>

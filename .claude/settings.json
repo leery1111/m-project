@@ -1,0 +1,23 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(node -e ':*)",
+      "WebSearch",
+      "Bash(node -e \"const fs=require\\('fs'\\),h=fs.readFileSync\\('vcgm-senior.html','utf8'\\);const m=h.match\\(/<script>\\([\\\\s\\\\S]*\\)<\\\\/script>\\\\s*<\\\\/body>/\\);if\\(!m\\){console.log\\('no match'\\);process.exit\\(1\\);}try{new Function\\(m[1]\\);console.log\\('JS OK',m[1].length\\);}catch\\(e\\){console.log\\('JS ERR',e.message\\);}\")",
+      "Bash(sed -n '12,30p' vcgm-senior.html)",
+      "Bash(sed -n '405,420p' vcgm-senior.html)",
+      "Bash(grep -nE '^\\\\s*\\\\`;?\\\\s*$|\\\\`$' \"c:/Users/SAMSUNG/Desktop/앱개발/글루코/3balance/src/app/page.tsx\")",
+      "WebFetch(domain:raw.githubusercontent.com)",
+      "WebFetch(domain:api.github.com)",
+      "Bash(rm -f \"c:/Users/SAMSUNG/Desktop/앱개발/글루코/hero-frames/\"*.webp)",
+      "Bash(/c/Users/SAMSUNG/AppData/Local/Microsoft/WinGet/Packages/Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe/ffmpeg-8.1-full_build/bin/ffmpeg.exe -i c:/Users/SAMSUNG/Desktop/앱개발/글루코/이미지_기반_그라운드뷰_동영상_생성.mp4 -vf 'fps=8,scale=-1:1080,pad=1920:1080:\\(ow-iw\\)/2:0:color=0x09090b' -c:v libwebp -quality 82 -compression_level 4 c:/Users/SAMSUNG/Desktop/앱개발/글루코/hero-frames/frame_%03d.webp -y)",
+      "Bash(start \"\" \"c:\\\\Users\\\\SAMSUNG\\\\Desktop\\\\앱개발\\\\글루코\\\\랜딩페이지\\\\index.html\")",
+      "Bash(/c/Users/SAMSUNG/AppData/Local/Microsoft/WinGet/Packages/Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe/ffmpeg-8.1-full_build/bin/ffprobe.exe -v quiet -show_entries stream=width,height,duration,bit_rate,codec_name -of default c:/Users/SAMSUNG/Desktop/앱개발/글루코/랜딩페이지/Video_Generation_From_Attached_Photo.mp4)",
+      "Bash(/c/Users/SAMSUNG/AppData/Local/Microsoft/WinGet/Packages/Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe/ffmpeg-8.1-full_build/bin/ffmpeg.exe -ss 0 -i c:/Users/SAMSUNG/Desktop/앱개발/글루코/랜딩페이지/home-img/hero-intro.mp4 -frames:v 1 -q:v 1 c:/Users/SAMSUNG/Desktop/앱개발/글루코/랜딩페이지/home-img/hero-intro-poster.jpg -y)",
+      "Bash(node scripts/build-components.js)",
+      "Bash(node scripts/build-sitemap.js)",
+      "Bash(node .tmp-jp-translate.js)",
+      "Bash(rm .tmp-jp-translate.js)"
+    ]
+  }
+}

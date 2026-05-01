@@ -1,0 +1,13 @@
+{
+  "name": "wellness-hc-landing",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Wellness HealthCare landing page build tooling",
+  "scripts": {
+    "build": "node scripts/build-components.js && node scripts/build-sitemap.js",
+    "build:og": "node scripts/build-og-image.js"
+  },
+  "dependencies": {
+    "@resvg/resvg-js": "^2.6.2"
+  }
+}

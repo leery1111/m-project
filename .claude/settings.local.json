@@ -18,7 +18,10 @@
       "Bash(mkdir -p \"c:/Users/SAMSUNG/Desktop/웰니스헬스케어_배포\")",
       "Bash(cp \"c:/Users/SAMSUNG/Desktop/앱개발/글루코/랜딩페이지/웰니스헬스케어_detail.html\" \"c:/Users/SAMSUNG/Desktop/웰니스헬스케어_배포/\")",
       "Bash(cp -r \"c:/Users/SAMSUNG/Desktop/앱개발/글루코/랜딩페이지/img\" \"c:/Users/SAMSUNG/Desktop/웰니스헬스케어_배포/\")",
-      "Bash(gh auth:*)"
+      "Bash(gh auth:*)",
+      "Bash(taskkill //F //IM python.exe)",
+      "Bash(node -e ':*)",
+      "Bash(npx create-next-app@latest 3balance --typescript --tailwind --eslint --app --src-dir --import-alias \"@/*\" --use-npm --yes)"
     ]
   }
 }

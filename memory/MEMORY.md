@@ -1,0 +1,3 @@
+- [작업 파이프라인](workflow_pipeline.md) — planner→searching→generator→design→evaluator→cx, 단계별 사전 보고 필수
+- [중복 기능 확인](feedback_search_duplicates.md) — 버그 수정 전 동일 이름 요소가 여러 개인지 grep 필수 확인
+- [business.html 신설 인계](project_business_page.md) — 2026-04-25 시작, 새 세션 이어감. 미답변 3가지(카피 톤/면책 강도/메뉴 라벨) 확인 후 KO→EN→ZH 작성

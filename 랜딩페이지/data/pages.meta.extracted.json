@@ -1,0 +1,842 @@
+{
+  "index.html": {
+    "ko": {
+      "title": "웰니스헬스케어 — 디지털 헬스케어·메디컬푸드 회사",
+      "description": "디지털 헬스케어와 첨가물 제로 메디컬푸드를 연결하는 웰니스헬스케어는 디바이스 기반 혈당 관리, 식사, 생활기록, AI 코칭을 하나로 묶어 개인 맞춤 건강관리 솔루션을 만들어갑니다.",
+      "keywords": "웰니스헬스케어, 디지털 헬스케어, 메디컬푸드, 혈당 관리, 프리미엄 혈당솔루션, 데일리 오가닉 프리미엄, 3 밸런스 다이어트, vCGM, 혈당 예측 앱, 회복디자이너 안나",
+      "ogType": "website",
+      "ogTitle": "웰니스헬스케어 — 디지털 헬스케어·메디컬푸드 회사",
+      "ogDescription": "혈당 관리와 생활습관 개선을 중심으로 제품·앱·데이터·코칭을 연결합니다.",
+      "ogImage": "img/logo.png",
+      "ogUrl": "https://wellnesshealthcare.co.kr/",
+      "ogLocale": "ko_KR",
+      "canonical": "https://wellnesshealthcare.co.kr/",
+      "alternates": [
+        {
+          "hreflang": "ko",
+          "href": "https://wellnesshealthcare.co.kr/"
+        },
+        {
+          "hreflang": "en",
+          "href": "https://wellnesshealthcare.co.kr/en/index.html"
+        },
+        {
+          "hreflang": "x-default",
+          "href": "https://wellnesshealthcare.co.kr/"
+        }
+      ]
+    },
+    "en": {
+      "title": "Wellness HealthCare — Digital Healthcare & Medical Food Company (Korea)",
+      "description": "Wellness HealthCare (웰니스헬스케어) is a Korean Digital Healthcare and Medical Food company connecting products, apps, data, and coaching around blood-sugar management and lifestyle change. Partnership & distribution inquiries welcome.",
+      "keywords": "Wellness HealthCare, Korean Medical Food, Digital Healthcare Korea, Premium Glucose Solution, Daily Organic Premium, vCGM app, 3balance diet, B2B partnership, OEM, K-wellness",
+      "ogType": "website",
+      "ogTitle": "Wellness HealthCare — Digital Healthcare & Medical Food Company (Korea)",
+      "ogDescription": "A Korean Digital Healthcare and Medical Food company connecting products, apps, data, and coaching around blood-sugar management and lifestyle change.",
+      "ogImage": "../img/logo.png",
+      "ogUrl": "https://wellnesshealthcare.co.kr/en/index.html",
+      "ogLocale": "en_US",
+      "canonical": "https://wellnesshealthcare.co.kr/en/index.html",
+      "alternates": [
+        {
+          "hreflang": "ko",
+          "href": "https://wellnesshealthcare.co.kr/"
+        },
+        {
+          "hreflang": "en",
+          "href": "https://wellnesshealthcare.co.kr/en/index.html"
+        },
+        {
+          "hreflang": "x-default",
+          "href": "https://wellnesshealthcare.co.kr/"
+        }
+      ]
+    },
+    "zh": {
+      "title": "Wellness HealthCare（韩国健康保健）— 数字健康与医疗食品公司",
+      "description": "Wellness HealthCare（韩国健康保健）是一家以血糖管理与生活方式改善为核心，连接产品、App、数据与教练服务的韩国数字健康与医疗食品公司。欢迎 OEM、代理经销与跨境合作咨询。",
+      "keywords": "Wellness HealthCare, 韩国健康保健, 韩国医疗食品, 数字健康韩国, 血糖管理, 优质血糖解决方案, 每日有机优选, vCGM 应用, 3balance 饮食, B2B 合作, OEM, 跨境电商, K-wellness",
+      "ogType": "website",
+      "ogTitle": "Wellness HealthCare（韩国健康保健）— 数字健康与医疗食品公司",
+      "ogDescription": "韩国数字健康与医疗食品公司，以血糖管理与生活方式改善为核心，连接产品、App、数据与教练服务。",
+      "ogImage": "../img/logo.png",
+      "ogUrl": "https://wellnesshealthcare.co.kr/zh/index.html",
+      "ogLocale": "zh_CN",
+      "canonical": "https://wellnesshealthcare.co.kr/zh/index.html",
+      "alternates": [
+        {
+          "hreflang": "ko",
+          "href": "https://wellnesshealthcare.co.kr/"
+        },
+        {
+          "hreflang": "en",
+          "href": "https://wellnesshealthcare.co.kr/en/index.html"
+        },
+        {
+          "hreflang": "zh-CN",
+          "href": "https://wellnesshealthcare.co.kr/zh/index.html"
+        },
+        {
+          "hreflang": "x-default",
+          "href": "https://wellnesshealthcare.co.kr/"
+        }
+      ]
+    },
+    "jp": {
+      "title": "Wellness HealthCare — デジタルヘルスケア × メディカルフード企業（韓国）",
+      "description": "Wellness HealthCare（ウェルネスヘルスケア）は、デジタルヘルスケアと添加物ゼロのメディカルフードをつなぎ、食事・血糖・生活記録・AIコーチングを一つのシステムにする韓国の企業です。日本市場向けの OEM・パートナーシップ・代理店募集中。",
+      "keywords": "Wellness HealthCare, ウェルネスヘルスケア, 韓国 メディカルフード, デジタルヘルスケア 韓国, プレミアム血糖ソリューション, デイリーオーガニックプレミアム, vCGM アプリ, 3バランス ダイエット, B2B パートナーシップ, OEM, K-wellness, 日本 代理店",
+      "ogType": "website",
+      "ogTitle": "Wellness HealthCare — デジタルヘルスケア × メディカルフード企業（韓国）",
+      "ogDescription": "韓国のデジタルヘルスケアと添加物ゼロのメディカルフードをつなぎ、食事・血糖・生活記録・AIコーチングを一つのシステムにします。",
+      "ogImage": "../img/logo.png",
+      "ogUrl": "https://wellnesshealthcare.co.kr/jp/index.html",
+      "ogLocale": "ja_JP",
+      "canonical": "https://wellnesshealthcare.co.kr/jp/index.html",
+      "alternates": [
+        {
+          "hreflang": "ko",
+          "href": "https://wellnesshealthcare.co.kr/"
+        },
+        {
+          "hreflang": "en",
+          "href": "https://wellnesshealthcare.co.kr/en/index.html"
+        },
+        {
+          "hreflang": "zh-CN",
+          "href": "https://wellnesshealthcare.co.kr/zh/index.html"
+        },
+        {
+          "hreflang": "ja",
+          "href": "https://wellnesshealthcare.co.kr/jp/index.html"
+        },
+        {
+          "hreflang": "x-default",
+          "href": "https://wellnesshealthcare.co.kr/"
+        }
+      ]
+    }
+  },
+  "company.html": {
+    "ko": {
+      "title": "회사소개 — 웰니스헬스케어 | 디지털 헬스케어·메디컬푸드",
+      "description": "디지털 헬스케어와 첨가물 제로 메디컬푸드를 연결하는 웰니스헬스케어는 디바이스 기반 혈당 관리, 식사, 생활기록, AI 코칭을 하나로 묶어 개인 맞춤 건강관리 솔루션을 만들어갑니다. 2025년 1월 15일 출범한 브랜드 스토리와 사업 영역을 소개합니다.",
+      "keywords": "웰니스헬스케어, 회사소개, 추소영, 회복디자이너 안나, 2025년 출범, 미션, 비전, ESG, 안나 파운데이션",
+      "ogType": "website",
+      "ogTitle": "회사소개 — 웰니스헬스케어",
+      "ogDescription": "2025년 1월 15일 출범한 웰니스헬스케어의 브랜드 스토리·대표·사업 영역·ESG 소개.",
+      "ogImage": "product-img/ceo-portrait.png",
+      "ogUrl": "https://wellnesshealthcare.co.kr/company.html",
+      "ogLocale": "ko_KR",
+      "canonical": "https://wellnesshealthcare.co.kr/company.html",
+      "alternates": [
+        {
+          "hreflang": "ko",
+          "href": "https://wellnesshealthcare.co.kr/company.html"
+        },
+        {
+          "hreflang": "en",
+          "href": "https://wellnesshealthcare.co.kr/en/company.html"
+        }
+      ]
+    },
+    "en": {
+      "title": "About Us — Wellness HealthCare | Korean Digital Healthcare & Medical Food",
+      "description": "Wellness HealthCare (웰니스헬스케어) is a Korean Digital Healthcare and Medical Food company established on January 15, 2025. Learn about our brand story, our founder Soyeong Choo (Recovery Designer Anna), mission, vision, and ESG initiatives.",
+      "keywords": "Wellness HealthCare, Korean company, Soyeong Choo, Recovery Designer Anna, established 2025, mission, vision, ESG, Anna Foundation, B2B partnership Korea",
+      "ogType": "website",
+      "ogTitle": "About Us — Wellness HealthCare",
+      "ogDescription": "A Korean Digital Healthcare & Medical Food brand established on January 15, 2025 — our founder, mission, and ESG story.",
+      "ogImage": "../product-img/ceo-portrait.png",
+      "ogUrl": "https://wellnesshealthcare.co.kr/en/company.html",
+      "ogLocale": "en_US",
+      "canonical": "https://wellnesshealthcare.co.kr/en/company.html",
+      "alternates": [
+        {
+          "hreflang": "ko",
+          "href": "https://wellnesshealthcare.co.kr/company.html"
+        },
+        {
+          "hreflang": "en",
+          "href": "https://wellnesshealthcare.co.kr/en/company.html"
+        }
+      ]
+    },
+    "zh": {
+      "title": "公司介绍 — Wellness HealthCare（韩国健康保健）| 数字健康与医疗食品公司",
+      "description": "Wellness HealthCare（韩国健康保健 · 웰니스헬스케어）是一家成立于 2025 年 1 月 15 日的韩国数字健康与医疗食品公司。了解品牌故事、创始人 Soyeong Choo（추소영 · 康复设计师 Anna）、使命愿景与 ESG 公益行动。",
+      "keywords": "Wellness HealthCare, 韩国健康保健, Soyeong Choo, 康复设计师 Anna, 2025 成立, 公司介绍, 使命愿景, ESG, Anna 基金会, 韩国 B2B 合作, OEM, 跨境电商",
+      "ogType": "website",
+      "ogTitle": "公司介绍 — Wellness HealthCare（韩国健康保健）",
+      "ogDescription": "2025 年 1 月 15 日成立的韩国数字健康与医疗食品品牌 — 创始人故事、使命与 ESG 公益行动。",
+      "ogImage": "../product-img/ceo-portrait.png",
+      "ogUrl": "https://wellnesshealthcare.co.kr/zh/company.html",
+      "ogLocale": "zh_CN",
+      "canonical": "https://wellnesshealthcare.co.kr/zh/company.html",
+      "alternates": [
+        {
+          "hreflang": "ko",
+          "href": "https://wellnesshealthcare.co.kr/company.html"
+        },
+        {
+          "hreflang": "en",
+          "href": "https://wellnesshealthcare.co.kr/en/company.html"
+        },
+        {
+          "hreflang": "zh-CN",
+          "href": "https://wellnesshealthcare.co.kr/zh/company.html"
+        },
+        {
+          "hreflang": "x-default",
+          "href": "https://wellnesshealthcare.co.kr/"
+        }
+      ]
+    },
+    "jp": {
+      "title": "会社案内 — Wellness HealthCare（ウェルネスヘルスケア）| 韓国のデジタルヘルスケア × メディカルフード企業",
+      "description": "Wellness HealthCare（ウェルネスヘルスケア）は 2025 年 1 月 15 日に設立された韓国のデジタルヘルスケア × メディカルフード企業です。ブランドストーリー、創業者 Soyeong Choo（チュ・ソヨン · リカバリーデザイナー Anna）、ミッション・ビジョン、ESG 公益活動についてご紹介します。",
+      "keywords": "Wellness HealthCare, ウェルネスヘルスケア, 韓国企業, Soyeong Choo, リカバリーデザイナー Anna, 2025 年設立, ミッション, ビジョン, ESG, Anna 基金会, 日本 B2B, OEM, 代理店",
+      "ogType": "website",
+      "ogTitle": "会社案内 — Wellness HealthCare（ウェルネスヘルスケア）",
+      "ogDescription": "2025 年 1 月 15 日設立の韓国デジタルヘルスケア × メディカルフードブランド — 創業者、ミッション、ESG ストーリー。",
+      "ogImage": "../product-img/ceo-portrait.png",
+      "ogUrl": "https://wellnesshealthcare.co.kr/jp/company.html",
+      "ogLocale": "ja_JP",
+      "canonical": "https://wellnesshealthcare.co.kr/jp/company.html",
+      "alternates": [
+        {
+          "hreflang": "ko",
+          "href": "https://wellnesshealthcare.co.kr/company.html"
+        },
+        {
+          "hreflang": "en",
+          "href": "https://wellnesshealthcare.co.kr/en/company.html"
+        },
+        {
+          "hreflang": "ja",
+          "href": "https://wellnesshealthcare.co.kr/jp/company.html"
+        }
+      ]
+    }
+  },
+  "business.html": {
+    "ko": {
+      "title": "사업 영역 — 웰니스헬스케어 | Pet Healthcare · CKM · vCGM B2B",
+      "description": "웰니스헬스케어가 현재 추진 중인 3가지 사업 영역 — Pet Healthcare(반려동물 당뇨·다이어트, Pilot), CKM(연속 케톤 모니터링, R&D), vCGM B2B 시스템(Pilot). OEM·파일럿·R&D 협력 파트너를 찾고 있습니다.",
+      "keywords": "웰니스헬스케어 사업영역, 펫 헬스케어, Pet Healthcare, CKM, 연속 케톤 모니터링, vCGM B2B, OEM, 파일럿, R&D 협력, 디지털 헬스케어",
+      "ogType": "website",
+      "ogTitle": "사업 영역 — 웰니스헬스케어",
+      "ogDescription": "현재 추진 중인 3가지 — Pet Healthcare(Pilot) · CKM(R&D) · vCGM B2B(Pilot). OEM·파일럿·R&D 협력 파트너 모집.",
+      "ogImage": "img/logo.png",
+      "ogUrl": "https://wellnesshealthcare.co.kr/business.html",
+      "ogLocale": "ko_KR",
+      "canonical": "https://wellnesshealthcare.co.kr/business.html",
+      "alternates": [
+        {
+          "hreflang": "ko",
+          "href": "https://wellnesshealthcare.co.kr/business.html"
+        },
+        {
+          "hreflang": "en",
+          "href": "https://wellnesshealthcare.co.kr/en/business.html"
+        }
+      ]
+    },
+    "en": {
+      "title": "Business Areas — Wellness HealthCare | Pet Healthcare · CKM · vCGM B2B",
+      "description": "Three focus areas Wellness HealthCare (웰니스헬스케어) is actively building — Pet Healthcare (Pilot), CKM Continuous Ketone Monitoring (R&D), and vCGM B2B System (Pilot). Looking for OEM, pilot, and R&D collaboration partners.",
+      "keywords": "Wellness HealthCare business areas, Pet Healthcare, CKM, Continuous Ketone Monitoring, vCGM B2B, OEM partnership, pilot collaboration, R&D, digital healthcare Korea",
+      "ogType": "website",
+      "ogTitle": "Business Areas — Wellness HealthCare",
+      "ogDescription": "Three focus areas: Pet Healthcare (Pilot) · CKM (R&D) · vCGM B2B (Pilot). OEM, pilot, and R&D partners welcome.",
+      "ogImage": "../img/logo.png",
+      "ogUrl": "https://wellnesshealthcare.co.kr/en/business.html",
+      "ogLocale": "en_US",
+      "canonical": "https://wellnesshealthcare.co.kr/en/business.html",
+      "alternates": [
+        {
+          "hreflang": "ko",
+          "href": "https://wellnesshealthcare.co.kr/business.html"
+        },
+        {
+          "hreflang": "en",
+          "href": "https://wellnesshealthcare.co.kr/en/business.html"
+        },
+        {
+          "hreflang": "x-default",
+          "href": "https://wellnesshealthcare.co.kr/en/business.html"
+        }
+      ]
+    },
+    "zh": {
+      "title": "业务领域 — Wellness HealthCare | 宠物健康 · CKM · vCGM B2B",
+      "description": "Wellness HealthCare（韩国健康保健 · 웰니스헬스케어）正在推进的三大业务领域 — 宠物健康（试点）、CKM 连续酮体监测（研发）、vCGM B2B 系统（试点）。诚邀 OEM、试点、研发合作伙伴。",
+      "keywords": "Wellness HealthCare 业务领域, 宠物健康, Pet Healthcare, CKM, 连续酮体监测, vCGM B2B, OEM 合作, 试点, 研发, 韩国数字健康",
+      "ogType": "website",
+      "ogTitle": "业务领域 — Wellness HealthCare",
+      "ogDescription": "三大重点业务：宠物健康（试点）· CKM（研发）· vCGM B2B（试点）。诚邀 OEM、试点、研发合作伙伴。",
+      "ogImage": "../img/logo.png",
+      "ogUrl": "https://wellnesshealthcare.co.kr/zh/business.html",
+      "ogLocale": "zh_CN",
+      "canonical": "https://wellnesshealthcare.co.kr/zh/business.html",
+      "alternates": [
+        {
+          "hreflang": "ko",
+          "href": "https://wellnesshealthcare.co.kr/business.html"
+        },
+        {
+          "hreflang": "en",
+          "href": "https://wellnesshealthcare.co.kr/en/business.html"
+        },
+        {
+          "hreflang": "zh-CN",
+          "href": "https://wellnesshealthcare.co.kr/zh/business.html"
+        },
+        {
+          "hreflang": "x-default",
+          "href": "https://wellnesshealthcare.co.kr/en/business.html"
+        }
+      ]
+    },
+    "jp": {
+      "title": "事業領域 — Wellness HealthCare | Pet Healthcare · CKM · vCGM B2B",
+      "description": "Wellness HealthCare（ウェルネスヘルスケア）が現在推進している 3 つの事業領域 — Pet Healthcare（ペット糖尿・ダイエット、Pilot）、CKM（連続ケトン モニタリング、R&D）、vCGM B2B システム（Pilot）。OEM・パイロット・R&D 協力パートナーを募集しています。",
+      "keywords": "Wellness HealthCare 事業領域, ペットヘルスケア, Pet Healthcare, CKM, 連続ケトン モニタリング, vCGM B2B, OEM, パイロット, R&D 協力, 韓国 デジタルヘルスケア, 日本 代理店",
+      "ogType": "website",
+      "ogTitle": "事業領域 — Wellness HealthCare",
+      "ogDescription": "現在推進中の 3 領域 — Pet Healthcare（Pilot）· CKM（R&D）· vCGM B2B（Pilot）。OEM・パイロット・R&D 協力パートナー募集中。",
+      "ogImage": "../img/logo.png",
+      "ogUrl": "https://wellnesshealthcare.co.kr/jp/business.html",
+      "ogLocale": "ja_JP",
+      "canonical": "https://wellnesshealthcare.co.kr/jp/business.html",
+      "alternates": [
+        {
+          "hreflang": "ko",
+          "href": "https://wellnesshealthcare.co.kr/business.html"
+        },
+        {
+          "hreflang": "en",
+          "href": "https://wellnesshealthcare.co.kr/en/business.html"
+        },
+        {
+          "hreflang": "ja",
+          "href": "https://wellnesshealthcare.co.kr/jp/business.html"
+        },
+        {
+          "hreflang": "x-default",
+          "href": "https://wellnesshealthcare.co.kr/en/business.html"
+        }
+      ]
+    }
+  },
+  "gluco-solution.html": {
+    "ko": {
+      "title": "글루코솔루션 — 제품·앱·코칭이 함께 혈당을 관리합니다 | 웰니스헬스케어",
+      "description": "디지털 헬스케어와 첨가물 제로 메디컬푸드를 연결하는 웰니스헬스케어는 디바이스 기반 혈당 관리, 식사, 생활기록, AI 코칭을 하나로 묶어 개인 맞춤 건강관리 솔루션을 만들어갑니다. 프리미엄 혈당솔루션 제품과 vCGM 앱을 하나의 고리로 연결한 글루코솔루션 카테고리.",
+      "keywords": "웰니스헬스케어, 디지털 헬스케어, 메디컬푸드, 혈당 관리, 프리미엄 혈당솔루션, 데일리 오가닉 프리미엄, 3 밸런스 다이어트, vCGM, 혈당 예측 앱, 회복디자이너 안나",
+      "ogType": "website",
+      "ogTitle": "글루코솔루션 — 제품·앱·코칭이 함께 혈당을 관리합니다 | 웰니스헬스케어",
+      "ogDescription": "디지털 헬스케어와 첨가물 제로 메디컬푸드를 연결하는 웰니스헬스케어는 디바이스 기반 혈당 관리, 식사, 생활기록, AI 코칭을 하나로 묶어 개인 맞춤 건강관리 솔루션을 만들어갑니다. 프리미엄 혈당솔루션 제품과 vCGM 앱을 하나의 고리로 연결한 글루코솔루션 카테고리.",
+      "ogImage": "img/logo.png",
+      "ogUrl": "https://wellnesshealthcare.co.kr/gluco-solution.html",
+      "ogLocale": "ko_KR",
+      "canonical": "https://wellnesshealthcare.co.kr/gluco-solution.html",
+      "alternates": [
+        {
+          "hreflang": "ko",
+          "href": "https://wellnesshealthcare.co.kr/gluco-solution.html"
+        },
+        {
+          "hreflang": "en",
+          "href": "https://wellnesshealthcare.co.kr/en/gluco-solution.html"
+        }
+      ]
+    },
+    "en": {
+      "title": "Glucose Solutions — Product × App Blood-Sugar Care | Wellness HealthCare (Korea)",
+      "description": "Wellness HealthCare's Glucose Solutions category connects our Premium Glucose Solution (medical food) and vCGM app (digital healthcare) in a single care loop. Eat & see — both sides of blood-sugar management. Partnership & distribution inquiries welcome.",
+      "keywords": "Wellness HealthCare, Glucose Solutions Korea, Premium Glucose Solution, vCGM app, mulberry 1-DNJ, banaba extract, CoQ10, medical food, digital healthcare, B2B partnership",
+      "ogType": "website",
+      "ogTitle": "Glucose Solutions — Product × App Blood-Sugar Care | Wellness HealthCare",
+      "ogDescription": "Premium Glucose Solution (medical food) + vCGM (digital healthcare app) working together as a single care loop.",
+      "ogImage": "../img/logo.png",
+      "ogUrl": "https://wellnesshealthcare.co.kr/en/gluco-solution.html",
+      "ogLocale": "en_US",
+      "canonical": "https://wellnesshealthcare.co.kr/en/gluco-solution.html",
+      "alternates": [
+        {
+          "hreflang": "ko",
+          "href": "https://wellnesshealthcare.co.kr/gluco-solution.html"
+        },
+        {
+          "hreflang": "en",
+          "href": "https://wellnesshealthcare.co.kr/en/gluco-solution.html"
+        }
+      ]
+    },
+    "zh": {
+      "title": "血糖解决方案 — 产品 × App 血糖关怀 | Wellness HealthCare（韩国健康保健）",
+      "description": "Wellness HealthCare 的血糖解决方案类目，把优质血糖解决方案（医疗食品）与 vCGM 应用（数字健康）连接为同一个关怀循环。吃 & 看，血糖管理的两个维度同步运行。欢迎 OEM、代理经销与跨境合作咨询。",
+      "keywords": "Wellness HealthCare, 韩国血糖解决方案, 优质血糖解决方案, vCGM 应用, 桑叶 1-DNJ, 班巴叶提取物, 辅酶 Q10, 医疗食品, 数字健康, B2B 合作, OEM, 跨境电商",
+      "ogType": "website",
+      "ogTitle": "血糖解决方案 — 产品 × App 血糖关怀 | Wellness HealthCare（韩国健康保健）",
+      "ogDescription": "优质血糖解决方案（医疗食品）+ vCGM（数字健康 App）协同运作，构成单一的关怀循环。",
+      "ogImage": "../img/logo.png",
+      "ogUrl": "https://wellnesshealthcare.co.kr/zh/gluco-solution.html",
+      "ogLocale": "zh_CN",
+      "canonical": "https://wellnesshealthcare.co.kr/zh/gluco-solution.html",
+      "alternates": [
+        {
+          "hreflang": "ko",
+          "href": "https://wellnesshealthcare.co.kr/gluco-solution.html"
+        },
+        {
+          "hreflang": "en",
+          "href": "https://wellnesshealthcare.co.kr/en/gluco-solution.html"
+        },
+        {
+          "hreflang": "zh-CN",
+          "href": "https://wellnesshealthcare.co.kr/zh/gluco-solution.html"
+        },
+        {
+          "hreflang": "x-default",
+          "href": "https://wellnesshealthcare.co.kr/"
+        }
+      ]
+    },
+    "jp": {
+      "title": "グルコソリューション — プロダクト × アプリの血糖ケア | Wellness HealthCare（韓国）",
+      "description": "Wellness HealthCare のグルコソリューションは、プレミアム血糖ソリューション（メディカルフード）と vCGM アプリ（デジタルヘルスケア）を一つのケアループでつなぎます。食べる・見る — 血糖管理の両側面を統合。日本市場向けパートナーシップ・代理店募集中。",
+      "keywords": "Wellness HealthCare, グルコソリューション 韓国, プレミアム血糖ソリューション, vCGM アプリ, 桑葉 1-DNJ, バナバ葉エキス, コエンザイム Q10, メディカルフード, デジタルヘルスケア, B2B, 日本 代理店",
+      "ogType": "website",
+      "ogTitle": "グルコソリューション — プロダクト × アプリの血糖ケア | Wellness HealthCare",
+      "ogDescription": "プレミアム血糖ソリューション（メディカルフード）+ vCGM（デジタルヘルスケアアプリ）が一つのケアループとして連携。",
+      "ogImage": "../img/logo.png",
+      "ogUrl": "https://wellnesshealthcare.co.kr/jp/gluco-solution.html",
+      "ogLocale": "ja_JP",
+      "canonical": "https://wellnesshealthcare.co.kr/jp/gluco-solution.html",
+      "alternates": [
+        {
+          "hreflang": "ko",
+          "href": "https://wellnesshealthcare.co.kr/gluco-solution.html"
+        },
+        {
+          "hreflang": "en",
+          "href": "https://wellnesshealthcare.co.kr/en/gluco-solution.html"
+        },
+        {
+          "hreflang": "ja",
+          "href": "https://wellnesshealthcare.co.kr/jp/gluco-solution.html"
+        }
+      ]
+    }
+  },
+  "vcgm.html": {
+    "ko": {
+      "title": "vCGM 앱 — CGM 없이 식사·운동만으로 혈당 예측 | 웰니스헬스케어",
+      "description": "디지털 헬스케어와 첨가물 제로 메디컬푸드를 연결하는 웰니스헬스케어는 디바이스 기반 혈당 관리, 식사, 생활기록, AI 코칭을 하나로 묶어 개인 맞춤 건강관리 솔루션을 만들어갑니다. 연속혈당측정기 없이 작동하는 베이지안 학습 기반 혈당 예측 앱.",
+      "keywords": "웰니스헬스케어, 디지털 헬스케어, 메디컬푸드, 혈당 관리, 프리미엄 혈당솔루션, 데일리 오가닉 프리미엄, 3 밸런스 다이어트, vCGM, 혈당 예측 앱, 회복디자이너 안나",
+      "ogType": "website",
+      "ogTitle": "vCGM 앱 — CGM 없이 식사·운동만으로 혈당 예측 | 웰니스헬스케어",
+      "ogDescription": "디지털 헬스케어와 첨가물 제로 메디컬푸드를 연결하는 웰니스헬스케어는 디바이스 기반 혈당 관리, 식사, 생활기록, AI 코칭을 하나로 묶어 개인 맞춤 건강관리 솔루션을 만들어갑니다. 연속혈당측정기 없이 작동하는 베이지안 학습 기반 혈당 예측 앱.",
+      "ogImage": "img/logo.png",
+      "ogUrl": "https://wellnesshealthcare.co.kr/vcgm.html",
+      "ogLocale": "ko_KR",
+      "canonical": "https://wellnesshealthcare.co.kr/vcgm.html",
+      "alternates": [
+        {
+          "hreflang": "ko",
+          "href": "https://wellnesshealthcare.co.kr/vcgm.html"
+        },
+        {
+          "hreflang": "en",
+          "href": "https://wellnesshealthcare.co.kr/en/vcgm.html"
+        }
+      ]
+    },
+    "en": {
+      "title": "vCGM App — Predict Blood Sugar Without a CGM | Wellness HealthCare (Korea)",
+      "description": "vCGM is a Bayesian-learning digital healthcare app from Wellness HealthCare (Korea) that predicts blood glucose from meal and activity logs — without any continuous glucose monitor (CGM) device. Designed to be easy for middle-aged and senior users. Partnership & distribution inquiries welcome.",
+      "keywords": "vCGM, SpikeZero24, glucose prediction app, no CGM, Bayesian learning, digital healthcare, Korean health app, diabetes management, partnership, OEM, B2B",
+      "ogType": "website",
+      "ogTitle": "vCGM App — Predict Blood Sugar Without a CGM | Wellness HealthCare",
+      "ogDescription": "A Bayesian-learning app that predicts today's blood-sugar curve from meal and activity logs alone — no CGM device required.",
+      "ogImage": "../img/logo.png",
+      "ogUrl": "https://wellnesshealthcare.co.kr/en/vcgm.html",
+      "ogLocale": "en_US",
+      "canonical": "https://wellnesshealthcare.co.kr/en/vcgm.html",
+      "alternates": [
+        {
+          "hreflang": "ko",
+          "href": "https://wellnesshealthcare.co.kr/vcgm.html"
+        },
+        {
+          "hreflang": "en",
+          "href": "https://wellnesshealthcare.co.kr/en/vcgm.html"
+        }
+      ]
+    },
+    "zh": {
+      "title": "vCGM 应用 — 无需 CGM 即可预测血糖 | Wellness HealthCare（韩国健康保健）",
+      "description": "vCGM 是 Wellness HealthCare（韩国健康保健）推出的贝叶斯学习数字健康 App，仅凭饮食与活动记录即可预测血糖变化，无需佩戴持续血糖监测仪（CGM）。为中老年用户优化的易用界面。欢迎 OEM、代理经销与跨境合作咨询。",
+      "keywords": "vCGM, SpikeZero24, 血糖预测 App, 无需 CGM, 贝叶斯学习, 数字健康, 韩国健康 App, 糖尿病管理, 合作, OEM, B2B, 跨境电商",
+      "ogType": "website",
+      "ogTitle": "vCGM 应用 — 无需 CGM 即可预测血糖 | Wellness HealthCare（韩国健康保健）",
+      "ogDescription": "一款基于贝叶斯学习的 App，仅凭饮食与活动记录即可预测当天的血糖曲线 — 无需佩戴 CGM 设备。",
+      "ogImage": "../img/logo.png",
+      "ogUrl": "https://wellnesshealthcare.co.kr/zh/vcgm.html",
+      "ogLocale": "zh_CN",
+      "canonical": "https://wellnesshealthcare.co.kr/zh/vcgm.html",
+      "alternates": [
+        {
+          "hreflang": "ko",
+          "href": "https://wellnesshealthcare.co.kr/vcgm.html"
+        },
+        {
+          "hreflang": "en",
+          "href": "https://wellnesshealthcare.co.kr/en/vcgm.html"
+        },
+        {
+          "hreflang": "zh-CN",
+          "href": "https://wellnesshealthcare.co.kr/zh/vcgm.html"
+        },
+        {
+          "hreflang": "x-default",
+          "href": "https://wellnesshealthcare.co.kr/"
+        }
+      ]
+    },
+    "jp": {
+      "title": "vCGM アプリ — CGM 不要で血糖を予測 | Wellness HealthCare（韓国）",
+      "description": "vCGM は Wellness HealthCare（韓国）が開発したベイジアン学習デジタルヘルスケアアプリ。連続血糖測定（CGM）デバイスなしで、食事と運動の記録だけから血糖値を予測します。中高年ユーザーが直感的に使える設計。日本市場向けパートナーシップ・代理店募集中。",
+      "keywords": "vCGM, SpikeZero24, 血糖予測アプリ, CGM 不要, ベイジアン学習, デジタルヘルスケア, 韓国 ヘルスアプリ, 糖尿病管理, パートナーシップ, OEM, B2B, 日本 代理店",
+      "ogType": "website",
+      "ogTitle": "vCGM アプリ — CGM 不要で血糖を予測 | Wellness HealthCare",
+      "ogDescription": "食事と運動の記録だけで当日の血糖カーブを予測するベイジアン学習アプリ — CGM デバイス不要。",
+      "ogImage": "../img/logo.png",
+      "ogUrl": "https://wellnesshealthcare.co.kr/jp/vcgm.html",
+      "ogLocale": "ja_JP",
+      "canonical": "https://wellnesshealthcare.co.kr/jp/vcgm.html",
+      "alternates": [
+        {
+          "hreflang": "ko",
+          "href": "https://wellnesshealthcare.co.kr/vcgm.html"
+        },
+        {
+          "hreflang": "en",
+          "href": "https://wellnesshealthcare.co.kr/en/vcgm.html"
+        },
+        {
+          "hreflang": "ja",
+          "href": "https://wellnesshealthcare.co.kr/jp/vcgm.html"
+        }
+      ]
+    }
+  },
+  "daily-organic.html": {
+    "ko": {
+      "title": "데일리 오가닉 프리미엄 — 18종 국내산 유기농 동결건조 | 웰니스헬스케어",
+      "description": "디지털 헬스케어와 첨가물 제로 메디컬푸드를 연결하는 웰니스헬스케어는 디바이스 기반 혈당 관리, 식사, 생활기록, AI 코칭을 하나로 묶어 개인 맞춤 건강관리 솔루션을 만들어갑니다. 100% 국내산 유기농 18종 채소·과일을 진공 급속 동결건조한 메디컬푸드.",
+      "keywords": "웰니스헬스케어, 디지털 헬스케어, 메디컬푸드, 혈당 관리, 프리미엄 혈당솔루션, 데일리 오가닉 프리미엄, 3 밸런스 다이어트, vCGM, 혈당 예측 앱, 회복디자이너 안나",
+      "ogType": "website",
+      "ogTitle": "데일리 오가닉 프리미엄 — 18종 국내산 유기농 동결건조 | 웰니스헬스케어",
+      "ogDescription": "디지털 헬스케어와 첨가물 제로 메디컬푸드를 연결하는 웰니스헬스케어는 디바이스 기반 혈당 관리, 식사, 생활기록, AI 코칭을 하나로 묶어 개인 맞춤 건강관리 솔루션을 만들어갑니다. 100% 국내산 유기농 18종 채소·과일을 진공 급속 동결건조한 메디컬푸드.",
+      "ogImage": "img/logo.png",
+      "ogUrl": "https://wellnesshealthcare.co.kr/daily-organic.html",
+      "ogLocale": "ko_KR",
+      "canonical": "https://wellnesshealthcare.co.kr/daily-organic.html",
+      "alternates": [
+        {
+          "hreflang": "ko",
+          "href": "https://wellnesshealthcare.co.kr/daily-organic.html"
+        },
+        {
+          "hreflang": "en",
+          "href": "https://wellnesshealthcare.co.kr/en/daily-organic.html"
+        }
+      ]
+    },
+    "en": {
+      "title": "Medical Food — Daily Organic Premium & Premium Glucose Solution | Wellness HealthCare (Korea)",
+      "description": "Wellness HealthCare's Medical Food line: Daily Organic Premium (18 Korean organic vegetables & fruits, vacuum rapid freeze-dried, zero additives) and the Premium Glucose Solution (mulberry 1-DNJ + banaba + CoQ10). Partnership & distribution inquiries welcome.",
+      "keywords": "Wellness HealthCare, Korean Medical Food, Daily Organic Premium, Premium Glucose Solution, organic vegetables, freeze-dried, mulberry 1-DNJ, banaba extract, CoQ10, OEM, B2B",
+      "ogType": "website",
+      "ogTitle": "Medical Food — Daily Organic Premium & Premium Glucose Solution | Wellness HealthCare",
+      "ogDescription": "18 Korean organic ingredients · vacuum rapid freeze-dried · zero additives. Plus the dual-functional Premium Glucose Solution.",
+      "ogImage": "../img/logo.png",
+      "ogUrl": "https://wellnesshealthcare.co.kr/en/daily-organic.html",
+      "ogLocale": "en_US",
+      "canonical": "https://wellnesshealthcare.co.kr/en/daily-organic.html",
+      "alternates": [
+        {
+          "hreflang": "ko",
+          "href": "https://wellnesshealthcare.co.kr/daily-organic.html"
+        },
+        {
+          "hreflang": "en",
+          "href": "https://wellnesshealthcare.co.kr/en/daily-organic.html"
+        }
+      ]
+    },
+    "zh": {
+      "title": "医疗食品 — 每日有机优选 & 优质血糖解决方案 | Wellness HealthCare（韩国健康保健）",
+      "description": "Wellness HealthCare 的医疗食品产品线：每日有机优选（18 种韩国本土有机蔬果，真空快速冷冻干燥，零添加）与优质血糖解决方案（桑叶 1-DNJ + 班巴叶 + 辅酶 Q10）。欢迎 OEM、代理经销与跨境合作咨询。",
+      "keywords": "Wellness HealthCare, 韩国医疗食品, 每日有机优选, 优质血糖解决方案, 有机蔬菜, 冷冻干燥, 桑叶 1-DNJ, 班巴叶提取物, 辅酶 Q10, OEM, B2B, 跨境电商",
+      "ogType": "website",
+      "ogTitle": "医疗食品 — 每日有机优选 & 优质血糖解决方案 | Wellness HealthCare（韩国健康保健）",
+      "ogDescription": "18 种韩国有机原料 · 真空快速冷冻干燥 · 零添加。加上双重功能性的优质血糖解决方案。",
+      "ogImage": "../img/logo.png",
+      "ogUrl": "https://wellnesshealthcare.co.kr/zh/daily-organic.html",
+      "ogLocale": "zh_CN",
+      "canonical": "https://wellnesshealthcare.co.kr/zh/daily-organic.html",
+      "alternates": [
+        {
+          "hreflang": "ko",
+          "href": "https://wellnesshealthcare.co.kr/daily-organic.html"
+        },
+        {
+          "hreflang": "en",
+          "href": "https://wellnesshealthcare.co.kr/en/daily-organic.html"
+        },
+        {
+          "hreflang": "zh-CN",
+          "href": "https://wellnesshealthcare.co.kr/zh/daily-organic.html"
+        },
+        {
+          "hreflang": "x-default",
+          "href": "https://wellnesshealthcare.co.kr/"
+        }
+      ]
+    },
+    "jp": {
+      "title": "メディカルフード — デイリーオーガニックプレミアム & プレミアム血糖ソリューション | Wellness HealthCare（韓国）",
+      "description": "Wellness HealthCare のメディカルフードライン：デイリーオーガニックプレミアム（韓国産オーガニック野菜・果物 18 種、真空急速凍結乾燥、添加物ゼロ）とプレミアム血糖ソリューション（桑葉 1-DNJ + バナバ + コエンザイム Q10）。日本市場向けパートナーシップ・代理店募集中。",
+      "keywords": "Wellness HealthCare, 韓国 メディカルフード, デイリーオーガニックプレミアム, プレミアム血糖ソリューション, オーガニック野菜, 凍結乾燥, 桑葉 1-DNJ, バナバエキス, コエンザイム Q10, OEM, B2B, 日本 代理店",
+      "ogType": "website",
+      "ogTitle": "メディカルフード — デイリーオーガニックプレミアム & プレミアム血糖ソリューション | Wellness HealthCare",
+      "ogDescription": "韓国産オーガニック原料 18 種 · 真空急速凍結乾燥 · 添加物ゼロ。さらに、デュアル機能性のプレミアム血糖ソリューション。",
+      "ogImage": "../img/logo.png",
+      "ogUrl": "https://wellnesshealthcare.co.kr/jp/daily-organic.html",
+      "ogLocale": "ja_JP",
+      "canonical": "https://wellnesshealthcare.co.kr/jp/daily-organic.html",
+      "alternates": [
+        {
+          "hreflang": "ko",
+          "href": "https://wellnesshealthcare.co.kr/daily-organic.html"
+        },
+        {
+          "hreflang": "en",
+          "href": "https://wellnesshealthcare.co.kr/en/daily-organic.html"
+        },
+        {
+          "hreflang": "ja",
+          "href": "https://wellnesshealthcare.co.kr/jp/daily-organic.html"
+        }
+      ]
+    }
+  },
+  "3balance.html": {
+    "ko": {
+      "title": "3 밸런스 다이어트 — 식사·감정·생활의 균형 | 웰니스헬스케어",
+      "description": "디지털 헬스케어와 첨가물 제로 메디컬푸드를 연결하는 웰니스헬스케어는 디바이스 기반 혈당 관리, 식사, 생활기록, AI 코칭을 하나로 묶어 개인 맞춤 건강관리 솔루션을 만들어갑니다. 3 밸런스 다이어트는 식사·감정·생활의 세 축을 함께 관리하는 통합 다이어트 프로그램입니다.",
+      "keywords": "웰니스헬스케어, 디지털 헬스케어, 메디컬푸드, 혈당 관리, 프리미엄 혈당솔루션, 데일리 오가닉 프리미엄, 3 밸런스 다이어트, vCGM, 혈당 예측 앱, 회복디자이너 안나",
+      "ogType": "website",
+      "ogTitle": "3 밸런스 다이어트 — 식사·감정·생활의 균형 | 웰니스헬스케어",
+      "ogDescription": "식사·감정·생활의 세 축을 함께 보는 통합 다이어트 프로그램. 제품 × 앱 × 코칭으로 연결됩니다.",
+      "ogImage": "home-img/3balance-diet.jpg",
+      "ogUrl": "https://wellnesshealthcare.co.kr/3balance.html",
+      "ogLocale": "ko_KR",
+      "canonical": "https://wellnesshealthcare.co.kr/3balance.html",
+      "alternates": [
+        {
+          "hreflang": "ko",
+          "href": "https://wellnesshealthcare.co.kr/3balance.html"
+        },
+        {
+          "hreflang": "en",
+          "href": "https://wellnesshealthcare.co.kr/en/3balance.html"
+        }
+      ]
+    },
+    "en": {
+      "title": "3balance Diet — Meal · Emotion · Life Balance | Wellness HealthCare (Korea)",
+      "description": "3balance Diet is an integrated 8-week program from Wellness HealthCare (Korea) that addresses brain, emotion, and habit together. Product × App × Coaching — sustainable weight and blood-sugar management. Partnership & distribution inquiries welcome.",
+      "keywords": "3balance Diet, integrated diet program, emotional eating, Korean wellness, 8-week program, heart coaching, brain emotion habit, Wellness HealthCare",
+      "ogType": "website",
+      "ogTitle": "3balance Diet — Meal · Emotion · Life Balance | Wellness HealthCare",
+      "ogDescription": "An integrated diet program that addresses meal, emotion, and lifestyle together — Product × App × Coaching in one flow.",
+      "ogImage": "../home-img/3balance-diet.jpg",
+      "ogUrl": "https://wellnesshealthcare.co.kr/en/3balance.html",
+      "ogLocale": "en_US",
+      "canonical": "https://wellnesshealthcare.co.kr/en/3balance.html",
+      "alternates": [
+        {
+          "hreflang": "ko",
+          "href": "https://wellnesshealthcare.co.kr/3balance.html"
+        },
+        {
+          "hreflang": "en",
+          "href": "https://wellnesshealthcare.co.kr/en/3balance.html"
+        }
+      ]
+    },
+    "zh": {
+      "title": "3balance 饮食 — 饮食 · 情绪 · 生活的平衡 | Wellness HealthCare（韩国健康保健）",
+      "description": "3balance 饮食是 Wellness HealthCare（韩国健康保健）推出的 8 周一体化项目，同时关照大脑、情绪与习惯。产品 × App × 教练服务 — 可持续的体重与血糖管理。欢迎 OEM、代理经销与跨境合作咨询。",
+      "keywords": "3balance 饮食, 一体化饮食项目, 情绪性饮食, 韩国健康, 8 周项目, 心灵教练, 大脑情绪习惯, Wellness HealthCare, 韩国健康保健",
+      "ogType": "website",
+      "ogTitle": "3balance 饮食 — 饮食 · 情绪 · 生活的平衡 | Wellness HealthCare（韩国健康保健）",
+      "ogDescription": "一款同时关照饮食、情绪与生活方式的一体化饮食项目 — 产品 × App × 教练服务，在一个循环中同步运作。",
+      "ogImage": "../home-img/3balance-diet.jpg",
+      "ogUrl": "https://wellnesshealthcare.co.kr/zh/3balance.html",
+      "ogLocale": "zh_CN",
+      "canonical": "https://wellnesshealthcare.co.kr/zh/3balance.html",
+      "alternates": [
+        {
+          "hreflang": "ko",
+          "href": "https://wellnesshealthcare.co.kr/3balance.html"
+        },
+        {
+          "hreflang": "en",
+          "href": "https://wellnesshealthcare.co.kr/en/3balance.html"
+        },
+        {
+          "hreflang": "zh-CN",
+          "href": "https://wellnesshealthcare.co.kr/zh/3balance.html"
+        },
+        {
+          "hreflang": "x-default",
+          "href": "https://wellnesshealthcare.co.kr/"
+        }
+      ]
+    },
+    "jp": {
+      "title": "3 バランス ダイエット — 食事 · 感情 · 生活のバランス | Wellness HealthCare（韓国）",
+      "description": "3 バランス ダイエットは Wellness HealthCare（韓国）が提供する 8 週間統合プログラム。脳・感情・習慣を一緒に扱います。プロダクト × アプリ × コーチング — 持続可能な体重・血糖管理。日本市場向けパートナーシップ・代理店募集中。",
+      "keywords": "3 バランス ダイエット, 統合ダイエットプログラム, 感情的食習慣, 韓国 ウェルネス, 8 週間プログラム, ハートコーチング, 脳 感情 習慣, Wellness HealthCare, 日本 代理店",
+      "ogType": "website",
+      "ogTitle": "3 バランス ダイエット — 食事 · 感情 · 生活のバランス | Wellness HealthCare",
+      "ogDescription": "食事・感情・生活を一緒に扱う統合ダイエットプログラム — プロダクト × アプリ × コーチングが一つの流れに。",
+      "ogImage": "../home-img/3balance-diet.jpg",
+      "ogUrl": "https://wellnesshealthcare.co.kr/jp/3balance.html",
+      "ogLocale": "ja_JP",
+      "canonical": "https://wellnesshealthcare.co.kr/jp/3balance.html",
+      "alternates": [
+        {
+          "hreflang": "ko",
+          "href": "https://wellnesshealthcare.co.kr/3balance.html"
+        },
+        {
+          "hreflang": "en",
+          "href": "https://wellnesshealthcare.co.kr/en/3balance.html"
+        },
+        {
+          "hreflang": "ja",
+          "href": "https://wellnesshealthcare.co.kr/jp/3balance.html"
+        }
+      ]
+    }
+  },
+  "contact.html": {
+    "ko": {
+      "title": "문의하기 — 웰니스헬스케어",
+      "description": "웰니스헬스케어에 일반 문의, 비즈니스 제안을 보내실 수 있습니다.",
+      "keywords": "웰니스헬스케어, 문의, 비즈니스 제안, FAQ, 네이버 카페",
+      "ogType": "website",
+      "ogTitle": "문의하기 — 웰니스헬스케어",
+      "ogDescription": "웰니스헬스케어에 일반 문의, 비즈니스 제안을 보내실 수 있습니다.",
+      "ogImage": "img/logo.png",
+      "ogUrl": "https://wellnesshealthcare.co.kr/contact.html",
+      "ogLocale": "ko_KR",
+      "canonical": "https://wellnesshealthcare.co.kr/contact.html",
+      "alternates": [
+        {
+          "hreflang": "ko",
+          "href": "https://wellnesshealthcare.co.kr/contact.html"
+        },
+        {
+          "hreflang": "en",
+          "href": "https://wellnesshealthcare.co.kr/en/contact.html"
+        }
+      ]
+    },
+    "en": {
+      "title": "Contact — Wellness HealthCare (Korea)",
+      "description": "Get in touch with Wellness HealthCare for general inquiries, partnership & distribution opportunities, or OEM collaboration. Korean Digital Healthcare & Medical Food company.",
+      "keywords": "Wellness HealthCare contact, partnership Korea, OEM medical food, B2B inquiry, distribution, Korean wellness",
+      "ogType": "website",
+      "ogTitle": "Contact — Wellness HealthCare (Korea)",
+      "ogDescription": "Get in touch for partnership, distribution, or general inquiries.",
+      "ogImage": "../img/logo.png",
+      "ogUrl": "https://wellnesshealthcare.co.kr/en/contact.html",
+      "ogLocale": "en_US",
+      "canonical": "https://wellnesshealthcare.co.kr/en/contact.html",
+      "alternates": [
+        {
+          "hreflang": "ko",
+          "href": "https://wellnesshealthcare.co.kr/contact.html"
+        },
+        {
+          "hreflang": "en",
+          "href": "https://wellnesshealthcare.co.kr/en/contact.html"
+        }
+      ]
+    },
+    "zh": {
+      "title": "联系我们 — Wellness HealthCare（韩国健康保健）",
+      "description": "与 Wellness HealthCare（韩国健康保健）联系 — 一般咨询、OEM 与代理经销、跨境合作机会均欢迎。韩国数字健康与医疗食品公司。",
+      "keywords": "Wellness HealthCare 联系, 韩国合作, OEM 医疗食品, B2B 咨询, 代理经销, 韩国健康, 跨境电商",
+      "ogType": "website",
+      "ogTitle": "联系我们 — Wellness HealthCare（韩国健康保健）",
+      "ogDescription": "OEM、代理经销、跨境合作与一般咨询，欢迎联系。",
+      "ogImage": "../img/logo.png",
+      "ogUrl": "https://wellnesshealthcare.co.kr/zh/contact.html",
+      "ogLocale": "zh_CN",
+      "canonical": "https://wellnesshealthcare.co.kr/zh/contact.html",
+      "alternates": [
+        {
+          "hreflang": "ko",
+          "href": "https://wellnesshealthcare.co.kr/contact.html"
+        },
+        {
+          "hreflang": "en",
+          "href": "https://wellnesshealthcare.co.kr/en/contact.html"
+        },
+        {
+          "hreflang": "zh-CN",
+          "href": "https://wellnesshealthcare.co.kr/zh/contact.html"
+        },
+        {
+          "hreflang": "x-default",
+          "href": "https://wellnesshealthcare.co.kr/"
+        }
+      ]
+    },
+    "jp": {
+      "title": "お問い合わせ — Wellness HealthCare（韓国）",
+      "description": "一般お問い合わせ、パートナーシップ・代理店、OEM 協力に関するご相談は Wellness HealthCare まで。韓国のデジタルヘルスケア × メディカルフード企業。",
+      "keywords": "Wellness HealthCare お問い合わせ, 韓国 パートナーシップ, OEM メディカルフード, B2B 相談, 代理店, 日本 韓国 ウェルネス",
+      "ogType": "website",
+      "ogTitle": "お問い合わせ — Wellness HealthCare（韓国）",
+      "ogDescription": "パートナーシップ、代理店、一般お問い合わせはこちらから。",
+      "ogImage": "../img/logo.png",
+      "ogUrl": "https://wellnesshealthcare.co.kr/jp/contact.html",
+      "ogLocale": "ja_JP",
+      "canonical": "https://wellnesshealthcare.co.kr/jp/contact.html",
+      "alternates": [
+        {
+          "hreflang": "ko",
+          "href": "https://wellnesshealthcare.co.kr/contact.html"
+        },
+        {
+          "hreflang": "en",
+          "href": "https://wellnesshealthcare.co.kr/en/contact.html"
+        },
+        {
+          "hreflang": "ja",
+          "href": "https://wellnesshealthcare.co.kr/jp/contact.html"
+        }
+      ]
+    }
+  }
+}

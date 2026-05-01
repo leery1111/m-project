@@ -1,0 +1,43 @@
+# robots.txt — 웰니스헬스케어
+# https://wellness-hc.com/
+
+User-agent: *
+Allow: /
+Disallow: /웰니스헬스케어_detail.html
+
+# AI 검색 크롤러 명시 허용 (참조 docx 9~10번 요건)
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-Web
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+# 크롤링 금지 자산
+Disallow: /20260209_웰니스헬스케어 회사소개서.pdf
+Disallow: /홈페이지제작시 참조.docx
+
+Sitemap: https://wellness-hc.com/sitemap.xml

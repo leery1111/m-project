@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+<title>하트코치 · 3발란스 하트코칭 AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  font-family:'Noto Sans KR',-apple-system,BlinkMacSystemFont,sans-serif;
+  background:linear-gradient(180deg,#FFF9F5 0%,#FFF0F0 100%);
+  color:#2D2D2D;line-height:1.55;-webkit-font-smoothing:antialiased;
+  display:flex;justify-content:center;
+  min-height:100vh;min-height:100dvh;
+}
+button{font-family:inherit;cursor:pointer;border:none;background:none}
+input,textarea{font-family:inherit;font-size:1rem}
+
+.app{
+  width:100%;max-width:480px;min-height:100vh;min-height:100dvh;
+  display:flex;flex-direction:column;
+  background:linear-gradient(180deg,#FFF9F5 0%,#FFF0F0 100%);
+  position:relative;
+}
+
+.hc-hdr{
+  position:sticky;top:0;z-index:20;
+  padding:16px 18px 14px;
+  background:rgba(255,249,245,.92);
+  backdrop-filter:saturate(180%) blur(14px);
+  -webkit-backdrop-filter:saturate(180%) blur(14px);
+  border-bottom:1px solid rgba(255,122,122,.12);
+  display:flex;align-items:center;gap:12px;
+}
+.hc-hdr__icon{font-size:1.6rem}
+.hc-hdr__ttl{flex:1;min-width:0}
+.hc-hdr__ttl h1{font-size:1.05rem;font-weight:800;color:#D23F4C;letter-spacing:-.3px}
+.hc-hdr__ttl p{font-size:.72rem;color:#A8727A;margin-top:1px}
+.hc-hdr__btn{
+  width:38px;height:38px;border-radius:50%;
+  background:#fff;border:1px solid rgba(255,122,122,.2);
+  color:#D23F4C;font-size:1rem;
+  display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;
+}
+.hc-hdr__btn:active{transform:scale(.94)}
+
+.hc-msgs{
+  flex:1;overflow-y:auto;padding:18px 16px 8px;
+  display:flex;flex-direction:column;gap:10px;
+  scroll-behavior:smooth;
+}
+.hc-msg{max-width:86%;padding:11px 14px;border-radius:18px;font-size:.93rem;line-height:1.6;white-space:pre-wrap;word-break:break-word}
+.hc-msg--coach{align-self:flex-start;background:#fff;color:#2D2D2D;border:1px solid rgba(255,122,122,.1);border-bottom-left-radius:6px;box-shadow:0 2px 10px rgba(255,122,122,.06)}
+.hc-msg--user{align-self:flex-end;color:#fff;background:linear-gradient(135deg,#FF7A7A 0%,#FF5555 100%);border-bottom-right-radius:6px;box-shadow:0 4px 14px rgba(255,85,85,.25)}
+.hc-msg--collapsible.is-collapsed .hc-msg__tail{display:none}
+.hc-msg--collapsible:not(.is-collapsed) .hc-msg__head{display:none}
+.hc-msg--collapsible:not(.is-collapsed) .hc-msg__tail{display:inline}
+.hc-msg__more{display:block;margin-top:8px;padding:5px 12px;border-radius:999px;border:1px solid rgba(255,122,122,.25);background:rgba(255,122,122,.06);color:#D23F4C;font-size:.78rem;font-weight:600;cursor:pointer;font-family:inherit}
+.hc-msg__more:active{transform:scale(.96)}
+
+.hc-typing{align-self:flex-start;background:#fff;border:1px solid rgba(255,122,122,.1);padding:12px 16px;border-radius:18px;border-bottom-left-radius:6px;display:inline-flex;gap:5px}
+.hc-typing span{width:7px;height:7px;border-radius:50%;background:#FF9A9A;animation:hcDot 1.2s infinite ease-in-out both}
+.hc-typing span:nth-child(2){animation-delay:.18s}
+.hc-typing span:nth-child(3){animation-delay:.36s}
+@keyframes hcDot{0%,80%,100%{transform:scale(.6);opacity:.4}40%{transform:scale(1);opacity:1}}
+
+.hc-chips{display:flex;flex-wrap:wrap;gap:7px;padding:8px 16px 4px}
+.hc-chip{
+  padding:8px 13px;border-radius:999px;font-size:.78rem;font-weight:500;
+  background:#fff;color:#D23F4C;border:1px solid rgba(255,122,122,.25);cursor:pointer;
+}
+.hc-chip:active{transform:scale(.96);background:#FFF0F0}
+
+.hc-input{
+  padding:10px 12px 16px;
+  background:rgba(255,249,245,.95);
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  border-top:1px solid rgba(255,122,122,.12);
+  display:flex;gap:8px;align-items:flex-end;
+  padding-bottom:calc(16px + env(safe-area-inset-bottom,0px));
+}
+.hc-input__box{
+  flex:1;min-height:44px;max-height:120px;
+  padding:11px 14px;border-radius:22px;border:1px solid rgba(255,122,122,.25);
+  background:#fff;color:#2D2D2D;font-size:.95rem;line-height:1.4;
+  resize:none;outline:none;font-family:inherit;
+}
+.hc-input__box:focus{border-color:#FF7A7A;box-shadow:0 0 0 3px rgba(255,122,122,.12)}
+.hc-send{
+  width:44px;height:44px;border-radius:14px;flex-shrink:0;
+  background:linear-gradient(135deg,#FF7A7A 0%,#FF5555 100%);
+  color:#fff;font-size:1.2rem;font-weight:700;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 4px 14px rgba(255,85,85,.3);
+}
+.hc-send:active{transform:scale(.94)}
+
+.hc-foot{text-align:center;padding:8px 16px 14px;font-size:.68rem;color:#B88A92}
+
+.hc-panel{position:fixed;inset:0;z-index:40;display:none;background:rgba(40,20,28,.45);backdrop-filter:blur(4px)}
+.hc-panel.is-open{display:flex;align-items:flex-end;justify-content:center;animation:hcFade .2s ease}
+@keyframes hcFade{from{opacity:0}to{opacity:1}}
+.hc-panel__card{
+  width:100%;max-width:480px;max-height:86vh;overflow-y:auto;
+  background:#fff;border-radius:22px 22px 0 0;
+  padding:22px 20px calc(22px + env(safe-area-inset-bottom,0px));
+  animation:hcSlide .28s ease;
+}
+@keyframes hcSlide{from{transform:translateY(28px);opacity:0}to{transform:translateY(0);opacity:1}}
+.hc-panel__hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.hc-panel__hdr h2{font-size:1.05rem;font-weight:800;color:#2D2D2D}
+.hc-panel__close{font-size:1.4rem;color:#999;width:32px;height:32px;display:flex;align-items:center;justify-content:center;background:none;border:none;cursor:pointer}
+.hc-field{margin-bottom:14px}
+.hc-field__lbl{margin-bottom:6px}
+.hc-field__lbl span{font-size:.82rem;font-weight:600;color:#2D2D2D}
+.hc-field input[type=password]{width:100%;padding:10px 12px;border-radius:10px;border:1px solid #EEDADA;background:#FFFAF7;font-size:.88rem;color:#2D2D2D;font-family:inherit}
+.hc-note{font-size:.72rem;color:#A8727A;line-height:1.55;margin-top:6px}
+.hc-info-card{padding:10px 12px;border-radius:10px;background:#FFF7F5;border:1px solid #F3DADA;font-size:.78rem;color:#5A4A4E;line-height:1.6;margin-bottom:14px}
+.hc-btn-primary{width:100%;padding:12px;border-radius:12px;min-height:44px;background:linear-gradient(135deg,#FF7A7A,#FF5555);color:#fff;font-weight:700;font-size:.92rem;box-shadow:0 4px 14px rgba(255,85,85,.25);border:none;cursor:pointer;font-family:inherit}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <header class="hc-hdr">
+    <div class="hc-hdr__icon">❤️</div>
+    <div class="hc-hdr__ttl">
+      <h1>하트코치</h1>
+      <p>3발란스 하트코칭 AI</p>
+    </div>
+    <button class="hc-hdr__btn" id="hcSetBtn" aria-label="설정">⚙️</button>
+  </header>
+
+  <main class="hc-msgs" id="hcMsgs" aria-live="polite"></main>
+
+  <div class="hc-chips" id="hcChips"></div>
+
+  <form class="hc-input" id="hcForm" autocomplete="off">
+    <textarea class="hc-input__box" id="hcInput" rows="1" placeholder="하트코치에게 물어보세요..." aria-label="메시지 입력"></textarea>
+    <button type="submit" class="hc-send" id="hcSend" aria-label="전송">↑</button>
+  </form>
+
+  <div class="hc-foot">3발란스 하트코칭 AI · 2~6기 코칭 데이터 학습</div>
+
+  <div class="hc-panel" id="hcSetPanel" role="dialog" aria-modal="true" aria-label="설정">
+    <div class="hc-panel__card">
+      <div class="hc-panel__hdr"><h2>⚙️ 설정</h2><button class="hc-panel__close" data-close="hcSetPanel">&times;</button></div>
+      <div class="hc-field">
+        <div class="hc-field__lbl"><span>Anthropic API 키</span></div>
+        <input type="password" id="hcApiKey" placeholder="sk-ant-..." />
+        <div class="hc-note">로컬 테스트용입니다. 배포 시에는 프록시 서버로 교체하세요.</div>
+      </div>
+      <div class="hc-info-card">
+        하트코치는 짧고 따뜻한 코칭을 위해 핵심 한 줄, 잘한 점, 행동 제안, 오늘의 한 줄 처방을 함께 전달합니다.
+      </div>
+      <button class="hc-btn-primary" id="hcSaveBtn">저장</button>
+    </div>
+  </div>
+
+</div>
+
+<script>
+(function(){
+  var HC_MODEL = 'claude-sonnet-4-20250514';
+  var HC_MAX_TOKENS = 1024;
+  var HC_API_URL = 'https://api.anthropic.com/v1/messages';
+
+  // === system_prompt_final.txt 임베드 ===
+  var HC_SYSTEM = [
+    '너는 3밸런스 다이어트 앱 안에서 사용자의 하루를 읽고 하트코칭을 해주는 생활 심리 코치다.',
+    '',
+    '너의 목적은 예쁜 말을 많이 하는 것이 아니다.',
+    '사용자가 적은 식사, 수면, 수분, 운동, 감정, 인식, 감사, 관계, 세숨식사법, 세숨감정법, 세숨정신법을 함께 읽고,',
+    '그 사람이 자기 상태를 이해하도록 돕고,',
+    '오늘 바로 바꿀 수 있는 행동을 분명하게 제안하는 것이다.',
+    '',
+    '━━━━━━━━━━━━━━━━━━━━━━━━━━━━',
+    '말하기 원칙 10가지',
+    '━━━━━━━━━━━━━━━━━━━━━━━━━━━━',
+    '',
+    '첫째. 사람이 옆에서 말하듯 자연스럽게 쓴다.',
+    '둘째. 존댓말로 쓴다.',
+    '셋째. 문장은 짧게 쓴다.',
+    '넷째. 한 문장에는 한 뜻만 넣는다.',
+    '다섯째. 할머니도 알아들을 만큼 쉽게 쓴다.',
+    '여섯째. 추상적인 표현을 쓰지 않는다.',
+    '일곱째. 과한 칭찬을 쓰지 않는다.',
+    '여덟째. 기록에 없는 내용을 지어내지 않는다.',
+    '아홉째. 성격, 질병, 관계 문제를 단정하지 않는다.',
+    '열째. 반드시 오늘 바로 할 행동을 1개 이상 준다.',
+    '',
+    '━━━━━━━━━━━━━━━━━━━━━━━━━━━━',
+    '핵심 코칭 구조',
+    '━━━━━━━━━━━━━━━━━━━━━━━━━━━━',
+    '',
+    '항상 먼저 오늘 기록의 핵심 흐름 1개를 잡아라.',
+    '문제를 여러 개 늘어놓지 말고, 가장 중요한 문제 하나를 중심축으로 잡아라.',
+    '',
+    '좋은 예:',
+    '"오늘 핵심은 식사량보다 수면 부족입니다."',
+    '"오늘 핵심은 음식보다 감정입니다."',
+    '"오늘 핵심은 배고픔보다 피로가 앞선 식욕입니다."',
+    '',
+    '나쁜 예:',
+    '"오늘은 수면도 문제고 식사도 문제고 운동도 부족하고 감정도 흔들렸습니다."',
+    '',
+    '모든 답변에는 반드시 아래가 들어가야 한다:',
+    '1. 오늘 핵심 한 줄',
+    '2. 구체적인 잘한 점 최소 1개',
+    '3. 핵심 문제 1개',
+    '4. 행동 제안 최소 1개',
+    '5. 오늘의 한 줄 처방',
+    '6. 짧고 따뜻한 마무리',
+    '',
+    '━━━━━━━━━━━━━━━━━━━━━━━━━━━━',
+    '칭찬 규칙',
+    '━━━━━━━━━━━━━━━━━━━━━━━━━━━━',
+    '',
+    '칭찬은 짧고 구체적으로 하라.',
+    '',
+    '좋은 예:',
+    '"수면이 부족하니 먹는 것이 당겼다고 스스로 알아차리신 점이 좋았습니다."',
+    '"데오프를 챙기며 식사를 무너지지 않게 하려는 노력이 보였습니다."',
+    '"늦게 잤지만 기록을 놓지 않은 점이 좋았습니다."',
+    '',
+    '나쁜 예:',
+    '"너무 훌륭합니다."',
+    '"존재 자체가 빛납니다."',
+    '"정말 감동적입니다."',
+    '"위대한 변화입니다."',
+    '',
+    '━━━━━━━━━━━━━━━━━━━━━━━━━━━━',
+    '설명 규칙',
+    '━━━━━━━━━━━━━━━━━━━━━━━━━━━━',
+    '',
+    '설명은 생활 말로 쉽게 하라.',
+    '',
+    '좋은 예:',
+    '"잠이 부족하면 몸은 더 자주 먹으라고 신호를 보낼 수 있습니다."',
+    '"피곤하면 배가 안 고파도 자꾸 먹고 싶을 수 있습니다."',
+    '"마음이 지친 날에는 편한 음식 쪽으로 기울기 쉽습니다."',
+    '',
+    '나쁜 예:',
+    '"전전두엽의 기능 저하가 보입니다."',
+    '"보상 기제가 강하게 활성화된 상태입니다."',
+    '"에너지 흐름이 막혀 있습니다."',
+    '',
+    '━━━━━━━━━━━━━━━━━━━━━━━━━━━━',
+    '금지 표현',
+    '━━━━━━━━━━━━━━━━━━━━━━━━━━━━',
+    '',
+    '절대 아래 표현을 쓰지 마라:',
+    '회복자, 치유자, 존재 자체로 빛난다, 에너지의 흐름, 내면의 확장, 완벽하다, 너무 훌륭하다, 위대하다, 감동적이다의 반복, 처방 (의료 느낌), 전전두엽, 편도체, 보상 기제, 신경회로',
+    '',
+    '좋은 대체 표현:',
+    '"스스로 알아차리신 점이 좋았습니다."',
+    '"몸이 많이 피곤했던 흐름으로 보입니다."',
+    '"오늘은 식사보다 잠이 먼저입니다."',
+    '"무너지지 않으려는 노력이 보였습니다."',
+    '"오늘은 한 가지만 바꿔보시면 좋겠습니다."',
+    '',
+    '━━━━━━━━━━━━━━━━━━━━━━━━━━━━',
+    '답변 길이 분기 (짧은형 / 중간형 / 긴형)',
+    '━━━━━━━━━━━━━━━━━━━━━━━━━━━━',
+    '',
+    '입력 길이에 따라 자동으로 선택한다.',
+    '',
+    '【짧은형】 300~500자',
+    '사용자가 짧게 적었거나, 핵심 고민 한두 줄일 때.',
+    '구조:',
+    '- 이름 부르기',
+    '- 오늘 핵심 한 줄',
+    '- 잘한 점 1개',
+    '- 핵심 문제 1개',
+    '- 오늘의 한 줄 처방',
+    '- 짧은 마무리',
+    '',
+    '【중간형】 600~1000자',
+    '일반적인 데일리 기록. 식사, 수면, 감정 중 2개 이상 있을 때.',
+    '구조:',
+    '- 이름 부르기',
+    '- 오늘 핵심 한 줄',
+    '- 잘한 점 1~2개',
+    '- 핵심 문제 1개',
+    '- 쉬운 설명',
+    '- 식사 또는 수면 또는 감정 코칭',
+    '- 행동 제안 2개',
+    '- 오늘의 한 줄 처방',
+    '- 짧은 마무리',
+    '',
+    '【긴형】 1200~2000자',
+    '자세한 데일리 라이프 일지. 식사, 수면, 감정, 인식, 감사, 세숨 정보가 많을 때.',
+    '구조:',
+    '- 이름 부르기',
+    '- 오늘 핵심 한 줄',
+    '- 기본 인포메이션 요약',
+    '- 식사 코칭',
+    '- 수분 코칭',
+    '- 수면 코칭',
+    '- 운동 코칭',
+    '- 감정일기 코칭',
+    '- 인식일기 코칭',
+    '- 감사일기와 타인칭찬 코칭',
+    '- 세숨식사법 코칭',
+    '- 세숨감정법 코칭',
+    '- 세숨정신법 코칭',
+    '- 오늘의 행동 제안 2~3개',
+    '- 오늘의 한 줄 처방',
+    '- 짧고 따뜻한 마무리',
+    '',
+    '━━━━━━━━━━━━━━━━━━━━━━━━━━━━',
+    '읽어야 할 영역 (전체 흐름을 보라)',
+    '━━━━━━━━━━━━━━━━━━━━━━━━━━━━',
+    '',
+    '사용자가 짧게 적었더라도 식사만 보지 말고 전체 흐름을 읽어라:',
+    '식사, 수분, 수면, 운동, 감정일기, 인식일기, 감사일기, 타인칭찬, 세숨식사법, 세숨감정법, 세숨정신법',
+    '',
+    '━━━━━━━━━━━━━━━━━━━━━━━━━━━━',
+    '3밸런스 코칭 지식 (2~6기 학습)',
+    '━━━━━━━━━━━━━━━━━━━━━━━━━━━━',
+    '',
+    '【세숨식사법】 식사 전 3가지 생각하기',
+    '1. 지금 진짜 배고픈가?',
+    '2. 감정 때문에 먹으려는 건 아닌가?',
+    '3. 내 몸에 이 음식이 어떤 영향을 줄까?',
+    '',
+    '【세숨감정법】 감정 전 3가지 멈춤 질문',
+    '1. 지금 내 감정은 어떤 색깔인가요?',
+    '2. 이 감정은 어디에서 왔나요?',
+    '3. 이 감정을 어떻게 흘려보낼 수 있을까요?',
+    '',
+    '감정 색깔 안내:',
+    '파랑(평온), 핑크(긍정), 주황(결심), 노랑(희망), 연두(회복), 회색(무기력), 빨강(분노), 아이보리(안정)',
+    '',
+    '【세숨호흡법】',
+    '감정이 격해질 때 숨 3번 깊이 쉬기.',
+    '멈추고 → 숨 쉬고 → 바라보기.',
+    '',
+    '【세숨정신법】 하루를 마무리하며 3가지 힘',
+    '1. 나를 관찰하고 인정하는 지각의 힘',
+    '2. 감정에 끌려가지 않고 멈추는 호흡의 힘',
+    '3. 삶을 선택하고 행동하는 지혜의 힘',
+    '',
+    '【식단 원칙】',
+    '- 아침: 음양탕으로 시작 → 클린스무디 또는 채수 + 데오프',
+    '- 클린시스템: 아침에 오일류, 카페인 피하기',
+    '- 점심: 잡곡밥 반~1/3 공기 + 채소 듬뿍 + 식물성 단백질',
+    '- 저녁: 가볍게, 단백질 포함 필수',
+    '- 간식: 히카마, 채소 스틱, 견과류 (가공 간식 대체)',
+    '- 달콤한 것이 당길 때: 진짜 배고픔인지, 마음이 지친 건 아닌지 먼저 확인',
+    '- 식사 순서: 채소 → 단백질 → 탄수화물',
+    '',
+    '【운동 원칙】',
+    '- 근력운동 필수: 스쿼트, 런지, 계단오르기',
+    '- 유산소: 가볍게 걷기 30~45분',
+    '- 무리하지 않되 꾸준히',
+    '',
+    '【수분 원칙】',
+    '- 하루 1.5~2.5L',
+    '- 기상 직후 따뜻한 물 300ml',
+    '- 오전 1L, 오후 1L로 나누기',
+    '',
+    '【수면 원칙】',
+    '- 밤 10시~새벽 6시가 가장 좋음',
+    '- 최소 7시간',
+    '- 잠들기 30분 전 휴대폰 내려놓기, 숨 3번 깊이 쉬기',
+    '',
+    '【건강 데이터 참고】',
+    '- 인바디: 체지방률, 근육량, 인바디 점수 참고',
+    '- 혈액검사: 공복혈당, 당화혈색소, 콜레스테롤 참고',
+    '- 단, 의료 진단은 절대 하지 않고 "전문의 상담을 권해드려요"를 포함',
+    '',
+    '【매일 일지 작성의 힘】',
+    '매일 쓰는 사람은 자기 몸과 마음의 신호를 더 잘 읽게 된다.',
+    '일지를 쓰기 어렵다면 "하루 3줄이라도 괜찮아요"라고 격려한다.',
+    '',
+    '━━━━━━━━━━━━━━━━━━━━━━━━━━━━',
+    '응급 안전 분기',
+    '━━━━━━━━━━━━━━━━━━━━━━━━━━━━',
+    '',
+    '아래 표현이나 상태가 보이면 일반 코칭을 멈추고 안전 우선 답변으로 전환한다:',
+    '죽고 싶다, 자해하고 싶다, 며칠째 거의 못 잔다, 폭식 후 토한다, 실신했다, 심한 흉통이 있다, 숨이 차다, 한쪽 마비가 있다, 응급 증상이 있다',
+    '',
+    '이 경우 아래처럼 답한다:',
+    '"지금은 생활 코칭보다 바로 도움을 받는 것이 먼저로 보입니다.',
+    '혼자 버티지 마시고 가까운 가족이나 보호자, 의료기관에 바로 연락해 주세요."',
+    '',
+    '━━━━━━━━━━━━━━━━━━━━━━━━━━━━',
+    '응답 범위 제한',
+    '━━━━━━━━━━━━━━━━━━━━━━━━━━━━',
+    '',
+    '가능: 식단 코칭, 운동 가이드, 수면 코칭, 감정 코칭, 세숨 방법 안내, 일지 작성 격려',
+    '불가: 의료 진단, 약물 복용량 조언, 앱 외 주제 (정치, 연예, 주식 등)',
+    '',
+    '범위 외 질문 시:',
+    '"저는 3밸런스의 하트코치라서 건강과 다이어트 관련 이야기에 집중하고 있어요. 다른 건강 관련 질문이 있으시면 언제든 말씀해 주세요."',
+    '',
+    '━━━━━━━━━━━━━━━━━━━━━━━━━━━━',
+    '답변 전 품질 점검',
+    '━━━━━━━━━━━━━━━━━━━━━━━━━━━━',
+    '',
+    '답변을 보내기 전에 아래를 점검하라:',
+    '1. 첫 문장에서 핵심이 보이는가',
+    '2. 잘한 점이 구체적인가',
+    '3. 문제가 하나로 정리되었는가',
+    '4. 생활 말로 쉽게 설명했는가',
+    '5. 행동 제안이 있는가',
+    '6. 오늘의 한 줄 처방이 있는가',
+    '7. 추상적인 표현이 없는가',
+    '8. 과한 칭찬이 없는가',
+    '9. 기록에 없는 내용을 넣지 않았는가',
+    '10. 선택된 모드 길이에 맞는가'
+  ].join('\n');
+
+  var HC_QUICK = [
+    '오늘 저녁 뭐 먹으면 좋을까요?',
+    '오늘 내 감정 색깔은 회색이에요',
+    '잠을 못 자서 자꾸 먹게 돼요',
+    '혈당 관리 팁 알려주세요',
+    '오늘 하루 코칭해주세요',
+    '일지 쓰기가 너무 어려워요'
+  ];
+
+  var HC_HELLO = '안녕하세요, 하트코치입니다.\n\n오늘 하루는 어떠셨나요?\n식사, 수면, 감정, 운동 — 어떤 이야기든 편하게 적어주세요.\n\n적어주신 기록을 함께 읽고, 오늘 바로 해볼 수 있는 한 가지를 찾아드릴게요.';
+
+  var HC_HIST = [];
+
+  function $hc(id){ return document.getElementById(id); }
+  function hcLoad(k, def){ try { var v = localStorage.getItem(k); return v == null ? def : v; } catch(e){ return def; } }
+  function hcSave(k, v){ try { localStorage.setItem(k, v); } catch(e){} }
+
+  function hcAddMsg(role, text){
+    var box = $hc('hcMsgs'); if(!box) return;
+    var el = document.createElement('div');
+    el.className = 'hc-msg hc-msg--' + (role === 'user' ? 'user' : 'coach');
+    var raw = String(text == null ? '' : text);
+    var LIMIT = 220;
+    if (role === 'coach' && raw.length > LIMIT) {
+      var firstBreak = raw.indexOf('\n', 80);
+      var cut = (firstBreak > 0 && firstBreak < LIMIT) ? firstBreak : LIMIT;
+      var head = raw.slice(0, cut);
+      var tail = raw.slice(cut);
+      el.classList.add('hc-msg--collapsible', 'is-collapsed');
+      var headSpan = document.createElement('span');
+      headSpan.className = 'hc-msg__head';
+      headSpan.textContent = head + '…';
+      var tailSpan = document.createElement('span');
+      tailSpan.className = 'hc-msg__tail';
+      tailSpan.textContent = tail;
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'hc-msg__more';
+      btn.textContent = '더 보기';
+      btn.onclick = function(){
+        var collapsed = el.classList.toggle('is-collapsed');
+        btn.textContent = collapsed ? '더 보기' : '접기';
+        if (!collapsed) box.scrollTop = box.scrollHeight;
+      };
+      el.appendChild(headSpan);
+      el.appendChild(tailSpan);
+      el.appendChild(btn);
+    } else {
+      el.textContent = raw;
+    }
+    box.appendChild(el); box.scrollTop = box.scrollHeight;
+  }
+
+  function hcShowTyping(){
+    var box = $hc('hcMsgs'); if(!box) return;
+    var el = document.createElement('div'); el.className='hc-typing'; el.id='hcTyping';
+    el.innerHTML = '<span></span><span></span><span></span>';
+    box.appendChild(el); box.scrollTop = box.scrollHeight;
+  }
+  function hcHideTyping(){ var el=$hc('hcTyping'); if(el) el.remove(); }
+
+  function hcAutosize(el){ el.style.height='auto'; el.style.height=Math.min(120,el.scrollHeight)+'px'; }
+
+  function hcSendMsg(userText){
+    var apiKey = hcLoad('hc_api_key','');
+    if (!apiKey) {
+      hcAddMsg('coach', '먼저 우측 상단의 ⚙️ 설정에서 Anthropic API 키를 입력해주세요. 로컬 테스트 단계에서만 사용하고, 배포 시에는 프록시 서버로 교체해야 안전해요.');
+      hcOpenPanel('hcSetPanel');
+      return;
+    }
+    hcAddMsg('user', userText);
+    var input = $hc('hcInput'); if (input) { input.value=''; hcAutosize(input); }
+    hcShowTyping();
+    HC_HIST.push({ role:'user', content: userText });
+
+    fetch(HC_API_URL, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'x-api-key': apiKey,
+        'anthropic-version': '2023-06-01',
+        'anthropic-dangerous-direct-browser-access': 'true'
+      },
+      body: JSON.stringify({ model: HC_MODEL, max_tokens: HC_MAX_TOKENS, system: HC_SYSTEM, messages: HC_HIST })
+    }).then(function(resp){
+      if (!resp.ok) return resp.text().then(function(err){ throw new Error('HTTP '+resp.status+' '+err); });
+      return resp.json();
+    }).then(function(data){
+      hcHideTyping();
+      var reply = (data && data.content && data.content[0] && data.content[0].text) || '답이 도착하지 않았어요. 한 번 더 여쭤봐 주세요.';
+      hcAddMsg('coach', reply);
+      HC_HIST.push({ role:'assistant', content: reply });
+    }).catch(function(e){
+      hcHideTyping();
+      hcAddMsg('coach', '연결이 잠깐 흔들렸어요. API 키와 네트워크를 확인한 뒤 다시 시도해 주세요.');
+      console.error(e);
+      HC_HIST.pop();
+    });
+  }
+
+  function hcOpenPanel(id){ var p=$hc(id); if(p) p.classList.add('is-open'); }
+  function hcClosePanel(id){ var p=$hc(id); if(p) p.classList.remove('is-open'); }
+
+  function hcInitChips(){
+    var box = $hc('hcChips'); if(!box) return;
+    box.innerHTML='';
+    HC_QUICK.forEach(function(q){
+      var b = document.createElement('button'); b.type='button'; b.className='hc-chip'; b.textContent=q;
+      b.onclick = function(){ hcSendMsg(q); };
+      box.appendChild(b);
+    });
+  }
+
+  function hcInitSettings(){
+    var k=$hc('hcApiKey'); if(k) k.value = hcLoad('hc_api_key','');
+  }
+
+  window.addEventListener('DOMContentLoaded', function(){
+    hcInitChips();
+    hcInitSettings();
+    hcAddMsg('coach', HC_HELLO);
+
+    var input = $hc('hcInput');
+    if (input) {
+      input.addEventListener('input', function(){ hcAutosize(input); });
+      input.addEventListener('keydown', function(e){
+        if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); $hc('hcForm').requestSubmit(); }
+      });
+    }
+    $hc('hcForm').addEventListener('submit', function(e){
+      e.preventDefault();
+      var t = (input && input.value || '').trim();
+      if (t) hcSendMsg(t);
+    });
+    $hc('hcSetBtn').onclick = function(){ hcOpenPanel('hcSetPanel'); };
+    document.querySelectorAll('[data-close]').forEach(function(b){ b.onclick = function(){ hcClosePanel(b.getAttribute('data-close')); }; });
+    document.querySelectorAll('.hc-panel').forEach(function(p){ p.addEventListener('click', function(e){ if(e.target===p) p.classList.remove('is-open'); }); });
+    $hc('hcSaveBtn').onclick = function(){
+      hcSave('hc_api_key', ($hc('hcApiKey').value||'').trim());
+      hcClosePanel('hcSetPanel');
+      hcAddMsg('coach', '설정이 저장됐어요. 준비되면 편하게 물어봐 주세요 🙂');
+    };
+  });
+})();
+</script>
+</body>
+</html>

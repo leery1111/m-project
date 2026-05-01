@@ -1,0 +1,505 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+
+  <!-- ============================================================
+       Wellness HealthCare sitemap (auto-generated)
+       Source: scripts/build-sitemap.js
+       URLs: 41 (root + KO 10 + EN 10 + ZH 10)
+       hreflang: ko / en / zh-CN / x-default 양방향 전수
+       Last build: 2026-04-29
+       ⚠️ DO NOT edit by hand. Run: node scripts/build-sitemap.js
+       ============================================================ -->
+
+  <url>
+    <loc>https://www.wellness-hc.com/</loc>
+    <lastmod>2026-04-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.wellness-hc.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.wellness-hc.com/en/index.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.wellness-hc.com/zh/index.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.wellness-hc.com/"/>
+  </url>
+
+  <url>
+    <loc>https://www.wellness-hc.com/index.html</loc>
+    <lastmod>2026-04-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.wellness-hc.com/index.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.wellness-hc.com/en/index.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.wellness-hc.com/zh/index.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.wellness-hc.com/jp/index.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.wellness-hc.com/index.html"/>
+  </url>
+
+  <url>
+    <loc>https://www.wellness-hc.com/company.html</loc>
+    <lastmod>2026-04-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.wellness-hc.com/company.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.wellness-hc.com/en/company.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.wellness-hc.com/zh/company.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.wellness-hc.com/jp/company.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.wellness-hc.com/company.html"/>
+  </url>
+
+  <url>
+    <loc>https://www.wellness-hc.com/business.html</loc>
+    <lastmod>2026-04-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.wellness-hc.com/business.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.wellness-hc.com/en/business.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.wellness-hc.com/zh/business.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.wellness-hc.com/jp/business.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.wellness-hc.com/business.html"/>
+  </url>
+
+  <url>
+    <loc>https://www.wellness-hc.com/patents.html</loc>
+    <lastmod>2026-04-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.wellness-hc.com/patents.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.wellness-hc.com/en/patents.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.wellness-hc.com/zh/patents.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.wellness-hc.com/jp/patents.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.wellness-hc.com/patents.html"/>
+  </url>
+
+  <url>
+    <loc>https://www.wellness-hc.com/managers.html</loc>
+    <lastmod>2026-04-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.wellness-hc.com/managers.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.wellness-hc.com/en/managers.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.wellness-hc.com/zh/managers.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.wellness-hc.com/jp/managers.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.wellness-hc.com/managers.html"/>
+  </url>
+
+  <url>
+    <loc>https://www.wellness-hc.com/gluco-solution.html</loc>
+    <lastmod>2026-04-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.wellness-hc.com/gluco-solution.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.wellness-hc.com/en/gluco-solution.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.wellness-hc.com/zh/gluco-solution.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.wellness-hc.com/jp/gluco-solution.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.wellness-hc.com/gluco-solution.html"/>
+  </url>
+
+  <url>
+    <loc>https://www.wellness-hc.com/vcgm.html</loc>
+    <lastmod>2026-04-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.wellness-hc.com/vcgm.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.wellness-hc.com/en/vcgm.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.wellness-hc.com/zh/vcgm.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.wellness-hc.com/jp/vcgm.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.wellness-hc.com/vcgm.html"/>
+  </url>
+
+  <url>
+    <loc>https://www.wellness-hc.com/daily-organic.html</loc>
+    <lastmod>2026-04-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.wellness-hc.com/daily-organic.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.wellness-hc.com/en/daily-organic.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.wellness-hc.com/zh/daily-organic.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.wellness-hc.com/jp/daily-organic.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.wellness-hc.com/daily-organic.html"/>
+  </url>
+
+  <url>
+    <loc>https://www.wellness-hc.com/3balance.html</loc>
+    <lastmod>2026-04-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.wellness-hc.com/3balance.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.wellness-hc.com/en/3balance.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.wellness-hc.com/zh/3balance.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.wellness-hc.com/jp/3balance.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.wellness-hc.com/3balance.html"/>
+  </url>
+
+  <url>
+    <loc>https://www.wellness-hc.com/contact.html</loc>
+    <lastmod>2026-04-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.wellness-hc.com/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.wellness-hc.com/en/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.wellness-hc.com/zh/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.wellness-hc.com/jp/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.wellness-hc.com/contact.html"/>
+  </url>
+
+  <url>
+    <loc>https://www.wellness-hc.com/en/index.html</loc>
+    <lastmod>2026-04-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.wellness-hc.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.wellness-hc.com/en/index.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.wellness-hc.com/zh/index.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.wellness-hc.com/jp/index.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.wellness-hc.com/"/>
+  </url>
+
+  <url>
+    <loc>https://www.wellness-hc.com/en/company.html</loc>
+    <lastmod>2026-04-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.wellness-hc.com/company.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.wellness-hc.com/en/company.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.wellness-hc.com/zh/company.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.wellness-hc.com/jp/company.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.wellness-hc.com/company.html"/>
+  </url>
+
+  <url>
+    <loc>https://www.wellness-hc.com/en/business.html</loc>
+    <lastmod>2026-04-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.wellness-hc.com/business.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.wellness-hc.com/en/business.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.wellness-hc.com/zh/business.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.wellness-hc.com/jp/business.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.wellness-hc.com/business.html"/>
+  </url>
+
+  <url>
+    <loc>https://www.wellness-hc.com/en/patents.html</loc>
+    <lastmod>2026-04-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.wellness-hc.com/patents.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.wellness-hc.com/en/patents.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.wellness-hc.com/zh/patents.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.wellness-hc.com/jp/patents.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.wellness-hc.com/patents.html"/>
+  </url>
+
+  <url>
+    <loc>https://www.wellness-hc.com/en/managers.html</loc>
+    <lastmod>2026-04-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.wellness-hc.com/managers.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.wellness-hc.com/en/managers.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.wellness-hc.com/zh/managers.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.wellness-hc.com/jp/managers.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.wellness-hc.com/managers.html"/>
+  </url>
+
+  <url>
+    <loc>https://www.wellness-hc.com/en/gluco-solution.html</loc>
+    <lastmod>2026-04-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.wellness-hc.com/gluco-solution.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.wellness-hc.com/en/gluco-solution.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.wellness-hc.com/zh/gluco-solution.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.wellness-hc.com/jp/gluco-solution.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.wellness-hc.com/gluco-solution.html"/>
+  </url>
+
+  <url>
+    <loc>https://www.wellness-hc.com/en/vcgm.html</loc>
+    <lastmod>2026-04-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.wellness-hc.com/vcgm.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.wellness-hc.com/en/vcgm.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.wellness-hc.com/zh/vcgm.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.wellness-hc.com/jp/vcgm.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.wellness-hc.com/vcgm.html"/>
+  </url>
+
+  <url>
+    <loc>https://www.wellness-hc.com/en/daily-organic.html</loc>
+    <lastmod>2026-04-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.wellness-hc.com/daily-organic.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.wellness-hc.com/en/daily-organic.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.wellness-hc.com/zh/daily-organic.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.wellness-hc.com/jp/daily-organic.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.wellness-hc.com/daily-organic.html"/>
+  </url>
+
+  <url>
+    <loc>https://www.wellness-hc.com/en/3balance.html</loc>
+    <lastmod>2026-04-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.wellness-hc.com/3balance.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.wellness-hc.com/en/3balance.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.wellness-hc.com/zh/3balance.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.wellness-hc.com/jp/3balance.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.wellness-hc.com/3balance.html"/>
+  </url>
+
+  <url>
+    <loc>https://www.wellness-hc.com/en/contact.html</loc>
+    <lastmod>2026-04-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.wellness-hc.com/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.wellness-hc.com/en/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.wellness-hc.com/zh/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.wellness-hc.com/jp/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.wellness-hc.com/contact.html"/>
+  </url>
+
+  <url>
+    <loc>https://www.wellness-hc.com/zh/index.html</loc>
+    <lastmod>2026-04-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.wellness-hc.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.wellness-hc.com/en/index.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.wellness-hc.com/zh/index.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.wellness-hc.com/jp/index.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.wellness-hc.com/"/>
+  </url>
+
+  <url>
+    <loc>https://www.wellness-hc.com/zh/company.html</loc>
+    <lastmod>2026-04-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.wellness-hc.com/company.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.wellness-hc.com/en/company.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.wellness-hc.com/zh/company.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.wellness-hc.com/jp/company.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.wellness-hc.com/company.html"/>
+  </url>
+
+  <url>
+    <loc>https://www.wellness-hc.com/zh/business.html</loc>
+    <lastmod>2026-04-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.wellness-hc.com/business.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.wellness-hc.com/en/business.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.wellness-hc.com/zh/business.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.wellness-hc.com/jp/business.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.wellness-hc.com/business.html"/>
+  </url>
+
+  <url>
+    <loc>https://www.wellness-hc.com/zh/patents.html</loc>
+    <lastmod>2026-04-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.wellness-hc.com/patents.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.wellness-hc.com/en/patents.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.wellness-hc.com/zh/patents.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.wellness-hc.com/jp/patents.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.wellness-hc.com/patents.html"/>
+  </url>
+
+  <url>
+    <loc>https://www.wellness-hc.com/zh/managers.html</loc>
+    <lastmod>2026-04-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.wellness-hc.com/managers.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.wellness-hc.com/en/managers.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.wellness-hc.com/zh/managers.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.wellness-hc.com/jp/managers.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.wellness-hc.com/managers.html"/>
+  </url>
+
+  <url>
+    <loc>https://www.wellness-hc.com/zh/gluco-solution.html</loc>
+    <lastmod>2026-04-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.wellness-hc.com/gluco-solution.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.wellness-hc.com/en/gluco-solution.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.wellness-hc.com/zh/gluco-solution.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.wellness-hc.com/jp/gluco-solution.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.wellness-hc.com/gluco-solution.html"/>
+  </url>
+
+  <url>
+    <loc>https://www.wellness-hc.com/zh/vcgm.html</loc>
+    <lastmod>2026-04-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.wellness-hc.com/vcgm.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.wellness-hc.com/en/vcgm.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.wellness-hc.com/zh/vcgm.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.wellness-hc.com/jp/vcgm.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.wellness-hc.com/vcgm.html"/>
+  </url>
+
+  <url>
+    <loc>https://www.wellness-hc.com/zh/daily-organic.html</loc>
+    <lastmod>2026-04-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.wellness-hc.com/daily-organic.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.wellness-hc.com/en/daily-organic.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.wellness-hc.com/zh/daily-organic.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.wellness-hc.com/jp/daily-organic.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.wellness-hc.com/daily-organic.html"/>
+  </url>
+
+  <url>
+    <loc>https://www.wellness-hc.com/zh/3balance.html</loc>
+    <lastmod>2026-04-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.wellness-hc.com/3balance.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.wellness-hc.com/en/3balance.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.wellness-hc.com/zh/3balance.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.wellness-hc.com/jp/3balance.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.wellness-hc.com/3balance.html"/>
+  </url>
+
+  <url>
+    <loc>https://www.wellness-hc.com/zh/contact.html</loc>
+    <lastmod>2026-04-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.wellness-hc.com/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.wellness-hc.com/en/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.wellness-hc.com/zh/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.wellness-hc.com/jp/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.wellness-hc.com/contact.html"/>
+  </url>
+
+  <url>
+    <loc>https://www.wellness-hc.com/jp/index.html</loc>
+    <lastmod>2026-04-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.wellness-hc.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.wellness-hc.com/en/index.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.wellness-hc.com/zh/index.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.wellness-hc.com/jp/index.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.wellness-hc.com/"/>
+  </url>
+
+  <url>
+    <loc>https://www.wellness-hc.com/jp/company.html</loc>
+    <lastmod>2026-04-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.wellness-hc.com/company.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.wellness-hc.com/en/company.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.wellness-hc.com/zh/company.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.wellness-hc.com/jp/company.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.wellness-hc.com/company.html"/>
+  </url>
+
+  <url>
+    <loc>https://www.wellness-hc.com/jp/business.html</loc>
+    <lastmod>2026-04-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.wellness-hc.com/business.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.wellness-hc.com/en/business.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.wellness-hc.com/zh/business.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.wellness-hc.com/jp/business.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.wellness-hc.com/business.html"/>
+  </url>
+
+  <url>
+    <loc>https://www.wellness-hc.com/jp/patents.html</loc>
+    <lastmod>2026-04-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.wellness-hc.com/patents.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.wellness-hc.com/en/patents.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.wellness-hc.com/zh/patents.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.wellness-hc.com/jp/patents.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.wellness-hc.com/patents.html"/>
+  </url>
+
+  <url>
+    <loc>https://www.wellness-hc.com/jp/managers.html</loc>
+    <lastmod>2026-04-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.wellness-hc.com/managers.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.wellness-hc.com/en/managers.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.wellness-hc.com/zh/managers.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.wellness-hc.com/jp/managers.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.wellness-hc.com/managers.html"/>
+  </url>
+
+  <url>
+    <loc>https://www.wellness-hc.com/jp/gluco-solution.html</loc>
+    <lastmod>2026-04-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.wellness-hc.com/gluco-solution.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.wellness-hc.com/en/gluco-solution.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.wellness-hc.com/zh/gluco-solution.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.wellness-hc.com/jp/gluco-solution.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.wellness-hc.com/gluco-solution.html"/>
+  </url>
+
+  <url>
+    <loc>https://www.wellness-hc.com/jp/vcgm.html</loc>
+    <lastmod>2026-04-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.wellness-hc.com/vcgm.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.wellness-hc.com/en/vcgm.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.wellness-hc.com/zh/vcgm.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.wellness-hc.com/jp/vcgm.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.wellness-hc.com/vcgm.html"/>
+  </url>
+
+  <url>
+    <loc>https://www.wellness-hc.com/jp/daily-organic.html</loc>
+    <lastmod>2026-04-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.wellness-hc.com/daily-organic.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.wellness-hc.com/en/daily-organic.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.wellness-hc.com/zh/daily-organic.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.wellness-hc.com/jp/daily-organic.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.wellness-hc.com/daily-organic.html"/>
+  </url>
+
+  <url>
+    <loc>https://www.wellness-hc.com/jp/3balance.html</loc>
+    <lastmod>2026-04-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.wellness-hc.com/3balance.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.wellness-hc.com/en/3balance.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.wellness-hc.com/zh/3balance.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.wellness-hc.com/jp/3balance.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.wellness-hc.com/3balance.html"/>
+  </url>
+
+  <url>
+    <loc>https://www.wellness-hc.com/jp/contact.html</loc>
+    <lastmod>2026-04-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.wellness-hc.com/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.wellness-hc.com/en/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://www.wellness-hc.com/zh/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.wellness-hc.com/jp/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.wellness-hc.com/contact.html"/>
+  </url>
+
+</urlset>
