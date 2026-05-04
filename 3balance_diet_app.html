@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3발란스 다이어트</title>
+  <style>
+    :root {
+      --primary: #4A90D9;
+      --accent: #E87B5A;
+      --bg: #F7F4EF;
+      --card: #FFFFFF;
+      --text: #2C2C2C;
+      --sub: #888;
+      --radius: 20px;
+      --shadow: 0 4px 24px rgba(0,0,0,0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    /* ─── 헤더 ─── */
+    header {
+      background: linear-gradient(135deg, #4A90D9 0%, #7B5EA7 100%);
+      color: #fff;
+      padding: 20px 24px 28px;
+      position: relative;
+      overflow: hidden;
+    }
+    header::after {
+      content: '';
+      position: absolute;
+      bottom: -30px; left: 0; right: 0;
+      height: 60px;
+      background: var(--bg);
+      border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+    }
+    .header-top { display: flex; justify-content: space-between; align-items: center; }
+    .logo { font-size: 22px; font-weight: 800; letter-spacing: -0.5px; }
+    .logo span { color: #FFD700; }
+    .date-chip {
+      font-size: 12px;
+      background: rgba(255,255,255,0.2);
+      padding: 4px 12px;
+      border-radius: 20px;
+    }
+    .header-desc {
+      margin-top: 12px;
+      font-size: 13px;
+      opacity: 0.85;
+      line-height: 1.6;
+    }
+
+    /* ─── 감정 색깔 선택 ─── */
+    .section {
+      padding: 32px 20px 16px;
+    }
+    .section-title {
+      font-size: 17px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .section-title .badge {
+      font-size: 11px;
+      font-weight: 600;
+      background: var(--primary);
+      color: #fff;
+      padding: 2px 8px;
+      border-radius: 10px;
+    }
+    .section-sub {
+      font-size: 13px;
+      color: var(--sub);
+      margin-bottom: 16px;
+    }
+
+    /* 감정 색깔 팔레트 */
+    .emotion-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+    .emotion-card {
+      border-radius: 14px;
+      padding: 14px 8px;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+      border: 2px solid transparent;
+    }
+    .emotion-card:hover { transform: translateY(-3px); box-shadow: 0 6px 20px rgba(0,0,0,0.12); }
+    .emotion-card.selected { border-color: #2C2C2C; transform: scale(1.06); }
+    .emotion-card .emoji { font-size: 26px; }
+    .emotion-card .emo-label { font-size: 11px; font-weight: 600; margin-top: 6px; }
+    .emotion-card .emo-color-name { font-size: 10px; margin-top: 2px; opacity: 0.7; }
+
+    /* 감정 → 코칭 연결 박스 */
+    .emotion-result {
+      margin-top: 16px;
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      display: none;
+    }
+    .emotion-result.show { display: block; animation: fadeIn 0.4s ease; }
+    .emotion-result .result-title { font-size: 14px; font-weight: 700; margin-bottom: 8px; }
+    .emotion-result .result-body { font-size: 13px; color: #555; line-height: 1.7; }
+    .emotion-result .trigger-btn {
+      display: inline-block;
+      margin-top: 12px;
+      padding: 10px 20px;
+      border-radius: 50px;
+      border: none;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      color: #fff;
+      transition: opacity 0.2s;
+    }
+    .trigger-btn:hover { opacity: 0.85; }
+
+    /* ─── 세숨 호흡 ─── */
+    .breath-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 24px 20px;
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+    .breath-circle-wrap {
+      position: relative;
+      width: 160px;
+      height: 160px;
+      margin: 20px auto;
+    }
+    .breath-circle {
+      width: 160px;
+      height: 160px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #A8D8EA 0%, #4A90D9 70%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      color: #fff;
+      font-size: 15px;
+      font-weight: 700;
+      transition: transform 0.05s linear;
+      box-shadow: 0 0 0 0 rgba(74,144,217,0.4);
+      cursor: pointer;
+    }
+    .breath-circle .breath-phase { font-size: 18px; margin-bottom: 4px; }
+    .breath-circle .breath-count { font-size: 40px; font-weight: 800; line-height: 1; }
+    .breath-circle .breath-label { font-size: 12px; opacity: 0.85; margin-top: 4px; }
+
+    .breath-steps {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin: 16px 0;
+    }
+    .breath-step {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      font-size: 12px;
+      color: var(--sub);
+    }
+    .breath-step .step-dot {
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: 13px;
+    }
+    .step-in  { background: #D4EDFF; color: #2370B0; }
+    .step-hold{ background: #FFF3D4; color: #B07A23; }
+    .step-out { background: #D4FFE4; color: #23B056; }
+
+    .breath-controls {
+      display: flex; gap: 10px; justify-content: center; margin-top: 16px;
+    }
+    .btn {
+      padding: 11px 28px;
+      border-radius: 50px;
+      border: none;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.15s;
+    }
+    .btn:active { transform: scale(0.96); }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-outline { background: transparent; border: 2px solid var(--primary); color: var(--primary); }
+    .btn-accent  { background: var(--accent); color: #fff; }
+
+    .breath-counter {
+      font-size: 13px;
+      color: var(--sub);
+      margin-top: 10px;
+    }
+
+    /* ─── 하트 코칭 ─── */
+    .heart-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+    .heart-display {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin: 16px 0;
+    }
+    .heart-icon {
+      font-size: 52px;
+      animation: heartbeat 1.6s ease-in-out infinite;
+    }
+    @keyframes heartbeat {
+      0%,100% { transform: scale(1); }
+      14%      { transform: scale(1.15); }
+      28%      { transform: scale(1); }
+      42%      { transform: scale(1.08); }
+    }
+    .heart-stat { text-align: center; }
+    .heart-bpm  { font-size: 42px; font-weight: 800; color: #E05C7A; line-height: 1; }
+    .heart-unit { font-size: 14px; color: var(--sub); margin-top: 2px; }
+
+    .hrv-bar-wrap {
+      margin: 16px 0;
+    }
+    .hrv-label {
+      display: flex; justify-content: space-between;
+      font-size: 12px; color: var(--sub); margin-bottom: 6px;
+    }
+    .hrv-bar {
+      height: 10px;
+      border-radius: 6px;
+      background: #EEE;
+      overflow: hidden;
+    }
+    .hrv-fill {
+      height: 100%;
+      border-radius: 6px;
+      background: linear-gradient(90deg, #E05C7A, #FF9AA2);
+      transition: width 1s ease;
+    }
+
+    .coaching-tips {
+      margin-top: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .tip-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background: #FFF7F9;
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+    .tip-icon { font-size: 20px; flex-shrink: 0; }
+    .tip-text { font-size: 13px; line-height: 1.6; }
+    .tip-text strong { color: #E05C7A; }
+
+    /* ─── 오늘의 발란스 요약 ─── */
+    .summary-card {
+      background: linear-gradient(135deg, #7B5EA7, #4A90D9);
+      border-radius: var(--radius);
+      padding: 22px 20px;
+      color: #fff;
+      box-shadow: var(--shadow);
+    }
+    .summary-title { font-size: 16px; font-weight: 800; margin-bottom: 16px; }
+    .summary-bars { display: flex; flex-direction: column; gap: 12px; }
+    .summary-bar-row { display: flex; align-items: center; gap: 12px; }
+    .summary-bar-label { width: 72px; font-size: 13px; font-weight: 600; flex-shrink: 0; }
+    .summary-bar-track {
+      flex: 1;
+      height: 8px;
+      background: rgba(255,255,255,0.25);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+    .summary-bar-fill {
+      height: 100%;
+      border-radius: 6px;
+      background: #fff;
+      transition: width 1.2s ease;
+    }
+    .summary-score { font-size: 12px; font-weight: 700; width: 32px; text-align: right; }
+
+    .summary-msg {
+      margin-top: 18px;
+      background: rgba(255,255,255,0.15);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    /* ─── 바텀 네비 ─── */
+    nav {
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      background: #fff;
+      border-top: 1px solid #EEE;
+      display: flex;
+      justify-content: space-around;
+      padding: 10px 0 18px;
+      z-index: 100;
+    }
+    .nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      cursor: pointer;
+      font-size: 11px;
+      color: var(--sub);
+      transition: color 0.2s;
+      flex: 1;
+    }
+    .nav-item.active { color: var(--primary); }
+    .nav-item .nav-icon { font-size: 22px; }
+
+    /* ─── 페이지 전환 ─── */
+    .page { display: none; padding-bottom: 80px; }
+    .page.active { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .fade-in { animation: fadeIn 0.4s ease; }
+
+    /* ─── 모달 ─── */
+    .modal-overlay {
+      display: none;
+      position: fixed; inset: 0;
+      background: rgba(0,0,0,0.45);
+      z-index: 200;
+      align-items: flex-end;
+      justify-content: center;
+    }
+    .modal-overlay.show { display: flex; }
+    .modal-sheet {
+      background: #fff;
+      border-radius: 24px 24px 0 0;
+      padding: 28px 24px 40px;
+      width: 100%;
+      max-width: 500px;
+      animation: slideUp 0.35s ease;
+    }
+    @keyframes slideUp {
+      from { transform: translateY(100%); }
+      to   { transform: translateY(0); }
+    }
+    .modal-title { font-size: 18px; font-weight: 800; margin-bottom: 8px; }
+    .modal-body  { font-size: 14px; color: #555; line-height: 1.75; }
+    .modal-close {
+      margin-top: 20px;
+      width: 100%;
+      padding: 14px;
+      border-radius: 14px;
+      border: none;
+      background: var(--primary);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* ─── 반응형 ─── */
+    @media (min-width: 500px) {
+      body { max-width: 500px; margin: 0 auto; box-shadow: 0 0 40px rgba(0,0,0,0.1); }
+      nav  { max-width: 500px; left: 50%; transform: translateX(-50%); }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ════════════════════════════════
+     공통 헤더
+════════════════════════════════ -->
+<header>
+  <div class="header-top">
+    <div class="logo">3<span>B</span>alance Diet</div>
+    <div class="date-chip" id="todayDate"></div>
+  </div>
+  <p class="header-desc">하트코칭 · 세숨호흡 · 감정색깔<br>세 가지 균형으로 내 몸과 마음을 돌봅니다.</p>
+</header>
+
+<!-- ════════════════════════════════
+     홈 페이지
+════════════════════════════════ -->
+<div class="page active fade-in" id="page-home">
+
+  <!-- 감정 색깔 -->
+  <div class="section">
+    <div class="section-title">
+      <span>🎨 감정 색깔 확인</span>
+      <span class="badge">STEP 1</span>
+    </div>
+    <p class="section-sub">지금 이 순간, 어떤 색이 느껴지나요?</p>
+
+    <div class="emotion-grid">
+      <div class="emotion-card" style="background:#FFF3D4;" data-emotion="joy" data-color="노랑" onclick="selectEmotion(this)">
+        <div class="emoji">😊</div>
+        <div class="emo-label">기쁨</div>
+        <div class="emo-color-name">노란색</div>
+      </div>
+      <div class="emotion-card" style="background:#D4EDFF;" data-emotion="calm" data-color="파랑" onclick="selectEmotion(this)">
+        <div class="emoji">😌</div>
+        <div class="emo-label">평온</div>
+        <div class="emo-color-name">파란색</div>
+      </div>
+      <div class="emotion-card" style="background:#D4FFE4;" data-emotion="hope" data-color="초록" onclick="selectEmotion(this)">
+        <div class="emoji">🌱</div>
+        <div class="emo-label">희망</div>
+        <div class="emo-color-name">초록색</div>
+      </div>
+      <div class="emotion-card" style="background:#FFD4D4;" data-emotion="stress" data-color="빨강" onclick="selectEmotion(this)">
+        <div class="emoji">😤</div>
+        <div class="emo-label">스트레스</div>
+        <div class="emo-color-name">빨간색</div>
+      </div>
+      <div class="emotion-card" style="background:#E8D4FF;" data-emotion="anxiety" data-color="보라" onclick="selectEmotion(this)">
+        <div class="emoji">😰</div>
+        <div class="emo-label">불안</div>
+        <div class="emo-color-name">보라색</div>
+      </div>
+      <div class="emotion-card" style="background:#D4D4D4;" data-emotion="fatigue" data-color="회색" onclick="selectEmotion(this)">
+        <div class="emoji">😔</div>
+        <div class="emo-label">피로</div>
+        <div class="emo-color-name">회색</div>
+      </div>
+      <div class="emotion-card" style="background:#FFE4D4;" data-emotion="angry" data-color="주황" onclick="selectEmotion(this)">
+        <div class="emoji">😡</div>
+        <div class="emo-label">분노</div>
+        <div class="emo-color-name">주황색</div>
+      </div>
+      <div class="emotion-card" style="background:#F4D4FF;" data-emotion="lonely" data-color="핑크" onclick="selectEmotion(this)">
+        <div class="emoji">🥺</div>
+        <div class="emo-label">외로움</div>
+        <div class="emo-color-name">핑크색</div>
+      </div>
+    </div>
+
+    <div class="emotion-result" id="emotionResult">
+      <div class="result-title" id="emotionResultTitle"></div>
+      <div class="result-body"  id="emotionResultBody"></div>
+      <button class="trigger-btn" id="emotionBreathBtn" onclick="goBreath()"></button>
+    </div>
+  </div>
+
+  <!-- 오늘의 발란스 요약 -->
+  <div class="section">
+    <div class="section-title">📊 오늘의 3발란스</div>
+    <p class="section-sub">세 가지 균형 지수를 확인하세요.</p>
+    <div class="summary-card">
+      <div class="summary-title">Today's Balance Score</div>
+      <div class="summary-bars">
+        <div class="summary-bar-row">
+          <div class="summary-bar-label">💗 하트</div>
+          <div class="summary-bar-track"><div class="summary-bar-fill" id="scoreHeart" style="width:0%"></div></div>
+          <div class="summary-score" id="scoreHeartVal">—</div>
+        </div>
+        <div class="summary-bar-row">
+          <div class="summary-bar-label">🌬 호흡</div>
+          <div class="summary-bar-track"><div class="summary-bar-fill" id="scoreBreath" style="width:0%"></div></div>
+          <div class="summary-score" id="scoreBreathVal">—</div>
+        </div>
+        <div class="summary-bar-row">
+          <div class="summary-bar-label">🎨 감정</div>
+          <div class="summary-bar-track"><div class="summary-bar-fill" id="scoreEmotion" style="width:0%"></div></div>
+          <div class="summary-score" id="scoreEmotionVal">—</div>
+        </div>
+      </div>
+      <div class="summary-msg" id="summaryMsg">감정 색깔을 선택하면 오늘의 발란스 코칭이 시작됩니다.</div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ════════════════════════════════
+     호흡 페이지
+════════════════════════════════ -->
+<div class="page fade-in" id="page-breath">
+  <div class="section">
+    <div class="section-title">
+      <span>🌬 세숨 호흡법</span>
+      <span class="badge">STEP 2</span>
+    </div>
+    <p class="section-sub">들숨 4초 · 멈춤 4초 · 날숨 6초로 자율신경을 조율합니다.</p>
+
+    <div class="breath-card">
+      <div class="breath-steps">
+        <div class="breath-step">
+          <div class="step-dot step-in">4s</div>
+          <span>들숨</span>
+        </div>
+        <div style="display:flex;align-items:center;color:#ccc;font-size:18px;">›</div>
+        <div class="breath-step">
+          <div class="step-dot step-hold">4s</div>
+          <span>멈춤</span>
+        </div>
+        <div style="display:flex;align-items:center;color:#ccc;font-size:18px;">›</div>
+        <div class="breath-step">
+          <div class="step-dot step-out">6s</div>
+          <span>날숨</span>
+        </div>
+      </div>
+
+      <div class="breath-circle-wrap">
+        <div class="breath-circle" id="breathCircle">
+          <div class="breath-phase" id="breathPhase">준비</div>
+          <div class="breath-count" id="breathCount">●</div>
+          <div class="breath-label">터치하여 시작</div>
+        </div>
+      </div>
+
+      <div class="breath-controls">
+        <button class="btn btn-primary" id="breathStartBtn" onclick="toggleBreath()">▶ 시작</button>
+        <button class="btn btn-outline" onclick="resetBreath()">↺ 초기화</button>
+      </div>
+      <div class="breath-counter" id="breathCycleCount">완료 횟수: 0회</div>
+    </div>
+  </div>
+
+  <!-- 호흡 후 하트코칭 연결 -->
+  <div class="section">
+    <div class="section-title">💡 호흡 후 코칭 팁</div>
+    <div class="coaching-tips" id="breathCoachingTips">
+      <div class="tip-item">
+        <div class="tip-icon">🫀</div>
+        <div class="tip-text">호흡을 완료하면 <strong>하트코칭 탭</strong>에서 심박 변이도(HRV)가 개선됩니다.</div>
+      </div>
+      <div class="tip-item">
+        <div class="tip-icon">🥗</div>
+        <div class="tip-text">스트레스 호르몬(코르티솔)이 낮아지면 <strong>식욕 조절</strong>이 쉬워집니다.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════
+     하트코칭 페이지
+════════════════════════════════ -->
+<div class="page fade-in" id="page-heart">
+  <div class="section">
+    <div class="section-title">
+      <span>💗 하트 코칭</span>
+      <span class="badge">STEP 3</span>
+    </div>
+    <p class="section-sub">심박수와 HRV 기반으로 맞춤 다이어트 코칭을 제공합니다.</p>
+
+    <div class="heart-card">
+      <div class="heart-display">
+        <div class="heart-icon">❤️</div>
+        <div class="heart-stat">
+          <div class="heart-bpm" id="heartBpm">72</div>
+          <div class="heart-unit">BPM</div>
+        </div>
+      </div>
+
+      <div class="hrv-bar-wrap">
+        <div class="hrv-label">
+          <span>HRV (심박 변이도)</span>
+          <span id="hrvScore">58ms</span>
+        </div>
+        <div class="hrv-bar"><div class="hrv-fill" id="hrvFill" style="width:58%"></div></div>
+      </div>
+
+      <div class="coaching-tips" id="heartCoachingList">
+        <!-- JS로 채워짐 -->
+      </div>
+
+      <div style="text-align:center; margin-top:20px;">
+        <button class="btn btn-accent" onclick="measureHeart()">🫀 측정 시뮬레이션</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════
+     바텀 네비게이션
+════════════════════════════════ -->
+<nav>
+  <div class="nav-item active" onclick="showPage('home', this)">
+    <div class="nav-icon">🏠</div>
+    <span>홈</span>
+  </div>
+  <div class="nav-item" onclick="showPage('breath', this)">
+    <div class="nav-icon">🌬</div>
+    <span>호흡</span>
+  </div>
+  <div class="nav-item" onclick="showPage('heart', this)">
+    <div class="nav-icon">💗</div>
+    <span>하트</span>
+  </div>
+</nav>
+
+<!-- ════════════════════════════════
+     코칭 모달
+════════════════════════════════ -->
+<div class="modal-overlay" id="coachingModal">
+  <div class="modal-sheet">
+    <div class="modal-title" id="modalTitle"></div>
+    <div class="modal-body"  id="modalBody"></div>
+    <button class="modal-close" onclick="closeModal()">확인</button>
+  </div>
+</div>
+
+<!-- ════════════════════════════════
+     JavaScript
+════════════════════════════════ -->
+<script>
+/* ── 데이터 ── */
+const emotionData = {
+  joy:     { color:'#FFD700', label:'기쁨 (노랑)', bpm:68, hrv:70,
+             msg:'에너지가 넘치는 상태예요! 이 에너지를 유산소 운동으로 연결해 보세요.',
+             breathTip:'가벼운 4-4-6 호흡으로 집중력을 높여 보세요.',
+             btnColor:'#F5A623', btnText:'호흡으로 에너지 집중 →',
+             heartTip:['🏃 조깅 30분으로 기분 유지', '🥗 다채로운 채소 식사 권장', '💪 근력 운동 병행 추천'],
+             score:{ heart:80, breath:65, emotion:85 } },
+  calm:    { color:'#4A90D9', label:'평온 (파랑)', bpm:64, hrv:75,
+             msg:'이상적인 휴식 상태입니다. 지금이 명상과 가벼운 스트레칭의 적기예요.',
+             breathTip:'4-4-6 세숨호흡으로 이 평온을 유지해 보세요.',
+             btnColor:'#4A90D9', btnText:'호흡으로 평온 유지 →',
+             heartTip:['🧘 10분 명상 강력 추천', '🍵 따뜻한 허브티 한 잔', '📖 저녁 루틴 점검하기'],
+             score:{ heart:85, breath:80, emotion:80 } },
+  hope:    { color:'#27AE60', label:'희망 (초록)', bpm:70, hrv:68,
+             msg:'새로운 변화를 시작하기 딱 좋은 마음 상태예요. 식단 목표를 세워보세요!',
+             breathTip:'호흡으로 의지를 강화하고 실천 에너지를 올려보세요.',
+             btnColor:'#27AE60', btnText:'호흡으로 의지 강화 →',
+             heartTip:['📝 식단 일기 시작하기', '🌿 발효식품 추가하기', '🚶 산책으로 새 습관 만들기'],
+             score:{ heart:72, breath:70, emotion:78 } },
+  stress:  { color:'#E74C3C', label:'스트레스 (빨강)', bpm:88, hrv:42,
+             msg:'스트레스가 높으면 코르티솔이 증가해 복부 지방이 쌓이기 쉽습니다. 지금 바로 호흡을 시작하세요!',
+             breathTip:'세숨호흡 5회가 심박수를 10~15% 낮춰줍니다.',
+             btnColor:'#E74C3C', btnText:'⚡ 지금 바로 호흡 시작 →',
+             heartTip:['🌬 즉시 세숨호흡 5회 실천', '❌ 단 음식·카페인 주의', '🛁 따뜻한 샤워로 이완'],
+             score:{ heart:38, breath:30, emotion:35 } },
+  anxiety: { color:'#9B59B6', label:'불안 (보라)', bpm:82, hrv:48,
+             msg:'불안한 상태에서는 폭식 충동이 생기기 쉽습니다. 호흡으로 자율신경을 안정시켜요.',
+             breathTip:'느린 날숨(6초)이 미주신경을 자극해 불안을 줄입니다.',
+             btnColor:'#9B59B6', btnText:'호흡으로 안정 찾기 →',
+             heartTip:['💜 불안 감정 일기 쓰기', '🚫 폭식 충동 시 물 한 잔', '🌙 수면 전 세숨호흡 추천'],
+             score:{ heart:42, breath:40, emotion:38 } },
+  fatigue: { color:'#7F8C8D', label:'피로 (회색)', bpm:60, hrv:52,
+             msg:'피로 시 신진대사가 느려집니다. 가벼운 호흡 후 단백질 간식을 권장합니다.',
+             breathTip:'산소 공급을 늘리는 깊은 호흡으로 피로를 줄여보세요.',
+             btnColor:'#7F8C8D', btnText:'호흡으로 피로 회복 →',
+             heartTip:['😴 7시간 이상 수면 확보', '🥚 단백질 위주 식사', '🌿 10분 낮잠 권장'],
+             score:{ heart:50, breath:55, emotion:45 } },
+  angry:   { color:'#E67E22', label:'분노 (주황)', bpm:92, hrv:38,
+             msg:'분노는 혈압을 높이고 폭식으로 이어질 수 있어요. 호흡으로 먼저 진정시켜요.',
+             breathTip:'4초 들숨 후 6초 날숨 반복이 분노를 빠르게 가라앉힙니다.',
+             btnColor:'#E67E22', btnText:'호흡으로 진정하기 →',
+             heartTip:['🧊 차가운 물로 손 씻기', '🚶 10분 산책으로 분산', '✍️ 감정 노트에 표현하기'],
+             score:{ heart:32, breath:28, emotion:30 } },
+  lonely:  { color:'#E91E8C', label:'외로움 (핑크)', bpm:66, hrv:55,
+             msg:'외로움은 감정적 식사를 유발합니다. 자신을 위한 따뜻한 루틴을 만들어보세요.',
+             breathTip:'호흡 명상으로 내면의 따뜻함을 느껴보세요.',
+             btnColor:'#E91E8C', btnText:'호흡으로 나를 위로 →',
+             heartTip:['🫂 커뮤니티 활동 추천', '🍳 나를 위한 건강 요리', '📱 가까운 사람에게 연락'],
+             score:{ heart:55, breath:50, emotion:48 } },
+};
+
+let currentEmotion = null;
+
+/* ── 날짜 ── */
+document.getElementById('todayDate').textContent =
+  new Date().toLocaleDateString('ko-KR', { month:'long', day:'numeric', weekday:'short' });
+
+/* ── 페이지 전환 ── */
+function showPage(name, navEl) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  document.getElementById('page-' + name).classList.add('active');
+  navEl.classList.add('active');
+  if (name === 'heart' && currentEmotion) updateHeartCoaching();
+}
+
+/* ── 감정 선택 ── */
+function selectEmotion(card) {
+  document.querySelectorAll('.emotion-card').forEach(c => c.classList.remove('selected'));
+  card.classList.add('selected');
+  const key = card.dataset.emotion;
+  currentEmotion = key;
+  const d = emotionData[key];
+
+  document.getElementById('emotionResultTitle').textContent = `${d.label} — 코칭 메시지`;
+  document.getElementById('emotionResultBody').textContent  = d.msg;
+  const btn = document.getElementById('emotionBreathBtn');
+  btn.textContent = d.btnText;
+  btn.style.background = d.btnColor;
+  document.getElementById('emotionResult').classList.add('show');
+
+  updateSummaryScore(d.score);
+  updateHeartCoaching();
+}
+
+function goBreath() {
+  showPage('breath', document.querySelectorAll('.nav-item')[1]);
+  if (currentEmotion) {
+    const tips = document.getElementById('breathCoachingTips');
+    tips.innerHTML = `
+      <div class="tip-item">
+        <div class="tip-icon">🌬</div>
+        <div class="tip-text">${emotionData[currentEmotion].breathTip}</div>
+      </div>
+      <div class="tip-item">
+        <div class="tip-icon">🫀</div>
+        <div class="tip-text">호흡 후 <strong>하트코칭 탭</strong>에서 변화를 확인해 보세요.</div>
+      </div>`;
+  }
+}
+
+/* ── 요약 점수 ── */
+function updateSummaryScore(score) {
+  setTimeout(() => {
+    document.getElementById('scoreHeart').style.width  = score.heart + '%';
+    document.getElementById('scoreBreath').style.width = score.breath + '%';
+    document.getElementById('scoreEmotion').style.width= score.emotion + '%';
+    document.getElementById('scoreHeartVal').textContent  = score.heart;
+    document.getElementById('scoreBreathVal').textContent = score.breath;
+    document.getElementById('scoreEmotionVal').textContent= score.emotion;
+    const avg = Math.round((score.heart + score.breath + score.emotion) / 3);
+    const msgs = {
+      high:   '오늘 컨디션이 최고예요! 운동과 균형 잡힌 식사로 이 기운을 유지하세요.',
+      mid:    '조금 더 주의가 필요해요. 세숨호흡으로 균형을 맞춰보세요.',
+      low:    '지금 당장 세숨호흡을 시작하세요. 몸과 마음이 도움을 요청하고 있습니다.',
+    };
+    document.getElementById('summaryMsg').textContent =
+      avg >= 70 ? msgs.high : avg >= 50 ? msgs.mid : msgs.low;
+  }, 100);
+}
+
+/* ── 하트 코칭 업데이트 ── */
+function updateHeartCoaching() {
+  if (!currentEmotion) return;
+  const d = emotionData[currentEmotion];
+  document.getElementById('heartBpm').textContent  = d.bpm;
+  document.getElementById('hrvScore').textContent  = d.hrv + 'ms';
+  document.getElementById('hrvFill').style.width   = d.hrv + '%';
+  const list = document.getElementById('heartCoachingList');
+  list.innerHTML = d.heartTip.map(t => `
+    <div class="tip-item">
+      <div class="tip-icon">${t.split(' ')[0]}</div>
+      <div class="tip-text">${t.substring(t.indexOf(' ')+1)}</div>
+    </div>`).join('');
+}
+
+function measureHeart() {
+  const bpmEl = document.getElementById('heartBpm');
+  let count = 0;
+  const interval = setInterval(() => {
+    bpmEl.textContent = Math.round(60 + Math.random() * 30);
+    if (++count >= 8) {
+      clearInterval(interval);
+      if (currentEmotion) updateHeartCoaching();
+      openModal('측정 완료', '심박 측정이 완료되었습니다.\n현재 감정 상태에 맞는 코칭이 업데이트되었습니다.\n\n오늘의 세숨호흡 목표: 5회\n하트코칭 식단 팁을 실천해 보세요!');
+    }
+  }, 200);
+}
+
+/* ── 세숨 호흡 ── */
+const PHASES = [
+  { name:'들숨',  duration:4, scale:1.25, color:'rgba(74,144,217,0.15)' },
+  { name:'멈춤',  duration:4, scale:1.25, color:'rgba(255,193,7,0.15)' },
+  { name:'날숨',  duration:6, scale:1.0,  color:'rgba(39,174,96,0.15)' },
+];
+let breathRunning = false;
+let breathPhaseIdx = 0;
+let breathSec = 0;
+let breathCycles = 0;
+let breathTimer = null;
+
+function toggleBreath() {
+  if (breathRunning) {
+    clearInterval(breathTimer);
+    breathRunning = false;
+    document.getElementById('breathStartBtn').textContent = '▶ 시작';
+    document.getElementById('breathPhase').textContent  = '일시정지';
+    document.getElementById('breathCount').textContent  = '●';
+  } else {
+    breathRunning = true;
+    document.getElementById('breathStartBtn').textContent = '⏸ 일시정지';
+    runBreath();
+  }
+}
+
+function runBreath() {
+  const phase = PHASES[breathPhaseIdx];
+  breathSec = phase.duration;
+  updateBreathUI(phase);
+  breathTimer = setInterval(() => {
+    breathSec--;
+    document.getElementById('breathCount').textContent = breathSec || '';
+    if (breathSec <= 0) {
+      clearInterval(breathTimer);
+      breathPhaseIdx = (breathPhaseIdx + 1) % PHASES.length;
+      if (breathPhaseIdx === 0) {
+        breathCycles++;
+        document.getElementById('breathCycleCount').textContent = `완료 횟수: ${breathCycles}회`;
+        if (currentEmotion) updateSummaryScore({
+          ...emotionData[currentEmotion].score,
+          breath: Math.min(100, emotionData[currentEmotion].score.breath + breathCycles * 5),
+        });
+      }
+      if (breathRunning) runBreath();
+    }
+  }, 1000);
+}
+
+function updateBreathUI(phase) {
+  const circle = document.getElementById('breathCircle');
+  document.getElementById('breathPhase').textContent = phase.name;
+  document.getElementById('breathCount').textContent = phase.duration;
+  circle.style.background = `radial-gradient(circle, #A8D8EA 0%, #4A90D9 70%)`;
+  circle.style.transform   = `scale(${phase.scale})`;
+  circle.style.boxShadow   = `0 0 0 20px ${phase.color}, 0 0 0 0 transparent`;
+}
+
+function resetBreath() {
+  clearInterval(breathTimer);
+  breathRunning = false;
+  breathPhaseIdx = 0;
+  breathSec = 0;
+  document.getElementById('breathStartBtn').textContent = '▶ 시작';
+  document.getElementById('breathPhase').textContent   = '준비';
+  document.getElementById('breathCount').textContent   = '●';
+  document.getElementById('breathCycleCount').textContent = '완료 횟수: 0회';
+  const circle = document.getElementById('breathCircle');
+  circle.style.transform  = 'scale(1)';
+  circle.style.boxShadow  = 'none';
+}
+
+/* ── 모달 ── */
+function openModal(title, body) {
+  document.getElementById('modalTitle').textContent = title;
+  document.getElementById('modalBody').textContent  = body;
+  document.getElementById('coachingModal').classList.add('show');
+}
+function closeModal() {
+  document.getElementById('coachingModal').classList.remove('show');
+}
+
+/* ── 초기 하트코칭 기본값 ── */
+updateHeartCoaching();
+</script>
+</body>
+</html>
